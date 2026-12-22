@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eng. Hazem Mahmoud — Five Portfolio Concepts</title>
+  <meta name="description" content="Five distinct architectural portfolio concepts for Eng. Hazem Mahmoud, Civil &amp; Architectural Engineer and Head of Engineering. Designed and built by Mahmoud Hazem.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2321493F' stroke-width='2'%3E%3Cpath d='M4 20V6l8-3 8 3v14'/%3E%3Cpath d='M4 20h16'/%3E%3Cpath d='M9 20v-7h6v7'/%3E%3Cpath d='M12 3v10'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #EDEAE3;
+      --surface: #F7F5F0;
+      --surface-alt: #E4E0D7;
+      --ink: #171A1E;
+      --ink-muted: #4A5059;
+      --ink-soft: #59606A;
+      --rule: #C7C2B7;
+      --rule-strong: #171A1E;
+      --accent: #21493F;
+      --accent-hover: #18362F;
+      --accent-ink: #F7F5F0;
+      --font-display: 'Red Hat Display', 'Segoe UI', system-ui, sans-serif;
+      --font-body: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+      --max-w: 1380px;
+      --pad-x: clamp(1.25rem, 4vw, 3.5rem);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--paper);
+      color: var(--ink);
+      overflow-x: clip;
+    }
+
+    ::selection {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--surface-alt);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #8E897E;
+      border: 2px solid var(--surface-alt);
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    @supports (scrollbar-color: auto) {
+      * {
+        scrollbar-color: #8E897E var(--surface-alt);
+        scrollbar-width: thin;
+      }
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 0.22em;
+      text-decoration-thickness: 1px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 0.75rem 1.25rem;
+      background: var(--ink);
+      color: var(--surface);
+      font-family: var(--font-display);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: var(--pad-x);
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--paper);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      min-height: 4rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.5vw, 2rem);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      transition: color 180ms var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    /* Hero */
+    .hero {
+      padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2rem, 4vw, 3rem);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: clamp(1.5rem, 4vw, 4rem);
+      align-items: end;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.45rem, 5.4vw, 4.75rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+
+    .hero-copy {
+      max-width: 48ch;
+      padding-bottom: 0.35rem;
+    }
+
+    .hero-copy p {
+      margin: 0;
+      font-size: clamp(1.02rem, 1.25vw, 1.15rem);
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+
+    .hero-copy p + p {
+      margin-top: 0.85rem;
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+    }
+
+    .datum-line {
+      height: 2px;
+      width: 100%;
+      background-color: var(--accent);
+      margin-top: clamp(2rem, 4vw, 3rem);
+      transform-origin: left center;
+      animation: datum-draw 700ms var(--ease-out) both;
+    }
+
+    @keyframes datum-draw {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    /* Jump index strip */
+    .jump-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .jump-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.45rem;
+      padding: 1.05rem 1.15rem;
+      text-decoration: none;
+      border-right: 1px solid var(--rule);
+      transition: background-color 180ms var(--ease-out);
+    }
+
+    .jump-item:last-child {
+      border-right: none;
+    }
+
+    .jump-item:hover {
+      background-color: var(--surface);
+    }
+
+    .jump-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .jump-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+      color: var(--ink-soft);
+    }
+
+    .mini-dots {
+      display: inline-flex;
+      gap: 3px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .mini-dots span {
+      width: 10px;
+      height: 10px;
+      border: 1px solid rgba(23, 26, 30, 0.25);
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: clamp(3rem, 6vw, 4.75rem);
+      padding-bottom: 1.5rem;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .section-head p {
+      margin: 0;
+      max-width: 52ch;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+    }
+
+    /* Gallery Plates */
+    .plates-wrap {
+      padding-bottom: clamp(3rem, 6vw, 5rem);
+    }
+
+    .plate-lead {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+      background-color: var(--surface);
+      border: 1px solid var(--rule);
+      margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+      overflow: hidden;
+    }
+
+    .plate-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(1.5rem, 3vw, 2.5rem);
+    }
+
+    .plate {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--surface);
+      border: 1px solid var(--rule);
+      min-width: 0;
+    }
+
+    .plate-media-link {
+      display: block;
+      overflow: hidden;
+      position: relative;
+      text-decoration: none;
+      background-color: #262A2E;
+      aspect-ratio: 4 / 3;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .plate-lead .plate-media-link {
+      aspect-ratio: auto;
+      min-height: 380px;
+      height: 100%;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .plate-lead .plate-media-link img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Palette-matched architectural fallback backdrops */
+    .bg-d1 { background-color: #243440; }
+    .bg-d2 { background-color: #0A192F; }
+    .bg-d3 { background-color: #1D1E1C; }
+    .bg-d4 { background-color: #1E443B; }
+    .bg-d5 { background-color: #14161D; }
+    .bg-studio { background-color: #232220; }
+
+    .plate-media-link img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 520ms var(--ease-out);
+    }
+
+    .plate-media-link:hover img,
+    .plate-media-link:focus-visible img {
+      transform: scale(1.035);
+    }
+
+    .plate-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: clamp(1.4rem, 2.5vw, 2.25rem);
+      flex: 1;
+      min-width: 0;
+    }
+
+    .plate-lead .plate-body {
+      padding: clamp(1.75rem, 3.2vw, 2.85rem);
+    }
+
+    .plate-top {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .plate-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.75rem;
+    }
+
+    .plate-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.2vw, 1.95rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    .plate-lead .plate-title {
+      font-size: clamp(1.85rem, 2.9vw, 2.6rem);
+    }
+
+    .plate-dir {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .plate-desc {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.58;
+      color: var(--ink-muted);
+      max-width: 58ch;
+    }
+
+    .plate-specs {
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem 1.25rem;
+    }
+
+    .plate-specs dt {
+      font-size: 0.8125rem;
+      color: var(--ink-soft);
+      margin-bottom: 0.15rem;
+    }
+
+    .plate-specs dd {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .swatch-row {
+      display: flex;
+      align-items: stretch;
+      height: 14px;
+      width: 100%;
+      border: 1px solid rgba(23, 26, 30, 0.2);
+    }
+
+    .swatch-row span {
+      flex: 1;
+      height: 100%;
+    }
+
+    .plate-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .plate-image-note {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+
+    .btn-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.65rem 1.15rem;
+      background-color: var(--ink);
+      color: var(--surface);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      border: 1px solid var(--ink);
+      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn-open:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-open svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      transition: transform 180ms var(--ease-out);
+    }
+
+    .btn-open:hover svg {
+      transform: translate(2px, -2px);
+    }
+
+    /* Comparison Table */
+    .compare-section {
+      border-top: 1px solid var(--rule-strong);
+      padding-bottom: clamp(3rem, 6vw, 4.75rem);
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--rule);
+      background-color: var(--surface);
+    }
+
+    table.compare-table {
+      width: 100%;
+      min-width: 760px;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 0.95rem 1.1rem;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: middle;
+    }
+
+    .compare-table thead th {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--ink);
+      background-color: var(--surface-alt);
+      border-bottom: 1px solid var(--rule-strong);
+      white-space: nowrap;
+    }
+
+    .compare-table tbody tr:last-child th,
+    .compare-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .compare-table tbody th {
+      font-family: var(--font-display);
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .compare-table tbody td {
+      color: var(--ink-muted);
+    }
+
+    .table-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--accent);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .table-action:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    .table-action svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    /* Shared Scope & Studio Strip */
+    .scope-section {
+      border-top: 1px solid var(--rule-strong);
+      padding-block: clamp(3rem, 6vw, 4.75rem);
+    }
+
+    .scope-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: clamp(2rem, 4.5vw, 4.5rem);
+      align-items: start;
+    }
+
+    .scope-media {
+      background-color: #232220;
+      border: 1px solid var(--rule);
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+    }
+
+    .scope-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .scope-copy h2 {
+      margin: 0 0 1rem;
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    .scope-copy p {
+      margin: 0 0 1.5rem;
+      max-width: 58ch;
+      color: var(--ink-muted);
+      font-size: 1rem;
+    }
+
+    .scope-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--rule);
+    }
+
+    .scope-list li {
+      display: grid;
+      grid-template-columns: minmax(140px, 190px) minmax(0, 1fr);
+      gap: 0.75rem 1.25rem;
+      padding-block: 0.9rem;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.95rem;
+    }
+
+    .scope-list strong {
+      font-family: var(--font-display);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .scope-list span {
+      color: var(--ink-muted);
+    }
+
+    .scope-note {
+      margin-top: 1.25rem;
+      font-size: 0.875rem;
+      color: var(--ink-soft);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--ink);
+      color: #E8E5DE;
+      border-top: 1px solid var(--ink);
+      padding-block: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(1.75rem, 4vw, 3.5rem);
+      padding-bottom: 2.25rem;
+      border-bottom: 1px solid #343940;
+    }
+
+    .footer-brand {
+      margin: 0 0 0.65rem;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: #F7F5F0;
+    }
+
+    .footer-lead {
+      margin: 0;
+      max-width: 44ch;
+      font-size: 0.95rem;
+      color: #C4C7CD;
+      line-height: 1.55;
+    }
+
+    .footer-col h3 {
+      margin: 0 0 0.85rem;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #F7F5F0;
+    }
+
+    .footer-links {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.9375rem;
+    }
+
+    .footer-links a {
+      color: #C9CDD3;
+      text-decoration: none;
+      transition: color 160ms var(--ease-out);
+    }
+
+    .footer-links a:hover {
+      color: #F7F5F0;
+      text-decoration: underline;
+    }
+
+    .site-footer :focus-visible {
+      outline-color: #9BD4C3;
+    }
+
+    .footer-credit-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: #F7F5F0;
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: #7AA99B;
+      text-underline-offset: 0.25em;
+    }
+
+    .footer-credit-link:hover {
+      text-decoration-color: #F7F5F0;
+    }
+
+    .footer-credit-link svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      padding-top: 1.5rem;
+      font-size: 0.875rem;
+      color: #B9BDC4;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .plate-lead,
+      .scope-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .plate-lead .plate-media-link {
+        aspect-ratio: 16 / 10;
+        height: auto;
+        min-height: 0;
+      }
+
+      .plate-lead .plate-media-link img {
+        position: static;
+      }
+
+      .jump-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .jump-item {
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .jump-item:nth-child(3n) {
+        border-right: none;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .plate-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .jump-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .jump-item:nth-child(3n) {
+        border-right: 1px solid var(--rule);
+      }
+
+      .jump-item:nth-child(2n),
+      .jump-item:last-child {
+        border-right: none;
+      }
+
+      .plate-specs {
+        grid-template-columns: 1fr;
+      }
+
+      .scope-list li {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 0.45rem;
+        padding-block: 0.7rem;
+        min-height: auto;
+      }
+
+      .topbar nav {
+        width: 100%;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0.5rem 1rem;
+        flex-wrap: wrap;
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .jump-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .jump-item,
+      .jump-item:nth-child(3n),
+      .jump-item:nth-child(2n) {
+        border-right: none;
+      }
+
+      .btn-open {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .plate-header {
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .datum-line {
+        animation: none;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#concepts">Skip to concepts</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./index.html">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M4 20V6l8-3 8 3v14"/>
+          <path d="M4 20h16"/>
+          <path d="M9 20v-7h6v7"/>
+          <path d="M12 3v10"/>
+        </svg>
+        <span>Eng. Hazem Mahmoud</span>
+      </a>
+      <nav aria-label="Showroom navigation">
+        <ul class="nav-links">
+          <li><a href="#concepts">Concepts</a></li>
+          <li><a href="#comparison">Index</a></li>
+          <li><a href="#scope">Scope</a></li>
+          <li><a href="#credits">Credits</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <h1>Five architectural portfolio concepts</h1>
+          <div class="hero-copy">
+            <p>A comparative showroom built for <strong>Eng. Hazem Mahmoud</strong>, Civil &amp; Architectural Engineer and Head of Engineering. Each edition presents the same career archive through a distinct visual world, typographic voice, and interactive signature.</p>
+            <p>Designed and built by Mahmoud Hazem. Select any concept below to inspect the live interactive site.</p>
+          </div>
+        </div>
+        <div class="datum-line" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <nav class="jump-strip" aria-label="Quick jump to live concepts">
+      <a class="jump-item" href="./design-1/">
+        <span class="jump-title">Skyline Monograph</span>
+        <span class="jump-meta">
+          <span class="tabular">Design 1</span>
+          <span class="mini-dots" aria-hidden="true">
+            <span style="background:#F3EFE7"></span>
+            <span style="background:#151513"></span>
+            <span style="background:#8C6A43"></span>
+          </span>
+        </span>
+      </a>
+      <a class="jump-item" href="./design-2/">
+        <span class="jump-title">Blueprint &amp; Elevation</span>
+        <span class="jump-meta">
+          <span class="tabular">Design 2</span>
+          <span class="mini-dots" aria-hidden="true">
+            <span style="background:#0A192F"></span>
+            <span style="background:#56CCF2"></span>
+            <span style="background:#E5A93B"></span>
+          </span>
+        </span>
+      </a>
+      <a class="jump-item" href="./design-3/">
+        <span class="jump-title">Brutalist Concrete &amp; Brass</span>
+        <span class="jump-meta">
+          <span class="tabular">Design 3</span>
+          <span class="mini-dots" aria-hidden="true">
+            <span style="background:#D8D6D0"></span>
+            <span style="background:#1D1E1C"></span>
+            <span style="background:#B68D40"></span>
+          </span>
+        </span>
+      </a>
+      <a class="jump-item" href="./design-4/">
+        <span class="jump-title">Civic Precision &amp; Daylight</span>
+        <span class="jump-meta">
+          <span class="tabular">Design 4</span>
+          <span class="mini-dots" aria-hidden="true">
+            <span style="background:#FFFFFF"></span>
+            <span style="background:#0E4D3C"></span>
+            <span style="background:#141816"></span>
+          </span>
+        </span>
+      </a>
+      <a class="jump-item" href="./design-5/">
+        <span class="jump-title">Nocturne Skyline Cinema</span>
+        <span class="jump-meta">
+          <span class="tabular">Design 5</span>
+          <span class="mini-dots" aria-hidden="true">
+            <span style="background:#0D0F12"></span>
+            <span style="background:#D4AF6A"></span>
+            <span style="background:#F5F1E8"></span>
+          </span>
+        </span>
+      </a>
+    </nav>
+
+    <section id="concepts" class="plates-wrap">
+      <div class="container">
+        <div class="section-head">
+          <h2>Visual directions</h2>
+          <p>Each direction opens as a standalone responsive experience sharing the same executive portfolio content and architectural photography.</p>
+        </div>
+
+        <!-- Lead Plate: Design 1 -->
+        <article class="plate-lead">
+          <a class="plate-media-link bg-d1" href="./design-1/" aria-label="Open Skyline Monograph live concept">
+            <img src="./assets/skyscraper.png" alt="Contemporary glass and concrete high-rise skyscraper rising against a twilight sky">
+          </a>
+          <div class="plate-body">
+            <div class="plate-top">
+              <div class="plate-header">
+                <h3 class="plate-title">Skyline Monograph</h3>
+                <span class="plate-dir">Design 1</span>
+              </div>
+              <p class="plate-desc">An editorial monograph anchored in warm travertine limestone, obsidian ink, and aged bronze accents. Built around quiet vertical datum lines, an interactive construction-to-completion slider, and an engineering drawing title block footer.</p>
+              <dl class="plate-specs">
+                <div>
+                  <dt>Palette</dt>
+                  <dd>Travertine, deep basalt, aged bronze, slate</dd>
+                </div>
+                <div>
+                  <dt>Typography</dt>
+                  <dd>Bodoni Moda, Archivo, JetBrains Mono</dd>
+                </div>
+                <div>
+                  <dt>Primary feel</dt>
+                  <dd>Museum monograph and architectural press</dd>
+                </div>
+                <div>
+                  <dt>Signature feature</dt>
+                  <dd>Before/after tower slider &amp; spec drawer</dd>
+                </div>
+              </dl>
+              <div class="swatch-row" aria-label="Skyline Monograph color palette">
+                <span style="background:#F3EFE7" title="Travertine #F3EFE7"></span>
+                <span style="background:#E7E0D3" title="Limestone #E7E0D3"></span>
+                <span style="background:#8C6A43" title="Aged Bronze #8C6A43"></span>
+                <span style="background:#243440" title="Deep Slate #243440"></span>
+                <span style="background:#151513" title="Basalt Ink #151513"></span>
+              </div>
+            </div>
+            <div class="plate-footer">
+              <span class="plate-image-note">Lead plate: skyscraper elevation</span>
+              <a class="btn-open" href="./design-1/">
+                <span>Open Skyline Monograph</span>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M4.5 11.5l7-7M6 4.5h5.5V10"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Paired Plates: Designs 2–5 -->
+        <div class="plate-grid">
+          <article class="plate">
+            <a class="plate-media-link bg-d2" href="./design-2/" aria-label="Open Blueprint and Elevation live concept">
+              <img src="./assets/construction.png" alt="High-rise tower under construction showing reinforced concrete core and steel framing with cranes">
+            </a>
+            <div class="plate-body">
+              <div class="plate-top">
+                <div class="plate-header">
+                  <h3 class="plate-title">Blueprint &amp; Elevation</h3>
+                  <span class="plate-dir">Design 2</span>
+                </div>
+                <p class="plate-desc">A Prussian cyanotype drafting studio pairing crisp hairline grids with animated SVG skyline elevations, a clickable building height comparator, and a blueprint regional site map.</p>
+                <dl class="plate-specs">
+                  <div>
+                    <dt>Palette</dt>
+                    <dd>Prussian navy, technical cyan, chalk ochre</dd>
+                  </div>
+                  <div>
+                    <dt>Typography</dt>
+                    <dd>Barlow Condensed, Public Sans, Azeret Mono</dd>
+                  </div>
+                </dl>
+                <div class="swatch-row" aria-label="Blueprint and Elevation color palette">
+                  <span style="background:#0A192F" title="Prussian Navy #0A192F"></span>
+                  <span style="background:#142F52" title="Raised Plate #142F52"></span>
+                  <span style="background:#56CCF2" title="Technical Cyan #56CCF2"></span>
+                  <span style="background:#E5A93B" title="Chalk Ochre #E5A93B"></span>
+                  <span style="background:#F0F4F8" title="Vellum Ivory #F0F4F8"></span>
+                </div>
+              </div>
+              <div class="plate-footer">
+                <span class="plate-image-note">CAD drafting &amp; structural datum</span>
+                <a class="btn-open" href="./design-2/">
+                  <span>Open Blueprint</span>
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M4.5 11.5l7-7M6 4.5h5.5V10"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="plate">
+            <a class="plate-media-link bg-d3" href="./design-3/" aria-label="Open Brutalist Concrete and Brass live concept">
+              <img src="./assets/hospital.png" alt="Modern flagship tertiary hospital exterior with sunlit limestone facade and glass curtain wall">
+            </a>
+            <div class="plate-body">
+              <div class="plate-top">
+                <div class="plate-header">
+                  <h3 class="plate-title">Brutalist Concrete &amp; Brass</h3>
+                  <span class="plate-dir">Design 3</span>
+                </div>
+                <p class="plate-desc">Monumental poured concrete bands paired with charcoal structural slabs, zero-radius geometry, keyboard-navigable project dossiers, and an engraved cast-brass dedication plaque footer.</p>
+                <dl class="plate-specs">
+                  <div>
+                    <dt>Palette</dt>
+                    <dd>Raw concrete, carbon slab, cast brass</dd>
+                  </div>
+                  <div>
+                    <dt>Typography</dt>
+                    <dd>Oswald display, Manrope body</dd>
+                  </div>
+                </dl>
+                <div class="swatch-row" aria-label="Brutalist Concrete and Brass color palette">
+                  <span style="background:#D8D6D0" title="Raw Concrete #D8D6D0"></span>
+                  <span style="background:#C8C5BD" title="Mortar #C8C5BD"></span>
+                  <span style="background:#B68D40" title="Cast Brass #B68D40"></span>
+                  <span style="background:#1D1E1C" title="Charcoal Slab #1D1E1C"></span>
+                  <span style="background:#111110" title="Carbon Ink #111110"></span>
+                </div>
+              </div>
+              <div class="plate-footer">
+                <span class="plate-image-note">Civic monument &amp; dossier bands</span>
+                <a class="btn-open" href="./design-3/">
+                  <span>Open Concrete &amp; Brass</span>
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M4.5 11.5l7-7M6 4.5h5.5V10"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="plate">
+            <a class="plate-media-link bg-d4" href="./design-4/" aria-label="Open Civic Precision and Daylight live concept">
+              <img src="./assets/medcenter.png" alt="Specialized medical center exterior featuring a cantilevered canopy, stone cladding, and atrium glazing">
+            </a>
+            <div class="plate-body">
+              <div class="plate-top">
+                <div class="plate-header">
+                  <h3 class="plate-title">Civic Precision &amp; Daylight</h3>
+                  <span class="plate-dir">Design 4</span>
+                </div>
+                <p class="plate-desc">A crisp Swiss daylight system built on architectural white space, restrained emerald accents, disciplined column alignment, and lucid clinical-grade presentation for institutional stakeholders.</p>
+                <dl class="plate-specs">
+                  <div>
+                    <dt>Palette</dt>
+                    <dd>Gallery white, structural fog, architectural emerald</dd>
+                  </div>
+                  <div>
+                    <dt>Typography</dt>
+                    <dd>Bricolage Grotesque, Source Sans 3</dd>
+                  </div>
+                </dl>
+                <div class="swatch-row" aria-label="Civic Precision and Daylight color palette">
+                  <span style="background:#FFFFFF" title="Gallery White #FFFFFF"></span>
+                  <span style="background:#F2F4F3" title="Structural Fog #F2F4F3"></span>
+                  <span style="background:#D6DDD9" title="Hairline #D6DDD9"></span>
+                  <span style="background:#0E4D3C" title="Architectural Emerald #0E4D3C"></span>
+                  <span style="background:#141816" title="Charcoal Ink #141816"></span>
+                </div>
+              </div>
+              <div class="plate-footer">
+                <span class="plate-image-note">Healthcare &amp; institutional poise</span>
+                <a class="btn-open" href="./design-4/">
+                  <span>Open Civic Precision</span>
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M4.5 11.5l7-7M6 4.5h5.5V10"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="plate">
+            <a class="plate-media-link bg-d5" href="./design-5/" aria-label="Open Nocturne Skyline Cinema live concept">
+              <img src="./assets/compound.png" alt="Elevated aerial view of a masterplanned residential compound with villas, tree-lined boulevards, and landscaped park">
+            </a>
+            <div class="plate-body">
+              <div class="plate-top">
+                <div class="plate-header">
+                  <h3 class="plate-title">Nocturne Skyline Cinema</h3>
+                  <span class="plate-dir">Design 5</span>
+                </div>
+                <p class="plate-desc">An atmospheric dark executive showcase pairing twilight obsidian framing with warm champagne gold highlights and widescreen architectural photography tailored for boardroom viewing.</p>
+                <dl class="plate-specs">
+                  <div>
+                    <dt>Palette</dt>
+                    <dd>Obsidian, smoked bronze, champagne gold</dd>
+                  </div>
+                  <div>
+                    <dt>Typography</dt>
+                    <dd>Marcellus display, Hanken Grotesk body</dd>
+                  </div>
+                </dl>
+                <div class="swatch-row" aria-label="Nocturne Skyline Cinema color palette">
+                  <span style="background:#0D0F12" title="Obsidian #0D0F12"></span>
+                  <span style="background:#16191F" title="Smoked Bronze #16191F"></span>
+                  <span style="background:#20252E" title="Charcoal Mist #20252E"></span>
+                  <span style="background:#D4AF6A" title="Champagne Gold #D4AF6A"></span>
+                  <span style="background:#F5F1E8" title="Warm Alabaster #F5F1E8"></span>
+                </div>
+              </div>
+              <div class="plate-footer">
+                <span class="plate-image-note">Twilight showcase &amp; masterplans</span>
+                <a class="btn-open" href="./design-5/">
+                  <span>Open Nocturne Cinema</span>
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M4.5 11.5l7-7M6 4.5h5.5V10"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="comparison" class="compare-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Side-by-side index</h2>
+          <p>Quick reference comparing polarity, material character, and best fit across all five live editions.</p>
+        </div>
+
+        <div class="table-scroll">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Concept</th>
+                <th scope="col">Polarity</th>
+                <th scope="col">Material palette</th>
+                <th scope="col">Lead image</th>
+                <th scope="col">Best suited for</th>
+                <th scope="col">Live view</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Skyline Monograph</th>
+                <td>Light warm</td>
+                <td>Travertine, basalt, bronze</td>
+                <td>Skyscraper</td>
+                <td>Editorial book &amp; board presentations</td>
+                <td>
+                  <a class="table-action" href="./design-1/">
+                    <span>Open</span>
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg>
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Blueprint &amp; Elevation</th>
+                <td>Deep navy</td>
+                <td>Prussian cyanotype, ochre</td>
+                <td>Construction</td>
+                <td>Technical engineering &amp; CAD credibility</td>
+                <td>
+                  <a class="table-action" href="./design-2/">
+                    <span>Open</span>
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg>
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Brutalist Concrete &amp; Brass</th>
+                <td>Mixed slab</td>
+                <td>Raw concrete, charcoal, brass</td>
+                <td>Hospital</td>
+                <td>Monumental civic &amp; landmark presence</td>
+                <td>
+                  <a class="table-action" href="./design-3/">
+                    <span>Open</span>
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg>
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Civic Precision &amp; Daylight</th>
+                <td>Crisp light</td>
+                <td>Daylight white, emerald</td>
+                <td>Medical center</td>
+                <td>Healthcare &amp; institutional stakeholders</td>
+                <td>
+                  <a class="table-action" href="./design-4/">
+                    <span>Open</span>
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg>
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Nocturne Skyline Cinema</th>
+                <td>Deep dark</td>
+                <td>Obsidian, champagne gold</td>
+                <td>Compound</td>
+                <td>Luxury masterplans &amp; keynote displays</td>
+                <td>
+                  <a class="table-action" href="./design-5/">
+                    <span>Open</span>
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg>
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="scope" class="scope-section">
+      <div class="container">
+        <div class="scope-grid">
+          <div class="scope-media bg-studio">
+            <img src="./assets/studio.png" alt="Architectural studio still life with rolled blueprints, white tower scale model, and brass scale ruler on a dark basalt table">
+          </div>
+          <div class="scope-copy">
+            <h2>Shared engineering dossier</h2>
+            <p>To allow a fair visual comparison, every design presents the same core executive biography and four representative building typologies led by Eng. Hazem Mahmoud across 20+ years of multidisciplinary civil, structural, architectural, and MEP delivery.</p>
+            <ul class="scope-list">
+              <li>
+                <strong>Skyscrapers</strong>
+                <span>Meridian Horizon Tower — 42 floors, <span class="tabular">88,000 m²</span> reinforced concrete core and post-tensioned slabs.</span>
+              </li>
+              <li>
+                <strong>Hospitals</strong>
+                <span>Al-Noor Regional Medical City — <span class="tabular">350</span> beds, <span class="tabular">62,000 m²</span> tertiary clinical facility with full negative-pressure HVAC.</span>
+              </li>
+              <li>
+                <strong>Medical centers</strong>
+                <span>Apex Specialized Diagnostics &amp; Surgical Center — <span class="tabular">18,500 m²</span> with vibration-isolated imaging foundations.</span>
+              </li>
+              <li>
+                <strong>Residential compounds</strong>
+                <span>Palm Crest Masterplanned Compound — <span class="tabular">140</span> acres, <span class="tabular">620</span> villas and full phased civil infrastructure.</span>
+              </li>
+            </ul>
+            <p class="scope-note">All featured project titles and headline figures are dignified representative entries structured to swap cleanly with final verified records.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="credits" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Eng. Hazem Mahmoud</p>
+          <p class="footer-lead">Civil &amp; Architectural Engineer, Head of Engineering. Five bespoke portfolio concepts prepared for comparative review before selecting the final production edition.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Live concepts</h3>
+          <ul class="footer-links">
+            <li><a href="./design-1/">Skyline Monograph</a></li>
+            <li><a href="./design-2/">Blueprint &amp; Elevation</a></li>
+            <li><a href="./design-3/">Brutalist Concrete &amp; Brass</a></li>
+            <li><a href="./design-4/">Civic Precision &amp; Daylight</a></li>
+            <li><a href="./design-5/">Nocturne Skyline Cinema</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Design &amp; engineering</h3>
+          <p class="footer-lead" style="margin-bottom:0.85rem;">Designed and built by <strong>Mahmoud Hazem</strong> — Digital Design &amp; Web Engineering.</p>
+          <a class="footer-credit-link" href="https://github.com/mahmoud7hazem-cloud" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            <span>github.com/mahmoud7hazem-cloud</span>
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Five Design Concepts Showroom — Eng. Hazem Mahmoud</span>
+        <span>Built by Mahmoud Hazem</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
