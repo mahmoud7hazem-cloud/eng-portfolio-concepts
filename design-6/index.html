@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="night">
+<html lang="en" data-theme="night" data-line="tower">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#070A0F" id="theme-color-meta">
   <title>Eng. Hazem Mahmoud — Spatial 3D</title>
-  <meta name="description" content="Multi-path interactive 3D architectural world with live Dawn-to-Midnight sky for Eng. Hazem Mahmoud, Civil &amp; Architectural Engineer and Head of Engineering. Built by Mahmoud Hazem.">
+  <meta name="description" content="Four branching 3D project flight lines with custom architectural wings and live Dawn-to-Midnight sky for Eng. Hazem Mahmoud, Civil &amp; Architectural Engineer and Head of Engineering. Built by Mahmoud Hazem.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D9B878' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpolygon points='12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5'/%3E%3Cpath d='M12 12l8-4.5M12 12v9M12 12L4 7.5'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,7 @@
   <a class="skip-link" href="#hud-stage">Skip to controls</a>
 
   <!-- Full-Viewport Live 3D World -->
-  <canvas id="world-3d" aria-label="Interactive 3D architectural skyline with selectable flight paths and live sky." role="img"></canvas>
+  <canvas id="world-3d" aria-label="Interactive 3D architectural world with four branching project flight lines and live sky." role="img"></canvas>
 
   <!-- Graceful WebGL Fallback -->
   <div class="webgl-fallback" id="webgl-fallback" hidden>
@@ -31,7 +31,7 @@
     <div class="fallback-scrim"></div>
   </div>
 
-  <!-- Minimal Fixed Top Bar + Compact 3-Path Route Switcher -->
+  <!-- Minimal Fixed Top Bar + 4-Project Line Switcher -->
   <header class="hud-top">
     <div class="hud-top-row">
       <button class="brand" type="button" data-jump="0">
@@ -51,10 +51,23 @@
       </div>
     </div>
 
-    <nav class="path-switcher" id="path-switcher" role="tablist" aria-label="Select 3D flight path">
-      <button class="path-btn is-active" type="button" role="tab" aria-selected="true" data-path="timeline">Timeline</button>
-      <button class="path-btn" type="button" role="tab" aria-selected="false" data-path="towers">Towers</button>
-      <button class="path-btn" type="button" role="tab" aria-selected="false" data-path="campuses">Campuses</button>
+    <nav class="path-switcher" id="path-switcher" role="tablist" aria-label="Select 3D project line">
+      <button class="path-btn is-active" type="button" role="tab" aria-selected="true" data-path="tower">
+        <span class="path-dot" style="--dot:#D9B878" aria-hidden="true"></span>
+        <span>Tower</span>
+      </button>
+      <button class="path-btn" type="button" role="tab" aria-selected="false" data-path="hospital">
+        <span class="path-dot" style="--dot:#58C4F6" aria-hidden="true"></span>
+        <span>Hospital</span>
+      </button>
+      <button class="path-btn" type="button" role="tab" aria-selected="false" data-path="medcenter">
+        <span class="path-dot" style="--dot:#B79CFF" aria-hidden="true"></span>
+        <span>Surgical</span>
+      </button>
+      <button class="path-btn" type="button" role="tab" aria-selected="false" data-path="compound">
+        <span class="path-dot" style="--dot:#5FD4A0" aria-hidden="true"></span>
+        <span>Compound</span>
+      </button>
     </nav>
   </header>
 
@@ -65,9 +78,8 @@
     <span class="telemetry-val mono-num" id="telemetry-time">DAWN</span>
   </aside>
 
-  <!-- Native 6-Chapter Scroll Runway -->
+  <!-- Native 5-Stop Scroll Runway per Project Line -->
   <div class="scroll-runway" aria-hidden="true">
-    <div class="runway-stop"></div>
     <div class="runway-stop"></div>
     <div class="runway-stop"></div>
     <div class="runway-stop"></div>
@@ -79,11 +91,11 @@
   <main class="hud-stage" id="hud-stage" aria-live="polite">
     <section class="hud-card" id="active-hud">
       <div class="hud-meta-row">
-        <span class="hud-time mono-num" id="hud-time">Dawn · 2004</span>
-        <span class="hud-spec mono-num" id="hud-spec">Head of Engineering</span>
+        <span class="hud-time mono-num" id="hud-time">Line 01 · Dawn</span>
+        <span class="hud-spec mono-num" id="hud-spec">4 Project Lines</span>
       </div>
-      <h1 class="hud-title" id="hud-title">Eng. Hazem Mahmoud</h1>
-      <p class="hud-copy" id="hud-copy">Civil &amp; Architectural Engineer — scroll to fly through 20+ years of landmarks as the sun and moon arc across the sky.</p>
+      <h1 class="hud-title" id="hud-title">Meridian Horizon Tower</h1>
+      <p class="hud-copy" id="hud-copy">Choose any glowing 3D line in the plaza or scroll forward to fly through each landmark from site grading to completion.</p>
       <dl class="hero-stats" id="hero-stats">
         <div>
           <dt>Experience</dt>
@@ -112,16 +124,15 @@
     </section>
   </main>
 
-  <!-- Floating Bottom Spatial Scrubber Dock (Dynamic per Path) -->
-  <nav class="spatial-dock" aria-label="Route stops">
+  <!-- Floating Bottom Spatial Scrubber Dock (Dynamic per Project Line) -->
+  <nav class="spatial-dock" aria-label="Project line stops">
     <div class="dock-progress" aria-hidden="true"><span id="dock-progress-fill"></span></div>
     <div class="dock-rail" id="dock-rail">
-      <button class="dock-btn is-active" type="button" data-jump="0">2004</button>
-      <button class="dock-btn" type="button" data-jump="1">2008</button>
-      <button class="dock-btn" type="button" data-jump="2">2014</button>
-      <button class="dock-btn" type="button" data-jump="3">2018</button>
-      <button class="dock-btn" type="button" data-jump="4">2022</button>
-      <button class="dock-btn" type="button" data-jump="5">Now</button>
+      <button class="dock-btn is-active" type="button" data-jump="0">Hub</button>
+      <button class="dock-btn" type="button" data-jump="1">Site</button>
+      <button class="dock-btn" type="button" data-jump="2">Core</button>
+      <button class="dock-btn" type="button" data-jump="3">Crown</button>
+      <button class="dock-btn" type="button" data-jump="4">Specs</button>
     </div>
   </nav>
 
@@ -155,7 +166,7 @@
         <button class="btn-ghost btn-sm" id="spec-prev" type="button">Previous</button>
         <button class="btn-ghost btn-sm" id="spec-next" type="button">Next</button>
       </div>
-      <button class="btn-solid btn-sm" id="spec-fly-btn" type="button">Fly to landmark</button>
+      <button class="btn-solid btn-sm" id="spec-fly-btn" type="button">Fly this line</button>
     </div>
   </aside>
 
@@ -217,11 +228,11 @@
       </button>
     </div>
     <div class="sheet-body">
-      <p class="spec-summary">Multi-path 3D WebGL architectural experience with three glowing flight routes, a live Dawn-to-Midnight Sun &amp; Moon sky dome, realistic multi-tier PBR skyscrapers, and phone-first spatial HUD controls.</p>
+      <p class="spec-summary">Multi-line 3D WebGL architectural world with four branching project wings (Tower, Hospital, Surgical, Compound), clickable glowing routes, custom 3D landmarks, and a live Dawn-to-Midnight Sun &amp; Moon sky.</p>
       <dl class="spec-grid">
         <div>
-          <dt>3D Routes</dt>
-          <dd>Timeline · Towers · Campuses</dd>
+          <dt>Project Lines</dt>
+          <dd>4 Branching 3D Wings</dd>
         </div>
         <div>
           <dt>Sky Engine</dt>
