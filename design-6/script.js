@@ -2,6 +2,9 @@ import * as THREE from 'three';
 
 const HUB = { x: 0, z: 14 };
 const MAX_STOP = 4;
+const CONTACT_PHONE = '+20 122 248 3335 / +20 106 444 8579';
+const GITHUB_URL = 'https://github.com/mahmoud7hazem-cloud';
+const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function wingToWorld(rotY, lx, ly, lz) {
   const c = Math.cos(rotY);
@@ -13,116 +16,213 @@ function wingToWorld(rotY, lx, ly, lz) {
   ];
 }
 
-const PROJECTS = {
-  tower: {
-    id: 'tower',
+/* ---------- 4 Branching Project Wings (Lines) ---------- */
+const WINGS = {
+  corporate: {
+    id: 'corporate',
     number: '01',
-    shortLabel: 'TOWER',
+    shortLabel: 'ARQA · B175',
     angleDeg: 36,
     colorHex: 0xd9b878,
     colorCss: '#D9B878',
-    nextLine: 'hospital',
-    nextLabel: 'Hospital line',
-    title: 'Meridian Horizon Tower',
-    image: '../assets/skyscraper.png',
-    altImage: '../assets/construction.png',
-    alt: 'Meridian Horizon Tower contemporary glass and concrete skyscraper at twilight',
-    summary:
-      'Flagship 42-story commercial and mixed-use tower anchored by a coupled reinforced concrete core and stepped setbacks for superior wind damping.',
-    metrics: [
-      { label: 'Height & Floors', value: '168 m · 42 floors' },
-      { label: 'Built Area', value: '88,000 m²' },
-      { label: 'Structural System', value: 'RC core + PT slabs' },
-      { label: 'Leadership Role', value: 'Head of Engineering' },
-    ],
-    challenge:
-      'Minimized lateral drift under coastal wind gusts while preserving generous floor-to-ceiling office spans and accelerating typical floor slab cycling.',
-    codes: 'ASCE 7 Wind/Seismic · ACI 318 · NFPA 5000 · BIM LOD 400',
   },
-  hospital: {
-    id: 'hospital',
+  commercial: {
+    id: 'commercial',
     number: '02',
-    shortLabel: 'HOSPITAL',
+    shortLabel: 'B58 · MASTRO',
     angleDeg: 12,
     colorHex: 0x58c4f6,
     colorCss: '#58C4F6',
-    nextLine: 'medcenter',
-    nextLabel: 'Surgical line',
-    title: 'Al-Noor Regional Medical City',
-    image: '../assets/hospital.png',
-    alt: 'Al-Noor Regional Medical City sunlit limestone and glass hospital exterior',
-    summary:
-      'Tertiary regional hospital integrating twin inpatient wings, a glazed central skybridge atrium, rooftop helipad access, and redundant life-safety systems.',
-    metrics: [
-      { label: 'Capacity', value: '350 inpatient beds' },
-      { label: 'Built Area', value: '62,000 m²' },
-      { label: 'Critical Systems', value: 'Neg-pressure HVAC' },
-      { label: 'Leadership Role', value: 'Head of Engineering' },
-    ],
-    challenge:
-      'Coordinated uninterrupted sterile air cascades, medical gas risers, and seismic structural isolation without compromising sunlit healing spaces.',
-    codes: 'ASHRAE 170 · NFPA 99 & 101 · HTM 03-01 · FGI Guidelines',
   },
-  medcenter: {
-    id: 'medcenter',
+  medical: {
+    id: 'medical',
     number: '03',
-    shortLabel: 'SURGICAL',
+    shortLabel: 'MEDICAL',
     angleDeg: -12,
     colorHex: 0xb79cff,
     colorCss: '#B79CFF',
-    nextLine: 'compound',
-    nextLabel: 'Compound line',
-    title: 'Apex Diagnostics & Surgical',
-    image: '../assets/medcenter.png',
-    alt: 'Apex Specialized Diagnostics and Surgical Center exterior with canopy and glass atrium',
-    summary:
-      'Specialized ambulatory diagnostic and surgical center featuring a cantilevered upper clinical volume over a transparent reception forecourt.',
-    metrics: [
-      { label: 'Built Area', value: '18,500 m²' },
-      { label: 'Power Resilience', value: 'N+1 dual redundancy' },
-      { label: 'Imaging Slabs', value: 'VC-D / VC-E isolated' },
-      { label: 'Leadership Role', value: 'Head of Engineering' },
-    ],
-    challenge:
-      'Eliminated micro-vibration interference across high-field MRI and surgical suites while achieving a clean cantilevered public entrance.',
-    codes: 'NFPA 110 · IEEE Health Power · ASHRAE 170 · ISO Class 5 OR',
   },
-  compound: {
-    id: 'compound',
+  masterplan: {
+    id: 'masterplan',
     number: '04',
-    shortLabel: 'COMPOUND',
+    shortLabel: 'STODA · VIEW',
     angleDeg: -36,
     colorHex: 0x5fd4a0,
     colorCss: '#5FD4A0',
-    nextLine: 'tower',
-    nextLabel: 'Tower line',
-    title: 'Palm Crest Masterplan',
-    image: '../assets/compound.png',
-    alt: 'Palm Crest Masterplanned Compound aerial view showing contemporary villas and green boulevard',
-    summary:
-      'Integrated residential compound masterplan uniting contemporary stone-and-glass villas, a central landscaped park spine, reflecting pools, and phased civil utilities.',
-    metrics: [
-      { label: 'Site Area', value: '140 acres' },
-      { label: 'Residences', value: '620 villas & homes' },
-      { label: 'Infrastructure', value: 'Roads, water, power' },
-      { label: 'Leadership Role', value: 'Head of Engineering' },
-    ],
-    challenge:
-      'Sequenced earthworks, stormwater drainage, potable water networks, and arterial access so early phases operated safely during ongoing vertical construction.',
-    codes: 'AASHTO Roadway · HEC-22 Stormwater · AWWA · Phased QA/QC',
   },
 };
 
-const PROJECT_ORDER = ['tower', 'hospital', 'medcenter', 'compound'];
+const WING_ORDER = ['corporate', 'commercial', 'medical', 'masterplan'];
+
+/* ---------- 8 Verified Real Projects from Eng. Hazem Mahmoud's CV ---------- */
+const PROJECTS = {
+  arqa: {
+    id: 'arqa',
+    wing: 'corporate',
+    stop: 1,
+    title: 'ARQA Development Group — I Business Park',
+    image: '../assets/projects/arqa-ext2.webp',
+    secondaryImage: '../assets/projects/arqa-ext1.webp',
+    alt: 'ARQA Development Group I Business Park three smart towers in New Administrative Capital',
+    summary:
+      'Current executive appointment (Oct 2024–Present) as Head of Engineering Departments at ARQA Development Group, leading multidisciplinary engineering across flagship New Administrative Capital and Cairo developments including I Business Park Towers, Annex 26, and Ritz New Zayed.',
+    metrics: [
+      { label: 'Appointment', value: 'Oct 2024 – Present' },
+      { label: 'Role', value: 'Head of Eng. Depts' },
+      { label: 'Flagship Hub', value: 'New Admin. Capital' },
+      { label: 'Typology', value: 'Smart Mixed-Use Towers' },
+    ],
+    challenge:
+      'Aligning civil, structural, architectural, MEP, and technical office teams across high-rise smart towers and multi-sector commercial/residential developments.',
+    codes: 'ARQA Development Group · I Business Park · Annex 26 · Ritz New Zayed',
+  },
+  bureau175: {
+    id: 'bureau175',
+    wing: 'corporate',
+    stop: 2,
+    title: 'Bureau 175 — LEED Gold Certified HQ',
+    image: '../assets/projects/bureau-175-alshams.jpg',
+    secondaryImage: '../assets/projects/bureau-175-15.jpg',
+    altImage: '../assets/projects/bureau-175-12.jpg',
+    alt: 'Bureau 175 Fifth Settlement New Cairo exterior facade with Bureau 175 and Siemens signage',
+    summary:
+      'Flagship LEED Gold Certified Green corporate headquarters on Road 90 South in Fifth Settlement, New Cairo. Served as Owner’s Representative with Everest (Al Shams for Engineering Projects, 2012–2017).',
+    metrics: [
+      { label: 'Certification', value: 'LEED Gold Green Bldg' },
+      { label: 'Contract Value', value: '240M EGP (Al Shams)' },
+      { label: 'Location', value: 'Road 90 S · 5th Sett.' },
+      { label: 'Role', value: "Owner's Representative" },
+    ],
+    challenge:
+      'Delivered sustainable green building envelope, 9m flexible column bays, double-basement parking, and multinational tenant standards for Siemens, Uber, Mercedes-Benz, and ESRI.',
+    codes: 'Everest Properties · Al Shams · Medad Consultants · Siemens · Mercedes · Uber · ESRI',
+  },
+  bureau58: {
+    id: 'bureau58',
+    wing: 'commercial',
+    stop: 1,
+    title: 'Bureau 58 Business Park — Opposite AUC',
+    image: '../assets/projects/bureau-58-alshams.jpg',
+    secondaryImage: '../assets/projects/bureau-58-b.jpg',
+    alt: 'Bureau 58 Business Park contemporary curved stone and glass piazza opposite AUC in Fifth Settlement',
+    summary:
+      'Premier gated corporate business park in Fifth Settlement City Centre opposite the American University in Cairo (AUC). Oversaw construction with Everest / Al Shams and supervised multinational fit-outs.',
+    metrics: [
+      { label: 'Built-Up Area', value: '31,000 m² BUA' },
+      { label: 'Location', value: 'Opposite AUC · New Cairo' },
+      { label: 'Major HQs', value: "AstraZeneca · L'Oréal" },
+      { label: 'Additional HQ', value: 'Coca-Cola Egypt' },
+    ],
+    challenge:
+      'Coordinated three standalone administrative buildings around a central stone piazza, ensuring uninterrupted delivery for multinational corporate headquarters.',
+    codes: "Everest Properties · Al Shams · AstraZeneca · L'Oréal · Coca-Cola · Seif Heikal Bldg 233 · Hindawi HQ",
+  },
+  mastro: {
+    id: 'mastro',
+    wing: 'commercial',
+    stop: 2,
+    title: 'Maestro (Mastro) Mall — New Capital',
+    image: '../assets/projects/mastro-mall.webp',
+    alt: 'Mastro Mall Downtown New Administrative Capital contemporary glass facade and open plazas',
+    summary:
+      'Modern commercial and administrative mall in Downtown New Administrative Capital, supervised in Joint Venture with Alex Consult (Dr. Mohamed Taher Hashem) during 2018–2024 consultancy practice.',
+    metrics: [
+      { label: 'Location', value: 'Downtown · New Capital' },
+      { label: 'Structure', value: 'Ground + 5 Floors' },
+      { label: 'JV Consultant', value: 'Alex Consult JV' },
+      { label: 'Era', value: '2018 – Oct 2024' },
+    ],
+    challenge:
+      'Supervised structural concrete framing, panoramic glass curtain walls, open terraces, and retail-grade MEP systems in the New Administrative Capital gateway.',
+    codes: 'Art City Engineering Consultancy · Alex Consult (Dr. Mohamed Taher Hashem) · Marota Developments',
+  },
+  hospital: {
+    id: 'hospital',
+    wing: 'medical',
+    stop: 1,
+    title: 'Egyptian Union Hospital & Maadi Cardiac Center',
+    image: '../assets/hospital.png',
+    secondaryImage: '../assets/medcenter.png',
+    alt: 'Healthcare and clinical engineering elevation representing Egyptian Union Hospital and Maadi Cardiovascular Center',
+    summary:
+      'Managed construction of the Egyptian Union Hospital (Egyptian Federation for Construction & Building Contractors Hospital) near Air Force Specialized Hospital in New Cairo, plus full architectural conversion of a residential building in Maadi into a Cardiovascular Center.',
+    metrics: [
+      { label: 'Hospital Site', value: 'New Cairo (Near Air Hosp.)' },
+      { label: 'Consultant', value: 'ACE Moharram Bakhoum' },
+      { label: 'Conversion', value: 'Maadi Cardiac Center' },
+      { label: 'Scope', value: 'Construction & Budgets' },
+    ],
+    challenge:
+      'Executed hospital-grade structural frames, clinical zoning, medical gas and HVAC provisions, and prepared full design & budgets for multiple medical facilities.',
+    codes: 'EFCBC Hospital · Al Shams / Everest · ACE Moharram Bakhoum · Maadi Cardiovascular Center',
+  },
+  benisuef: {
+    id: 'benisuef',
+    wing: 'medical',
+    stop: 2,
+    title: 'Beni Suef University & Food Industries Chamber HQ',
+    image: '../assets/projects/beni-suef-uni.jpg',
+    alt: 'Beni Suef University main campus building overlooking green landscaped courtyard',
+    summary:
+      'Served as part-time Technical Office Manager for Beni Suef University projects and directed the renovation of the Food Industries Chamber Headquarters on Corniche El-Nile, Cairo (2018–2024).',
+    metrics: [
+      { label: 'University Role', value: 'Technical Office Mgr' },
+      { label: 'HQ Renovation', value: 'Food Industries Chamber' },
+      { label: 'HQ Location', value: '1195 Corniche El-Nile' },
+      { label: 'Period', value: '2018 – Oct 2024' },
+    ],
+    challenge:
+      'Managed shop drawings, BOQ verification, variation orders, and live institutional renovation without disrupting executive operations.',
+    codes: 'Beni Suef University · Chamber of Food Industries (FEI) · Art City Engineering Consultancy',
+  },
+  stoda: {
+    id: 'stoda',
+    wing: 'masterplan',
+    stop: 1,
+    title: 'STODA Complex & Midway Housing (25 Bldgs)',
+    image: '../assets/projects/stoda-ilcazar.jpg',
+    secondaryImage: '../assets/projects/stoda-wc.webp',
+    alt: 'Aerial view of STODA Mixed-Use Complex in Sheraton Cairo showing circular commercial plaza and residential buildings',
+    summary:
+      'Supervised two flagship Ministry of Defense mega-developments in Joint Venture with Alex Consult (Dr. Mohamed Taher Hashem): STODA mixed-use complex (commercial, administrative & hotel-residential on Sa’eqa Street) and Midway Housing (25 residential buildings in Mokattam).',
+    metrics: [
+      { label: 'STODA Scale', value: '119 Feddan · Sheraton' },
+      { label: 'Midway Scope', value: '25 Buildings · Mokattam' },
+      { label: 'Authority', value: 'Ministry of Defense' },
+      { label: 'Supervision', value: 'Alex Consult JV' },
+    ],
+    challenge:
+      'Coordinated multi-contractor structural execution, architectural finishes, and site infrastructure across large-scale residential and mixed-use footprints.',
+    codes: 'Ministry of Defense · Alex Consult JV · STODA Sa’eqa St · Midway Mokattam (25 Bldgs)',
+  },
+  theview: {
+    id: 'theview',
+    wing: 'masterplan',
+    stop: 2,
+    title: 'The View Hurghada, Tabarak City & Lavita 5★',
+    image: '../assets/projects/the-view-hurghada-b.webp',
+    alt: 'The View Hurghada pool deck overlooking palm-lined private Red Sea beach and pier',
+    summary:
+      'Owner’s Representative for Misr Kuwaiti Company delivering The View Hurghada — a complete mountain-slope residential tourist village (main building, Nubian village, villas, pools, landscaping, pedestrian bridges) — following leadership of Lavita 5-Star Hotel (Sharm El-Sheikh) and Tabarak City (Ring Road).',
+    metrics: [
+      { label: 'The View (07–10)', value: 'Mountain-Slope Resort' },
+      { label: 'Lavita (06–07)', value: '5-Star Hotel · Sharm' },
+      { label: 'Tabarak (04–06)', value: 'Ring Road · Utilities' },
+      { label: 'Masters HQ', value: 'Hurghada (2010–2012)' },
+    ],
+    challenge:
+      'Engineered terraced hillside grading, pedestrian bridges, resort pool decks, and complete utility networks (water, sewage, firefighting) across Red Sea and Cairo masterplans.',
+    codes: 'Misr Kuwaiti Co. · Sharm Tourism Dev. · Tabarak Holding Group · Al-Bahr Al-Mutawasset',
+  },
+};
+
+const PROJECT_ORDER = ['arqa', 'bureau175', 'bureau58', 'mastro', 'hospital', 'benisuef', 'stoda', 'theview'];
 const SKY_MODES = ['auto', 'night', 'day', 'wire'];
 const SKY_LABELS = { auto: 'Auto', night: 'Night', day: 'Day', wire: 'Wire' };
-const GITHUB_URL = 'https://github.com/mahmoud7hazem-cloud';
-const INQUIRY_EMAIL = 'hazem.mahmoud@eng-portfolio.example';
-const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- Build 4 Branching Project Flight Paths from the Arrival Hub ---------- */
-function buildProjectLineConfig(project, localCam, localLook, stops) {
-  const rotY = THREE.MathUtils.degToRad(project.angleDeg);
+/* ---------- Build 4 Branching Project Flight Paths from Arrival Hub ---------- */
+function buildWingPath(wing, localCam, localLook, stops) {
+  const rotY = THREE.MathUtils.degToRad(wing.angleDeg);
   const hubLookBiasX = -Math.sin(rotY) * 4.2;
   const camPoints = [
     [0, 14.2, 46],
@@ -140,9 +240,9 @@ function buildProjectLineConfig(project, localCam, localLook, stops) {
     wingToWorld(rotY, 0, 0.16, -158),
   ];
   return {
-    id: project.id,
+    id: wing.id,
     rotY,
-    ribbonColor: project.colorHex,
+    ribbonColor: wing.colorHex,
     ribbonPoints,
     camPoints,
     lookPoints,
@@ -152,353 +252,353 @@ function buildProjectLineConfig(project, localCam, localLook, stops) {
 }
 
 const PATHS = {
-  tower: buildProjectLineConfig(
-    PROJECTS.tower,
+  corporate: buildWingPath(
+    WINGS.corporate,
     [
-      [2.6, 7.0, -34],
-      [-2.2, 6.4, -74],
-      [9.5, 30.0, -118],
+      [2.6, 6.4, -40],
+      [-2.4, 6.4, -82],
+      [9.5, 30.0, -124],
       [6.5, 16.5, -134],
     ],
     [
-      [0, 12.0, -96],
-      [0, 6.2, -96],
+      [0, 6.2, -62],
+      [0, 6.2, -104],
       [0, 48.0, -168],
       [0, 32.0, -168],
     ],
     [
       {
         dock: 'Hub',
-        timeLabel: 'Line 01 · Dawn',
-        spec: '4 Project Lines · Head of Engineering',
-        elev: '+0.0m',
+        timeLabel: 'Line 01 · Dawn · 1992–Now',
+        spec: 'Head of Engineering · ARQA',
+        elev: '34+ YRS',
         title: 'Eng. Hazem Mahmoud',
-        copy: 'Four branching 3D project lines radiate from the plaza. Click any glowing line or scroll forward to fly the Meridian Tower wing.',
+        copy: 'B.Sc. Civil & Structural Engineering (Ain Shams, 1991). Click any of the 4 glowing 3D lines or scroll forward to fly the ARQA & Bureau 175 wing.',
         showStats: true,
-        fallback: '../assets/skyscraper.png',
+        fallback: '../assets/projects/bureau-175-alshams.jpg',
         actions: [
-          { label: 'Fly Tower line', kind: 'solid', jump: 1 },
-          { label: 'Built by Mahmoud', kind: 'ghost', creator: true },
+          { label: 'Fly ARQA & B175', kind: 'solid', jump: 1 },
+          { label: 'Full CV (1992–Now)', kind: 'ghost', practice: true },
         ],
       },
       {
-        dock: 'Site',
-        timeLabel: 'Morning · Podium & Frame',
-        spec: '42F · 88,000 m² · High-Rise Wing',
-        elev: '+42.0m',
-        title: 'Meridian Horizon Corridor',
-        copy: 'Entering the high-rise wing flanked by setback shafts, brise-soleil fins, and twin skybridge towers leading to the flagship spire.',
-        fallback: '../assets/skyscraper.png',
+        dock: 'ARQA',
+        timeLabel: 'Morning · Oct 2024–Present',
+        spec: 'ARQA Development Group',
+        elev: '2024–NOW',
+        title: 'ARQA — I Business Park',
+        copy: 'Leading all engineering departments at ARQA Development Group across New Administrative Capital smart towers, Annex 26, and Ritz New Zayed.',
+        fallback: '../assets/projects/arqa-ext2.webp',
         actions: [
-          { label: 'Inspect X-Ray core', kind: 'solid', jump: 2 },
-          { label: 'Inspect specs', kind: 'ghost', spec: 'tower' },
+          { label: 'Inspect ARQA', kind: 'solid', spec: 'arqa' },
+          { label: 'Next: Bureau 175', kind: 'ghost', jump: 2 },
         ],
       },
       {
-        dock: 'Core',
-        timeLabel: 'Midday · Structural X-Ray',
-        spec: 'RC Shear Core + PT Slabs',
-        elev: '+96.0m',
-        title: 'Core & Lateral Load System',
-        copy: 'Coupled reinforced concrete shear core and post-tensioned slabs engineered to cut coastal wind drift and accelerate slab cycling.',
+        dock: 'B175',
+        timeLabel: 'Midday · 2012–2017 · LEED Gold',
+        spec: 'Siemens · Mercedes · Uber',
+        elev: '240M EGP',
+        title: 'Bureau 175 — Fifth Settlement',
+        copy: "Owner's Representative (Everest / Al Shams) for the LEED Gold Certified corporate HQ on Road 90 South hosting Siemens, Mercedes-Benz, Uber & ESRI.",
         autoXray: true,
-        fallback: '../assets/construction.png',
+        fallback: '../assets/projects/bureau-175-alshams.jpg',
         actions: [
-          { label: 'Finished facade', kind: 'solid', xray: true },
-          { label: 'Ascend to crown', kind: 'ghost', jump: 3 },
+          { label: 'Inspect Bureau 175', kind: 'solid', spec: 'bureau175' },
+          { label: 'Exterior facade', kind: 'ghost', xray: true },
         ],
       },
       {
         dock: 'Crown',
-        timeLabel: 'Golden Hour · +168m Apex',
-        spec: 'Stepped Wind-Damped Setbacks',
+        timeLabel: 'Golden Hour · High-Rise Wing',
+        spec: 'Structural Core & Curtain Wall',
         elev: '+168.0m',
-        title: 'Supertall Crown & Spire',
-        copy: 'Four-tier architectural setbacks crowned with tuned structural steel spire work and aviation beacons anchoring the skyline axis.',
-        fallback: '../assets/skyscraper.png',
+        title: 'Executive Tower Leadership',
+        copy: '34+ years combining structural concrete specialization (Ain Shams 1991) with LEED Gold sustainability and multinational corporate delivery.',
+        fallback: '../assets/projects/bureau-175-15.jpg',
         actions: [
-          { label: 'Inspect specs', kind: 'solid', spec: 'tower' },
-          { label: 'Final showcase', kind: 'ghost', jump: 4 },
+          { label: 'Inspect Bureau 175', kind: 'solid', spec: 'bureau175' },
+          { label: 'Wing summary', kind: 'ghost', jump: 4 },
         ],
       },
       {
         dock: 'Specs',
-        timeLabel: 'Midnight · Completed Landmark',
-        spec: 'ASCE 7 · ACI 318 · BIM LOD 400',
-        elev: '+168.0m',
-        title: 'Meridian Horizon Tower',
-        copy: 'Full vertical delivery from deep foundation sequencing to curtain-wall commissioning under Head of Engineering leadership.',
+        timeLabel: 'Midnight · Corporate & Towers',
+        spec: 'New Cairo · New Admin. Capital',
+        elev: 'LINE 01',
+        title: 'ARQA & Bureau 175 Wing',
+        copy: 'Explore full career milestones from 1992 to Present or jump across to the Bureau 58 & Mastro Mall wing.',
         showCreatorStrip: true,
-        fallback: '../assets/skyscraper.png',
+        fallback: '../assets/projects/bureau-175-alshams.jpg',
         actions: [
-          { label: 'Inspect specs', kind: 'solid', spec: 'tower' },
-          { label: 'Next: Hospital line', kind: 'ghost', path: 'hospital', startAt: 1 },
-          { label: 'Career & practice', kind: 'ghost', practice: true },
+          { label: 'Full CV & Contact', kind: 'solid', practice: true },
+          { label: 'Next: B58 & Mall', kind: 'ghost', path: 'commercial', startAt: 1 },
+          { label: 'Copy phone', kind: 'ghost', copyPhone: true },
         ],
       },
     ]
   ),
 
-  hospital: buildProjectLineConfig(
-    PROJECTS.hospital,
+  commercial: buildWingPath(
+    WINGS.commercial,
     [
-      [-2.2, 6.8, -36],
-      [2.6, 6.2, -74],
+      [-2.4, 6.4, -40],
+      [2.6, 6.3, -82],
       [-12.5, 31.0, -124],
       [5.5, 11.5, -132],
     ],
     [
-      [0, 6.8, -96],
-      [0, 6.0, -96],
+      [0, 6.1, -62],
+      [0, 6.1, -104],
       [-4.0, 14.0, -164],
       [0, 10.5, -164],
     ],
     [
       {
         dock: 'Hub',
-        timeLabel: 'Line 02 · Dawn',
-        spec: '350 Beds · 62,000 m² · Cyan Line',
-        elev: '+0.0m',
-        title: 'Al-Noor Regional Medical City',
-        copy: 'Locked onto the Hospital line. Scroll forward to fly through sunlit clinical colonnades, the glazed skybridge atrium, and rooftop helipad.',
+        timeLabel: 'Line 02 · Dawn · Business Parks',
+        spec: 'Bureau 58 · Maestro Mall · HQs',
+        elev: '31K m²',
+        title: 'Bureau 58 & Mastro Mall',
+        copy: "Locked onto the Commercial wing. Scroll forward to visit Bureau 58 (AstraZeneca, L'Oréal, Coca-Cola) and Maestro Mall in the New Administrative Capital.",
         showStats: true,
-        fallback: '../assets/hospital.png',
+        fallback: '../assets/projects/bureau-58-alshams.jpg',
         actions: [
-          { label: 'Fly Hospital line', kind: 'solid', jump: 1 },
-          { label: 'Inspect specs', kind: 'ghost', spec: 'hospital' },
+          { label: 'Fly Commercial line', kind: 'solid', jump: 1 },
+          { label: 'Inspect Bureau 58', kind: 'ghost', spec: 'bureau58' },
         ],
       },
       {
-        dock: 'Arrival',
-        timeLabel: 'Morning · Clinical Boulevard',
-        spec: 'Tertiary Healthcare Campus',
-        elev: '+18.0m',
-        title: 'Healing Forecourt & Colonnades',
-        copy: 'Wide patient-centric boulevard flanked by limestone-and-glass clinical pavilions engineered for seismic isolation and daylight clarity.',
-        fallback: '../assets/hospital.png',
+        dock: 'B58',
+        timeLabel: 'Morning · Opposite AUC',
+        spec: "31,000 m² · AstraZeneca · L'Oréal",
+        elev: '5TH SETT.',
+        title: 'Bureau 58 Business Park',
+        copy: "Oversaw construction & corporate delivery for Bureau 58 opposite AUC — home to AstraZeneca, L'Oréal Egypt, and Coca-Cola headquarters.",
+        fallback: '../assets/projects/bureau-58-alshams.jpg',
         actions: [
-          { label: 'Approach atrium', kind: 'solid', jump: 2 },
-          { label: 'Inspect specs', kind: 'ghost', spec: 'hospital' },
+          { label: 'Inspect Bureau 58', kind: 'solid', spec: 'bureau58' },
+          { label: 'Next: Mastro Mall', kind: 'ghost', jump: 2 },
         ],
       },
       {
-        dock: 'Atrium',
-        timeLabel: 'Midday · MEP & Life Safety',
-        spec: 'ASHRAE 170 · NFPA 99 & 101',
-        elev: '+36.0m',
-        title: 'Negative-Pressure & Gas Risers',
-        copy: 'Coordinated sterile air pressure cascades, redundant medical gas risers, and uninterrupted power distribution across all clinical floors.',
-        fallback: '../assets/hospital.png',
+        dock: 'Mastro',
+        timeLabel: 'Midday · 2018–2024 · Alex Consult JV',
+        spec: 'Downtown · New Capital',
+        elev: 'G + 5F',
+        title: 'Maestro (Mastro) Mall',
+        copy: 'Supervised structural execution and glass-facade retail delivery in Downtown New Administrative Capital in Joint Venture with Alex Consult.',
+        fallback: '../assets/projects/mastro-mall.webp',
         actions: [
-          { label: 'Fly over helipad', kind: 'solid', jump: 3 },
-          { label: 'Inspect specs', kind: 'ghost', spec: 'hospital' },
+          { label: 'Inspect Mastro Mall', kind: 'solid', spec: 'mastro' },
+          { label: 'Aerial complex pass', kind: 'ghost', jump: 3 },
         ],
       },
       {
-        dock: 'Helipad',
-        timeLabel: 'Golden Hour · Aerial Clinical Pass',
-        spec: 'Twin Wings · Helipad',
-        elev: '+54.0m',
-        title: 'Skybridge & Rooftop Helipad',
-        copy: 'Elevated pass over the twin inpatient wings connected by a glazed skybridge atrium and direct emergency helipad transfer deck.',
-        fallback: '../assets/hospital.png',
+        dock: 'HQs',
+        timeLabel: 'Golden Hour · Corporate Portfolio',
+        spec: 'Seif Heikal · Hindawi · Masters',
+        elev: '2010–2024',
+        title: 'Administrative HQs Across Egypt',
+        copy: 'Includes Seif Heikal Companies Bldg 233 (Fifth Settlement), Hindawi Publishing HQ (Cairo), and Masters Travelers HQ (Hurghada).',
+        fallback: '../assets/projects/bureau-58-b.jpg',
         actions: [
-          { label: 'Inspect specs', kind: 'solid', spec: 'hospital' },
-          { label: 'Final showcase', kind: 'ghost', jump: 4 },
+          { label: 'Inspect Bureau 58', kind: 'solid', spec: 'bureau58' },
+          { label: 'Wing summary', kind: 'ghost', jump: 4 },
         ],
       },
       {
         dock: 'Specs',
-        timeLabel: 'Midnight · Completed Campus',
-        spec: '350 Beds · HTM 03-01 · FGI',
-        elev: '+54.0m',
-        title: 'Al-Noor Regional Medical City',
-        copy: 'Delivered on schedule with zero compromise on infection control, structural resilience, and emergency continuity.',
+        timeLabel: 'Midnight · Commercial Wing',
+        spec: 'Everest · Al Shams · Alex Consult',
+        elev: 'LINE 02',
+        title: 'Commercial & Corporate Parks',
+        copy: 'From turnkey headquarters finishing to multi-building business parks and New Capital retail landmarks.',
         showCreatorStrip: true,
-        fallback: '../assets/hospital.png',
+        fallback: '../assets/projects/bureau-58-alshams.jpg',
         actions: [
-          { label: 'Inspect specs', kind: 'solid', spec: 'hospital' },
-          { label: 'Next: Surgical line', kind: 'ghost', path: 'medcenter', startAt: 1 },
-          { label: 'Career & practice', kind: 'ghost', practice: true },
+          { label: 'Full CV & Contact', kind: 'solid', practice: true },
+          { label: 'Next: Medical wing', kind: 'ghost', path: 'medical', startAt: 1 },
+          { label: 'Copy phone', kind: 'ghost', copyPhone: true },
         ],
       },
     ]
   ),
 
-  medcenter: buildProjectLineConfig(
-    PROJECTS.medcenter,
+  medical: buildWingPath(
+    WINGS.medical,
     [
-      [2.2, 6.6, -36],
-      [-2.4, 6.1, -74],
-      [7.8, 12.2, -122],
+      [2.4, 6.4, -40],
+      [-2.4, 6.3, -82],
+      [7.8, 12.2, -124],
       [-5.2, 10.0, -134],
     ],
     [
-      [0, 6.4, -96],
-      [0, 6.0, -96],
+      [0, 6.1, -62],
+      [0, 6.1, -104],
       [0, 8.8, -164],
       [0, 8.2, -164],
     ],
     [
       {
         dock: 'Hub',
-        timeLabel: 'Line 03 · Dawn',
-        spec: '18,500 m² · N+1 Power · Violet Line',
-        elev: '+0.0m',
-        title: 'Apex Diagnostics & Surgical',
-        copy: 'Locked onto the Surgical line. Scroll forward to inspect vibration-isolated MRI plinths, clean-room suites, and the cantilevered forecourt.',
+        timeLabel: 'Line 03 · Dawn · Healthcare & Civic',
+        spec: 'Hospitals · Cardiac · University',
+        elev: 'CLINICAL',
+        title: 'Healthcare & Institutional',
+        copy: 'Locked onto the Medical & Institutional wing — Egyptian Union Hospital (EFCBC), Maadi Cardiovascular Center, Beni Suef University, and Food Industries Chamber HQ.',
         showStats: true,
-        fallback: '../assets/medcenter.png',
+        fallback: '../assets/hospital.png',
         actions: [
-          { label: 'Fly Surgical line', kind: 'solid', jump: 1 },
-          { label: 'Inspect specs', kind: 'ghost', spec: 'medcenter' },
+          { label: 'Fly Medical line', kind: 'solid', jump: 1 },
+          { label: 'Inspect Hospital', kind: 'ghost', spec: 'hospital' },
         ],
       },
       {
-        dock: 'Plinth',
-        timeLabel: 'Morning · Precision Foundations',
-        spec: 'VC-D / VC-E Isolated Slabs',
-        elev: '+12.0m',
-        title: 'Micro-Vibration MRI Isolation',
-        copy: 'Structurally decoupled concrete plinths shielding high-field imaging and surgical suites from ground-borne vibrations.',
-        fallback: '../assets/medcenter.png',
+        dock: 'Hospital',
+        timeLabel: 'Morning · New Cairo & Maadi',
+        spec: 'EFCBC Hospital · Cardiac Center',
+        elev: '2012–2024',
+        title: 'Egyptian Union Hospital & Maadi Cardiac',
+        copy: 'Managed construction of Egyptian Union Hospital (near Air Hospital; Consultant: ACE Moharram Bakhoum) and converted a Maadi building into a Cardiovascular Center.',
+        fallback: '../assets/hospital.png',
         actions: [
-          { label: 'Inspect cantilever', kind: 'solid', jump: 2 },
-          { label: 'Inspect specs', kind: 'ghost', spec: 'medcenter' },
+          { label: 'Inspect Healthcare', kind: 'solid', spec: 'hospital' },
+          { label: 'Next: Beni Suef Uni', kind: 'ghost', jump: 2 },
         ],
       },
       {
-        dock: 'Canopy',
-        timeLabel: 'Midday · Structural Cantilever',
-        spec: 'ISO Class 5 OR · NFPA 110',
-        elev: '+24.0m',
-        title: 'Cantilevered Clinical Atrium',
-        copy: 'Long-span transfer framing projects the upper surgical volume cleanly above a column-free glazed reception forecourt.',
-        fallback: '../assets/medcenter.png',
+        dock: 'Campus',
+        timeLabel: 'Midday · Institutional Technical Office',
+        spec: 'Beni Suef Uni · Corniche El-Nile',
+        elev: 'CIVIC HQ',
+        title: 'Beni Suef Univ. & Food Chamber HQ',
+        copy: 'Technical Office Manager (part-time) for Beni Suef University and full renovation delivery for the Food Industries Chamber HQ on Corniche El-Nile.',
+        fallback: '../assets/projects/beni-suef-uni.jpg',
         actions: [
-          { label: 'Orbit suites', kind: 'solid', jump: 3 },
-          { label: 'Inspect specs', kind: 'ghost', spec: 'medcenter' },
+          { label: 'Inspect Civic', kind: 'solid', spec: 'benisuef' },
+          { label: 'Cantilevered suites', kind: 'ghost', jump: 3 },
         ],
       },
       {
         dock: 'Suites',
-        timeLabel: 'Golden Hour · Clean-Room Flyby',
-        spec: 'N+1 Dual Redundant Power',
-        elev: '+32.0m',
-        title: 'Ambulatory Surgical Complex',
-        copy: 'Close architectural pass around the overhanging diagnostic volume, sunshade louvers, and rooftop clean-room mechanical penthouse.',
+        timeLabel: 'Golden Hour · Clinical Precision',
+        spec: 'Medical Budgets & Structural Rehab',
+        elev: 'MEP / ISO',
+        title: 'Medical Facility Design & Budgeting',
+        copy: 'Designed, budgeted, and structurally adapted specialized medical centers with strict MEP, infection control, and life-safety compliance.',
         fallback: '../assets/medcenter.png',
         actions: [
-          { label: 'Inspect specs', kind: 'solid', spec: 'medcenter' },
-          { label: 'Final showcase', kind: 'ghost', jump: 4 },
+          { label: 'Inspect Healthcare', kind: 'solid', spec: 'hospital' },
+          { label: 'Wing summary', kind: 'ghost', jump: 4 },
         ],
       },
       {
         dock: 'Specs',
-        timeLabel: 'Midnight · Completed Facility',
-        spec: 'IEEE Health Power · ASHRAE 170',
-        elev: '+32.0m',
-        title: 'Apex Diagnostics & Surgical',
-        copy: 'Precision outpatient surgical architecture balancing architectural poise with zero-downtime clinical systems.',
+        timeLabel: 'Midnight · Medical & Civic Wing',
+        spec: 'ACE Moharram Bakhoum · FEI · BSU',
+        elev: 'LINE 03',
+        title: 'Healthcare & Public Institutions',
+        copy: 'Delivering hospitals, cardiovascular conversions, university technical offices, and Nile-front headquarters.',
         showCreatorStrip: true,
-        fallback: '../assets/medcenter.png',
+        fallback: '../assets/projects/beni-suef-uni.jpg',
         actions: [
-          { label: 'Inspect specs', kind: 'solid', spec: 'medcenter' },
-          { label: 'Next: Compound line', kind: 'ghost', path: 'compound', startAt: 1 },
-          { label: 'Career & practice', kind: 'ghost', practice: true },
+          { label: 'Full CV & Contact', kind: 'solid', practice: true },
+          { label: 'Next: Resorts wing', kind: 'ghost', path: 'masterplan', startAt: 1 },
+          { label: 'Copy phone', kind: 'ghost', copyPhone: true },
         ],
       },
     ]
   ),
 
-  compound: buildProjectLineConfig(
-    PROJECTS.compound,
+  masterplan: buildWingPath(
+    WINGS.masterplan,
     [
-      [-2.8, 7.2, -36],
-      [2.6, 8.6, -74],
-      [-9.0, 26.0, -112],
+      [-2.6, 6.8, -40],
+      [2.6, 7.2, -82],
+      [-9.0, 26.0, -118],
       [6.5, 14.5, -130],
     ],
     [
-      [0, 5.4, -96],
-      [0, 5.4, -96],
+      [0, 6.0, -62],
+      [0, 6.0, -104],
       [0, 4.2, -162],
       [0, 5.5, -166],
     ],
     [
       {
         dock: 'Hub',
-        timeLabel: 'Line 04 · Dawn',
-        spec: '140 Acres · 620 Villas · Emerald Line',
-        elev: '+0.0m',
-        title: 'Palm Crest Masterplan',
-        copy: 'Locked onto the Compound line. Scroll forward over landscaped boulevards, reflecting water pools, and contemporary villa clusters.',
+        timeLabel: 'Line 04 · Dawn · Mega-Projects',
+        spec: 'STODA · Midway · View Hurghada',
+        elev: '119 FED.',
+        title: 'Compounds & Red Sea Resorts',
+        copy: 'Locked onto the Masterplans & Resorts wing — STODA Complex, Midway Housing (25 buildings), The View Hurghada, Tabarak City, and Lavita 5-Star Hotel.',
         showStats: true,
-        fallback: '../assets/compound.png',
+        fallback: '../assets/projects/stoda-ilcazar.jpg',
         actions: [
-          { label: 'Fly Compound line', kind: 'solid', jump: 1 },
-          { label: 'Inspect specs', kind: 'ghost', spec: 'compound' },
+          { label: 'Fly Resorts line', kind: 'solid', jump: 1 },
+          { label: 'Inspect STODA', kind: 'ghost', spec: 'stoda' },
         ],
       },
       {
-        dock: 'Grading',
-        timeLabel: 'Morning · Civil Utilities',
-        spec: 'AASHTO · HEC-22 · AWWA',
-        elev: '+28.0m',
-        title: 'Park Spine & Arterial Grading',
-        copy: 'Sequenced earthworks, stormwater drainage, potable water networks, and tree-lined park corridors supporting multi-phase delivery.',
-        fallback: '../assets/compound.png',
+        dock: 'STODA',
+        timeLabel: 'Morning · Ministry of Defense · JV',
+        spec: '119 Feddan · 25 Bldgs',
+        elev: '2018–2024',
+        title: 'STODA & Midway Mokattam',
+        copy: "Supervised STODA mixed-use complex (Sa'eqa St) and Midway Housing (25 buildings, Mokattam) for the Ministry of Defense with Alex Consult JV.",
+        fallback: '../assets/projects/stoda-ilcazar.jpg',
         actions: [
-          { label: 'View villa estates', kind: 'solid', jump: 2 },
-          { label: 'Inspect specs', kind: 'ghost', spec: 'compound' },
+          { label: 'Inspect STODA', kind: 'solid', spec: 'stoda' },
+          { label: 'Next: The View', kind: 'ghost', jump: 2 },
         ],
       },
       {
-        dock: 'Estates',
-        timeLabel: 'Midday · Villa Architecture',
-        spec: '620 Contemporary Stone Villas',
-        elev: '+84.0m',
-        title: 'Phased Residential Precincts',
-        copy: 'Two-story stone-and-glass residences framed around shaded courtyards, green park pockets, and tranquil reflecting water basins.',
-        fallback: '../assets/compound.png',
+        dock: 'The View',
+        timeLabel: 'Midday · 2007–2010 · Red Sea',
+        spec: 'Misr Kuwaiti · Hurghada · Sharm',
+        elev: 'RESORTS',
+        title: 'The View Hurghada & Lavita 5★',
+        copy: "Owner's Representative executing The View mountain-slope village in Hurghada (villas, Nubian village, pools, bridges) plus Lavita 5-Star Hotel in Sharm El-Sheikh.",
+        fallback: '../assets/projects/the-view-hurghada-b.webp',
         actions: [
-          { label: 'Aerial masterplan', kind: 'solid', jump: 3 },
-          { label: 'Inspect specs', kind: 'ghost', spec: 'compound' },
+          { label: 'Inspect Resorts', kind: 'solid', spec: 'theview' },
+          { label: 'Aerial masterplan', kind: 'ghost', jump: 3 },
         ],
       },
       {
         dock: 'Aerial',
-        timeLabel: 'Golden Hour · +210m Sweep',
-        spec: '140-Acre Turnkey Community',
-        elev: '+210.0m',
-        title: 'Full Masterplan Panorama',
-        copy: 'High aerial sweep uniting phased residential clusters, central reflecting pools, clubhouse pavilion, and complete civil infrastructure.',
-        fallback: '../assets/compound.png',
+        timeLabel: 'Golden Hour · Infrastructure & Villas',
+        spec: 'Tabarak City · Art City · Mafa',
+        elev: '1992–2006',
+        title: 'Tabarak City & Civil Infrastructure',
+        copy: 'Concrete, finishing, procurement & full utility networks (water, sewage, firefighting) for Tabarak City (Ring Road) and turnkey villas & factories.',
+        fallback: '../assets/projects/stoda-wc.webp',
         actions: [
-          { label: 'Inspect specs', kind: 'solid', spec: 'compound' },
-          { label: 'Final showcase', kind: 'ghost', jump: 4 },
+          { label: 'Inspect Resorts', kind: 'solid', spec: 'theview' },
+          { label: 'Wing summary', kind: 'ghost', jump: 4 },
         ],
       },
       {
         dock: 'Specs',
-        timeLabel: 'Midnight · Completed Community',
-        spec: 'Turnkey Civil & Architectural Delivery',
-        elev: '+210.0m',
-        title: 'Palm Crest Masterplan',
-        copy: 'Every road, utility line, park spine, and villa delivered safely so early residents lived comfortably while final phases topped out.',
+        timeLabel: 'Midnight · 34 Years of Landmarks',
+        spec: 'New Cairo · Red Sea · Sharm',
+        elev: 'LINE 04',
+        title: 'Eng. Hazem Mahmoud Ahmed',
+        copy: 'Head of Engineering Departments (ARQA Development Group) · First Settlement, New Cairo · 01222483335 / 01064448579.',
         showCreatorStrip: true,
-        fallback: '../assets/compound.png',
+        fallback: '../assets/projects/the-view-hurghada-b.webp',
         actions: [
-          { label: 'Inspect specs', kind: 'solid', spec: 'compound' },
-          { label: 'Next: Tower line', kind: 'ghost', path: 'tower', startAt: 1 },
-          { label: 'Copy email', kind: 'ghost', copyEmail: true },
+          { label: 'Full CV & Contact', kind: 'solid', practice: true },
+          { label: 'Back to ARQA line', kind: 'ghost', path: 'corporate', startAt: 1 },
+          { label: 'Copy phone', kind: 'ghost', copyPhone: true },
         ],
       },
     ]
   ),
 };
 
-/* ---------- Live Auto Time-of-Day Keyframes (Dawn -> Morning -> Midday -> Golden -> Midnight) ---------- */
+/* ---------- Live Auto Time-of-Day Keyframes ---------- */
 const AUTO_SKY_KEYS = [
   {
     t: 0.0, name: 'DAWN', polarity: 'night',
@@ -618,12 +718,12 @@ function sampleAutoSky(t) {
 }
 
 const state = {
-  pathId: 'tower',
+  pathId: 'corporate',
   skyMode: 'auto',
   activePolarity: 'night',
   activeStop: 0,
   xray: false,
-  specId: 'tower',
+  specId: 'arqa',
   lastFocused: null,
 };
 
@@ -655,12 +755,12 @@ function createGlowSpriteTexture(innerColor, midColor, outerAlpha = 0) {
 
 function createSignpostTexture(num, label, colorCss, maxAniso = 4) {
   const c = document.createElement('canvas');
-  c.width = 640;
+  c.width = 680;
   c.height = 176;
   const ctx = c.getContext('2d');
 
   const r = 56;
-  const x = 18; const y = 20; const w = 604; const h = 136;
+  const x = 18; const y = 20; const w = 644; const h = 136;
   ctx.beginPath();
   ctx.moveTo(x + r, y);
   ctx.lineTo(x + w - r, y);
@@ -681,17 +781,17 @@ function createSignpostTexture(num, label, colorCss, maxAniso = 4) {
 
   ctx.fillStyle = colorCss;
   ctx.beginPath();
-  ctx.arc(76, 88, 13, 0, Math.PI * 2);
+  ctx.arc(70, 88, 13, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.font = '600 38px "JetBrains Mono", monospace';
+  ctx.font = '600 36px "JetBrains Mono", monospace';
   ctx.fillStyle = colorCss;
   ctx.textBaseline = 'middle';
-  ctx.fillText(num, 112, 89);
+  ctx.fillText(num, 102, 89);
 
-  ctx.font = '700 50px "Sora", "Segoe UI", sans-serif';
+  ctx.font = '700 44px "Sora", "Segoe UI", sans-serif';
   ctx.fillStyle = '#F5F7FA';
-  ctx.fillText(label, 186, 90);
+  ctx.fillText(label, 174, 90);
 
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -1038,7 +1138,7 @@ function initSpatialWorld() {
   scene.add(floor);
 
   /* Shared Materials */
-  const activeAccentColor = new THREE.Color(PROJECTS.tower.colorHex);
+  const activeAccentColor = new THREE.Color(WINGS.corporate.colorHex);
   const accentMat = new THREE.MeshBasicMaterial({ color: activeAccentColor.clone() });
   const accentLineMat = new THREE.LineBasicMaterial({ color: activeAccentColor.clone(), transparent: true, opacity: 0.55 });
   const bMaps = createBuildingMaps();
@@ -1102,11 +1202,11 @@ function initSpatialWorld() {
   const xrayCageMat = new THREE.LineBasicMaterial({ color: 0x58c4f6, transparent: true, opacity: 0 });
   const interactiveMeshes = [];
   const monolithEntries = [];
-  let towerXrayOverlayMat = null;
-  let towerXrayCage = null;
+  let b175AltOverlayMat = null;
+  let b175XrayCage = null;
   let heroTowerXrayCage = null;
 
-  function buildWingMonolith(parent, { id, url, colorHex, lx = 0, lz = -94, rotY = 0, rotX = 0, w = 9.2, h = 5.3, elev = 6.2, style = 'standard' }) {
+  function buildWingMonolith(parent, { id, url, altUrl = null, colorHex, lx = 0, lz = -62, rotY = 0, rotX = 0, w = 8.8, h = 5.1, elev = 6.0, style = 'standard' }) {
     const lineEdgeMat = new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity: 0.85 });
     const lineSolidMat = new THREE.MeshBasicMaterial({ color: colorHex });
     const root = new THREE.Group();
@@ -1120,42 +1220,42 @@ function initSpatialWorld() {
     screen.position.z = 0.2;
     screen.userData.projectId = id;
     root.add(screen);
-    const brackets = new THREE.LineSegments(createCornerBrackets(w + 0.95, h + 0.95, 0.85), lineEdgeMat);
+    const brackets = new THREE.LineSegments(createCornerBrackets(w + 0.9, h + 0.9, 0.8), lineEdgeMat);
     brackets.position.z = 0.56;
     root.add(brackets);
     root.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w + 0.5, h + 0.5, 0.44)), lineEdgeMat));
 
-    if (style === 'tower') {
-      towerXrayOverlayMat = new THREE.MeshBasicMaterial({ map: loadTex('../assets/construction.png'), transparent: true, opacity: 0 });
-      const xp = new THREE.Mesh(new THREE.PlaneGeometry(w, h), towerXrayOverlayMat);
+    if (style === 'xray' && altUrl) {
+      b175AltOverlayMat = new THREE.MeshBasicMaterial({ map: loadTex(altUrl), transparent: true, opacity: 0 });
+      const xp = new THREE.Mesh(new THREE.PlaneGeometry(w, h), b175AltOverlayMat);
       xp.position.z = 0.22;
       root.add(xp);
-      towerXrayCage = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w + 1.4, h + 1.8, 1.8, 4, 6, 1)), xrayCageMat);
-      towerXrayCage.position.z = 0.25;
-      root.add(towerXrayCage);
-    } else if (style === 'hospital') {
+      b175XrayCage = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w + 1.4, h + 1.8, 1.8, 4, 6, 1)), xrayCageMat);
+      b175XrayCage.position.z = 0.25;
+      root.add(b175XrayCage);
+    } else if (style === 'fins') {
       for (let i = -3; i <= 3; i++) {
-        const fin = new THREE.Mesh(new THREE.BoxGeometry(0.11, h + 1.15, 0.6), monolithFrameMat);
+        const fin = new THREE.Mesh(new THREE.BoxGeometry(0.11, h + 1.1, 0.6), monolithFrameMat);
         fin.position.set(i * (w / 6.3), 0, -0.35);
         root.add(fin);
       }
-    } else if (style === 'medcenter') {
-      const tb = new THREE.Mesh(new THREE.BoxGeometry(w + 1.9, 0.16, 0.7), monolithFrameMat);
+    } else if (style === 'cantilever') {
+      const tb = new THREE.Mesh(new THREE.BoxGeometry(w + 1.8, 0.16, 0.7), monolithFrameMat);
       tb.position.set(0.55, h / 2 + 0.55, 0.08);
       const sb = new THREE.Mesh(new THREE.BoxGeometry(0.16, h + 0.85, 0.7), monolithFrameMat);
-      sb.position.set(w / 2 + 1.4, 0.15, 0.08);
+      sb.position.set(w / 2 + 1.35, 0.15, 0.08);
       root.add(tb, sb);
-    } else if (style === 'compound') {
-      const c1 = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w + 2.4, 0.06, h + 2.2)), lineEdgeMat);
+    } else if (style === 'contour') {
+      const c1 = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w + 2.2, 0.06, h + 2.0)), lineEdgeMat);
       c1.rotation.x = Math.PI / 2; c1.position.z = -1.0; root.add(c1);
-      const c2 = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w + 4.0, 0.06, h + 3.6)), lineEdgeMat);
+      const c2 = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w + 3.8, 0.06, h + 3.4)), lineEdgeMat);
       c2.rotation.x = Math.PI / 2; c2.position.z = -1.9; root.add(c2);
     }
 
     const tGeo = new THREE.BufferGeometry();
     tGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array([lx, 0.18, lz, lx, elev - h / 2 - 0.35, lz]), 3));
     parent.add(new THREE.Line(tGeo, lineEdgeMat));
-    const bRing = new THREE.Mesh(new THREE.RingGeometry(w * 0.24, w * 0.26, 48), lineSolidMat);
+    const bRing = new THREE.Mesh(new THREE.RingGeometry(w * 0.22, w * 0.24, 48), lineSolidMat);
     bRing.rotation.x = -Math.PI / 2;
     bRing.position.set(lx, 0.05, lz);
     parent.add(bRing);
@@ -1168,7 +1268,7 @@ function initSpatialWorld() {
     parent.add(root);
   }
 
-  /* Helper: Skyscraper Builder for Tower Wing */
+  /* Skyscraper Builder for Corporate Wing */
   function addSkyscraper(parent, { x, z, w, d, h, type = 'setback', accentHex = 0xd9b878 }) {
     const g = new THREE.Group();
     g.position.set(x, 0, z);
@@ -1269,15 +1369,13 @@ function initSpatialWorld() {
     parent.add(g);
   }
 
-  /* Helper: Create Rotated Wing Group */
-  function createWing(project) {
+  function createWing(wing) {
     const g = new THREE.Group();
     g.position.set(HUB.x, 0, HUB.z);
-    g.rotation.y = THREE.MathUtils.degToRad(project.angleDeg);
+    g.rotation.y = THREE.MathUtils.degToRad(wing.angleDeg);
     scene.add(g);
 
-    // Subtle Gateway Arch near the start of each project line (z = -28)
-    const archMat = new THREE.MeshBasicMaterial({ color: project.colorHex, transparent: true, opacity: 0.72 });
+    const archMat = new THREE.MeshBasicMaterial({ color: wing.colorHex, transparent: true, opacity: 0.72 });
     const leftPost = new THREE.Mesh(new THREE.BoxGeometry(0.16, 4.0, 0.16), archMat);
     leftPost.position.set(-4.1, 2.0, -28);
     const rightPost = new THREE.Mesh(new THREE.BoxGeometry(0.16, 4.0, 0.16), archMat);
@@ -1288,23 +1386,22 @@ function initSpatialWorld() {
     return g;
   }
 
-  /* ==================== WING 1: MERIDIAN HORIZON TOWER (+36°, GOLD) ==================== */
-  const towerWing = createWing(PROJECTS.tower);
+  /* ==================== WING 1: ARQA & BUREAU 175 (+36°, GOLD) ==================== */
+  const corporateWing = createWing(WINGS.corporate);
   [
     { x: -13.5, z: -58, w: 6.4, d: 6.4, h: 28, type: 'fins' },
     { x: 13.5, z: -62, w: 6.2, d: 6.2, h: 26, type: 'setback' },
-    { x: -17.5, z: -98, w: 7.4, d: 7.4, h: 40, type: 'octagonal' },
-    { x: 17.0, z: -102, w: 8.6, d: 6.6, h: 38, type: 'twins' },
+    { x: -17.5, z: -102, w: 7.4, d: 7.4, h: 40, type: 'octagonal' },
+    { x: 17.0, z: -106, w: 8.6, d: 6.6, h: 38, type: 'twins' },
     { x: -20.5, z: -138, w: 8.2, d: 8.2, h: 48, type: 'setback' },
     { x: 20.0, z: -140, w: 8.0, d: 8.0, h: 46, type: 'fins' },
     { x: -16.0, z: -178, w: 7.6, d: 7.6, h: 42, type: 'octagonal' },
     { x: 16.0, z: -178, w: 7.8, d: 7.8, h: 44, type: 'setback' },
-  ].forEach((b) => addSkyscraper(towerWing, { ...b, accentHex: PROJECTS.tower.colorHex }));
+  ].forEach((b) => addSkyscraper(corporateWing, { ...b, accentHex: WINGS.corporate.colorHex }));
 
-  // Sculptural Flagship 42-Story Supertall at lz = -168
   const heroTower = new THREE.Group();
   heroTower.position.set(0, 0, -168);
-  const goldMat = new THREE.MeshBasicMaterial({ color: PROJECTS.tower.colorHex });
+  const goldMat = new THREE.MeshBasicMaterial({ color: WINGS.corporate.colorHex });
   let htY = 0;
   [[12.8, 20, 12.8], [10.2, 20, 10.2], [7.8, 18, 7.8], [5.4, 14, 5.4]].forEach(([w, h, d], idx) => {
     const geo = new THREE.BoxGeometry(w, h, d);
@@ -1324,26 +1421,28 @@ function initSpatialWorld() {
   htBeacon.position.y = htY + 22.3;
   heroTower.add(htBeacon);
   beaconMeshes.push(htBeacon);
-  // 3D Structural X-Ray Cage around the Flagship Tower
   heroTowerXrayCage = new THREE.LineSegments(
     new THREE.EdgesGeometry(new THREE.BoxGeometry(14.8, htY + 4, 14.8, 3, 10, 3)),
     xrayCageMat
   );
   heroTowerXrayCage.position.y = (htY + 4) / 2;
   heroTower.add(heroTowerXrayCage);
-  towerWing.add(heroTower);
+  corporateWing.add(heroTower);
 
-  buildWingMonolith(towerWing, {
-    id: 'tower', url: '../assets/skyscraper.png', colorHex: PROJECTS.tower.colorHex,
-    lx: 0, lz: -96, rotY: 0, w: 9.0, h: 5.5, elev: 6.2, style: 'tower',
+  buildWingMonolith(corporateWing, {
+    id: 'arqa', url: '../assets/projects/arqa-ext2.webp', colorHex: WINGS.corporate.colorHex,
+    lx: 0, lz: -62, w: 8.6, h: 5.0, elev: 6.0, style: 'standard',
+  });
+  buildWingMonolith(corporateWing, {
+    id: 'bureau175', url: '../assets/projects/bureau-175-alshams.jpg', altUrl: '../assets/projects/bureau-175-12.jpg',
+    colorHex: WINGS.corporate.colorHex, lx: 0, lz: -104, w: 9.0, h: 5.4, elev: 6.2, style: 'xray',
   });
 
-  /* ==================== WING 2: AL-NOOR REGIONAL MEDICAL CITY (+12°, CYAN) ==================== */
-  const hospitalWing = createWing(PROJECTS.hospital);
-  const cyanAccentMat = new THREE.MeshBasicMaterial({ color: PROJECTS.hospital.colorHex });
-  const cyanEdgeMat = new THREE.LineBasicMaterial({ color: PROJECTS.hospital.colorHex, transparent: true, opacity: 0.35 });
+  /* ==================== WING 2: BUREAU 58 & MASTRO MALL (+12°, CYAN) ==================== */
+  const commercialWing = createWing(WINGS.commercial);
+  const cyanAccentMat = new THREE.MeshBasicMaterial({ color: WINGS.commercial.colorHex });
+  const cyanEdgeMat = new THREE.LineBasicMaterial({ color: WINGS.commercial.colorHex, transparent: true, opacity: 0.35 });
 
-  // Clinical Colonnade Pavilions flanking the Hospital boulevard
   [
     { x: -12.5, z: -64, w: 7.5, h: 10.5, d: 18 },
     { x: 12.5, z: -64, w: 7.5, h: 10.5, d: 18 },
@@ -1353,76 +1452,74 @@ function initSpatialWorld() {
     const geo = new THREE.BoxGeometry(w, h, d);
     const blk = new THREE.Mesh(geo, stoneMat);
     blk.position.set(x, h / 2, z);
-    hospitalWing.add(blk);
-    addEdgeOutline(hospitalWing, geo, x, h / 2, z, cyanEdgeMat);
+    commercialWing.add(blk);
+    addEdgeOutline(commercialWing, geo, x, h / 2, z, cyanEdgeMat);
     const band = new THREE.Mesh(new THREE.BoxGeometry(w + 0.3, 1.8, d - 1.5), glassMat);
     band.position.set(x, h * 0.62, z);
-    hospitalWing.add(band);
+    commercialWing.add(band);
     const strip = new THREE.Mesh(new THREE.BoxGeometry(w + 0.4, 0.25, d + 0.4), cyanAccentMat);
     strip.position.set(x, h + 0.14, z);
-    hospitalWing.add(strip);
+    commercialWing.add(strip);
   });
 
-  // Hero 3D Twin-Wing Hospital Complex + Glazed Skybridge + Rooftop Helipad at lz = -164
-  const hospitalHero = new THREE.Group();
-  hospitalHero.position.set(0, 0, -164);
+  const commercialHero = new THREE.Group();
+  commercialHero.position.set(0, 0, -164);
   [-11.5, 11.5].forEach((wx) => {
     const wingGeo = new THREE.BoxGeometry(11.5, 17.5, 22);
     const wing = new THREE.Mesh(wingGeo, stoneMat);
     wing.position.set(wx, 8.75, 0);
-    hospitalHero.add(wing);
-    addEdgeOutline(hospitalHero, wingGeo, wx, 8.75, 0, cyanEdgeMat);
-    // Horizontal clinical glazing bands
+    commercialHero.add(wing);
+    addEdgeOutline(commercialHero, wingGeo, wx, 8.75, 0, cyanEdgeMat);
     [4.5, 9.5, 14.2].forEach((gy) => {
       const gl = new THREE.Mesh(new THREE.BoxGeometry(11.8, 2.2, 19.5), glassMat);
       gl.position.set(wx, gy, 0);
-      hospitalHero.add(gl);
+      commercialHero.add(gl);
     });
-    // Vertical sunshade louvers
     for (let iz = -8; iz <= 8; iz += 4) {
       const fin = new THREE.Mesh(new THREE.BoxGeometry(12.2, 17.6, 0.28), trimMat);
       fin.position.set(wx, 8.8, iz);
-      hospitalHero.add(fin);
+      commercialHero.add(fin);
     }
     const roofTrim = new THREE.Mesh(new THREE.BoxGeometry(12.1, 0.4, 22.6), cyanAccentMat);
     roofTrim.position.set(wx, 17.7, 0);
-    hospitalHero.add(roofTrim);
+    commercialHero.add(roofTrim);
   });
-  // Elevated Glazed Central Skybridge Atrium
   const skybridge = new THREE.Mesh(new THREE.BoxGeometry(13.0, 4.6, 9.0), glassMat);
   skybridge.position.set(0, 11.2, 0);
-  hospitalHero.add(skybridge);
+  commercialHero.add(skybridge);
   const sbTop = new THREE.Mesh(new THREE.BoxGeometry(13.4, 0.36, 9.4), cyanAccentMat);
   sbTop.position.set(0, 13.7, 0);
   const sbBot = new THREE.Mesh(new THREE.BoxGeometry(13.4, 0.36, 9.4), trimMat);
   sbBot.position.set(0, 8.8, 0);
-  hospitalHero.add(sbTop, sbBot);
-  // Rooftop Helipad on Left Wing
+  commercialHero.add(sbTop, sbBot);
   const helipadDeck = new THREE.Mesh(
     new THREE.CylinderGeometry(4.4, 4.6, 0.55, 36),
     new THREE.MeshBasicMaterial({ map: createHelipadTexture() })
   );
   helipadDeck.position.set(-11.5, 18.2, 0);
-  hospitalHero.add(helipadDeck);
+  commercialHero.add(helipadDeck);
   for (let i = 0; i < 4; i++) {
     const a = (i / 4) * Math.PI * 2;
     const hLight = new THREE.Mesh(new THREE.SphereGeometry(0.24, 8, 8), cyanAccentMat);
     hLight.position.set(-11.5 + Math.cos(a) * 4.7, 18.6, Math.sin(a) * 4.7);
-    hospitalHero.add(hLight);
+    commercialHero.add(hLight);
   }
-  hospitalWing.add(hospitalHero);
+  commercialWing.add(commercialHero);
 
-  buildWingMonolith(hospitalWing, {
-    id: 'hospital', url: '../assets/hospital.png', colorHex: PROJECTS.hospital.colorHex,
-    lx: 0, lz: -96, rotY: 0, w: 9.2, h: 5.2, elev: 6.0, style: 'hospital',
+  buildWingMonolith(commercialWing, {
+    id: 'bureau58', url: '../assets/projects/bureau-58-alshams.jpg', colorHex: WINGS.commercial.colorHex,
+    lx: 0, lz: -62, w: 8.8, h: 5.0, elev: 6.0, style: 'fins',
+  });
+  buildWingMonolith(commercialWing, {
+    id: 'mastro', url: '../assets/projects/mastro-mall.webp', colorHex: WINGS.commercial.colorHex,
+    lx: 0, lz: -104, w: 9.0, h: 5.1, elev: 6.0, style: 'standard',
   });
 
-  /* ==================== WING 3: APEX DIAGNOSTICS & SURGICAL (-12°, VIOLET) ==================== */
-  const surgicalWing = createWing(PROJECTS.medcenter);
-  const violetAccentMat = new THREE.MeshBasicMaterial({ color: PROJECTS.medcenter.colorHex });
-  const violetEdgeMat = new THREE.LineBasicMaterial({ color: PROJECTS.medcenter.colorHex, transparent: true, opacity: 0.38 });
+  /* ==================== WING 3: MEDICAL & INSTITUTIONAL (-12°, VIOLET) ==================== */
+  const medicalWing = createWing(WINGS.medical);
+  const violetAccentMat = new THREE.MeshBasicMaterial({ color: WINGS.medical.colorHex });
+  const violetEdgeMat = new THREE.LineBasicMaterial({ color: WINGS.medical.colorHex, transparent: true, opacity: 0.38 });
 
-  // Precision Diagnostic Pavilions & Plinths
   [
     { x: -12.5, z: -64, w: 7.2, h: 7.5, d: 15 },
     { x: 12.5, z: -64, w: 7.2, h: 7.5, d: 15 },
@@ -1431,61 +1528,59 @@ function initSpatialWorld() {
   ].forEach(({ x, z, w, h, d }) => {
     const plinth = new THREE.Mesh(new THREE.BoxGeometry(w + 1.4, 1.2, d + 1.4), podiumMat);
     plinth.position.set(x, 0.6, z);
-    surgicalWing.add(plinth);
+    medicalWing.add(plinth);
     const geo = new THREE.BoxGeometry(w, h, d);
     const vol = new THREE.Mesh(geo, stoneMat);
     vol.position.set(x, 1.2 + h / 2, z);
-    surgicalWing.add(vol);
-    addEdgeOutline(surgicalWing, geo, x, 1.2 + h / 2, z, violetEdgeMat);
+    medicalWing.add(vol);
+    addEdgeOutline(medicalWing, geo, x, 1.2 + h / 2, z, violetEdgeMat);
     const band = new THREE.Mesh(new THREE.BoxGeometry(w + 0.35, 0.24, d + 0.35), violetAccentMat);
     band.position.set(x, 1.2 + h, z);
-    surgicalWing.add(band);
+    medicalWing.add(band);
   });
 
-  // Hero 3D Cantilevered Surgical & Diagnostics Center at lz = -164
-  const surgicalHero = new THREE.Group();
-  surgicalHero.position.set(0, 0, -164);
-  // Vibration-Isolated Foundation Plinth
+  const medicalHero = new THREE.Group();
+  medicalHero.position.set(0, 0, -164);
   const isoPlinth = new THREE.Mesh(new THREE.BoxGeometry(26, 1.4, 22), podiumMat);
   isoPlinth.position.set(0, 0.7, 0);
   const isoLine = new THREE.Mesh(new THREE.BoxGeometry(26.4, 0.22, 22.4), violetAccentMat);
   isoLine.position.set(0, 1.45, 0);
-  surgicalHero.add(isoPlinth, isoLine);
-  // Double-height Recessed Glazed Reception Forecourt
+  medicalHero.add(isoPlinth, isoLine);
   const atriumGeo = new THREE.BoxGeometry(17.5, 6.8, 13.5);
   const atrium = new THREE.Mesh(atriumGeo, glassMat);
   atrium.position.set(0, 4.9, -2.2);
-  surgicalHero.add(atrium);
-  addEdgeOutline(surgicalHero, atriumGeo, 0, 4.9, -2.2, violetEdgeMat);
-  // Dramatic Cantilevered Upper Clinical Volume (jutting forward +5.2 units!)
+  medicalHero.add(atrium);
+  addEdgeOutline(medicalHero, atriumGeo, 0, 4.9, -2.2, violetEdgeMat);
   const cantGeo = new THREE.BoxGeometry(25.5, 7.6, 16.5);
   const cantBox = new THREE.Mesh(cantGeo, stoneMat);
   cantBox.position.set(0, 12.1, 1.6);
-  surgicalHero.add(cantBox);
-  addEdgeOutline(surgicalHero, cantGeo, 0, 12.1, 1.6, violetEdgeMat);
+  medicalHero.add(cantBox);
+  addEdgeOutline(medicalHero, cantGeo, 0, 12.1, 1.6, violetEdgeMat);
   const cantGlass = new THREE.Mesh(new THREE.BoxGeometry(25.8, 3.0, 14.0), glassMat);
   cantGlass.position.set(0, 12.1, 2.0);
-  surgicalHero.add(cantGlass);
+  medicalHero.add(cantGlass);
   const cantRim = new THREE.Mesh(new THREE.BoxGeometry(26.0, 0.32, 17.0), violetAccentMat);
   cantRim.position.set(0, 16.0, 1.6);
-  surgicalHero.add(cantRim);
-  // Rooftop Clean-Room Mechanical Penthouse
+  medicalHero.add(cantRim);
   const mechPent = new THREE.Mesh(new THREE.BoxGeometry(14, 3.4, 9.5), trimMat);
   mechPent.position.set(0, 17.8, -0.5);
-  surgicalHero.add(mechPent);
-  surgicalWing.add(surgicalHero);
+  medicalHero.add(mechPent);
+  medicalWing.add(medicalHero);
 
-  buildWingMonolith(surgicalWing, {
-    id: 'medcenter', url: '../assets/medcenter.png', colorHex: PROJECTS.medcenter.colorHex,
-    lx: 0, lz: -96, rotY: 0, w: 9.2, h: 5.2, elev: 6.0, style: 'medcenter',
+  buildWingMonolith(medicalWing, {
+    id: 'hospital', url: '../assets/hospital.png', colorHex: WINGS.medical.colorHex,
+    lx: 0, lz: -62, w: 8.8, h: 5.0, elev: 6.0, style: 'cantilever',
+  });
+  buildWingMonolith(medicalWing, {
+    id: 'benisuef', url: '../assets/projects/beni-suef-uni.jpg', colorHex: WINGS.medical.colorHex,
+    lx: 0, lz: -104, w: 8.8, h: 5.2, elev: 6.0, style: 'standard',
   });
 
-  /* ==================== WING 4: PALM CREST MASTERPLAN (-36°, EMERALD) ==================== */
-  const compoundWing = createWing(PROJECTS.compound);
-  const emeraldAccentMat = new THREE.MeshBasicMaterial({ color: PROJECTS.compound.colorHex });
-  const emeraldEdgeMat = new THREE.LineBasicMaterial({ color: PROJECTS.compound.colorHex, transparent: true, opacity: 0.35 });
+  /* ==================== WING 4: STODA & THE VIEW HURGHADA (-36°, EMERALD) ==================== */
+  const masterplanWing = createWing(WINGS.masterplan);
+  const emeraldAccentMat = new THREE.MeshBasicMaterial({ color: WINGS.masterplan.colorHex });
+  const emeraldEdgeMat = new THREE.LineBasicMaterial({ color: WINGS.masterplan.colorHex, transparent: true, opacity: 0.35 });
 
-  // Central Landscaped Green Park Spine + Reflecting Water Pools
   const parkPad1 = new THREE.Mesh(new THREE.BoxGeometry(26, 0.14, 48), parkMat);
   parkPad1.position.set(0, 0.07, -64);
   const parkPad2 = new THREE.Mesh(new THREE.BoxGeometry(44, 0.14, 62), parkMat);
@@ -1494,9 +1589,8 @@ function initSpatialWorld() {
   pool1.position.set(0, 0.1, -66);
   const pool2 = new THREE.Mesh(new THREE.BoxGeometry(8.8, 0.18, 26), waterMat);
   pool2.position.set(0, 0.1, -144);
-  compoundWing.add(parkPad1, parkPad2, pool1, pool2);
+  masterplanWing.add(parkPad1, parkPad2, pool1, pool2);
 
-  // Contemporary Two-Story Villa Builder
   function addVilla(vx, vz, rot = 0) {
     const vg = new THREE.Group();
     vg.position.set(vx, 0.14, vz);
@@ -1515,10 +1609,9 @@ function initSpatialWorld() {
     rim.position.set(0.2, 6.06, 0);
     vg.add(base, gl1, upper, gl2, roof, rim);
     addEdgeOutline(vg, new THREE.BoxGeometry(6.4, 3.0, 5.4), 0, 1.5, 0, emeraldEdgeMat);
-    compoundWing.add(vg);
+    masterplanWing.add(vg);
   }
 
-  // Stylized Architectural Trees
   function addTree(tx, tz, scale = 1) {
     const tg = new THREE.Group();
     tg.position.set(tx, 0.14, tz);
@@ -1527,10 +1620,9 @@ function initSpatialWorld() {
     const crown = new THREE.Mesh(new THREE.ConeGeometry(1.15 * scale, 3.6 * scale, 7), foliageMat);
     crown.position.y = 3.4 * scale;
     tg.add(trunk, crown);
-    compoundWing.add(tg);
+    masterplanWing.add(tg);
   }
 
-  // Phased Villa Clusters lining both sides + termini
   [
     [-11.5, -56, 0.12], [11.5, -56, -0.12],
     [-12.5, -74, 0.08], [12.5, -74, -0.08],
@@ -1540,7 +1632,6 @@ function initSpatialWorld() {
     [-9.5, -172, 0], [9.5, -172, 0],
   ].forEach(([vx, vz, vr]) => addVilla(vx, vz, vr));
 
-  // Grand Clubhouse Pavilion overlooking the reflecting pool at lz = -168
   const club = new THREE.Group();
   club.position.set(0, 0.14, -166);
   const cBase = new THREE.Mesh(new THREE.BoxGeometry(14, 4.4, 8.5), villaGlassMat);
@@ -1550,16 +1641,20 @@ function initSpatialWorld() {
   const cGlow = new THREE.Mesh(new THREE.BoxGeometry(17.7, 0.2, 11.4), emeraldAccentMat);
   cGlow.position.y = 5.0;
   club.add(cBase, cRoof, cGlow);
-  compoundWing.add(club);
+  masterplanWing.add(club);
 
   for (let tz = -46; tz >= -162; tz -= 14) {
     addTree(-6.2, tz, 0.95);
     addTree(6.2, tz, 0.95);
   }
 
-  buildWingMonolith(compoundWing, {
-    id: 'compound', url: '../assets/compound.png', colorHex: PROJECTS.compound.colorHex,
-    lx: 0, lz: -96, rotY: 0, rotX: -0.2, w: 9.4, h: 5.25, elev: 6.2, style: 'compound',
+  buildWingMonolith(masterplanWing, {
+    id: 'stoda', url: '../assets/projects/stoda-ilcazar.jpg', colorHex: WINGS.masterplan.colorHex,
+    lx: 0, lz: -62, rotX: -0.1, w: 8.8, h: 4.9, elev: 6.0, style: 'contour',
+  });
+  buildWingMonolith(masterplanWing, {
+    id: 'theview', url: '../assets/projects/the-view-hurghada-b.webp', colorHex: WINGS.masterplan.colorHex,
+    lx: 0, lz: -104, rotX: -0.16, w: 9.0, h: 5.2, elev: 6.2, style: 'standard',
   });
 
   /* ==================== BUILD ALL 4 GLOWING CLICKABLE 3D PROJECT LINES ==================== */
@@ -1567,14 +1662,13 @@ function initSpatialWorld() {
   const pulseGlowTex = createGlowSpriteTexture('rgba(255,255,255,0.95)', 'rgba(255,255,255,0.35)');
   const lineInteractables = [];
 
-  PROJECT_ORDER.forEach((id) => {
+  WING_ORDER.forEach((id) => {
     const p = PATHS[id];
-    const proj = PROJECTS[id];
+    const wing = WINGS[id];
     const camCurve = new THREE.CatmullRomCurve3(p.camPoints.map((v) => new THREE.Vector3(...v)));
     const lookCurve = new THREE.CatmullRomCurve3(p.lookPoints.map((v) => new THREE.Vector3(...v)));
     const ribbonCurve = new THREE.CatmullRomCurve3(p.ribbonPoints.map((v) => new THREE.Vector3(...v)));
 
-    // Bright core glowing tube
     const coreMat = new THREE.MeshBasicMaterial({
       color: p.ribbonColor,
       transparent: true,
@@ -1583,7 +1677,6 @@ function initSpatialWorld() {
     const coreMesh = new THREE.Mesh(new THREE.TubeGeometry(ribbonCurve, 96, 0.17, 8, false), coreMat);
     scene.add(coreMesh);
 
-    // Outer translucent glow sheath
     const haloMat = new THREE.MeshBasicMaterial({
       color: p.ribbonColor,
       transparent: true,
@@ -1594,7 +1687,6 @@ function initSpatialWorld() {
     const haloMesh = new THREE.Mesh(new THREE.TubeGeometry(ribbonCurve, 72, 0.44, 8, false), haloMat);
     scene.add(haloMesh);
 
-    // Wide invisible clickable hit-tube along the whole line
     const hitMesh = new THREE.Mesh(
       new THREE.TubeGeometry(ribbonCurve, 48, 1.75, 6, false),
       new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
@@ -1603,21 +1695,19 @@ function initSpatialWorld() {
     scene.add(hitMesh);
     lineInteractables.push(hitMesh);
 
-    // Floating 3D Project Signpost Sprite above the gateway
     const signMat = new THREE.SpriteMaterial({
-      map: createSignpostTexture(proj.number, proj.shortLabel, proj.colorCss, maxAniso),
+      map: createSignpostTexture(wing.number, wing.shortLabel, wing.colorCss, maxAniso),
       transparent: true,
       depthWrite: false,
       fog: false,
     });
     const signpost = new THREE.Sprite(signMat);
     signpost.position.set(...p.signpostPos);
-    signpost.scale.set(9.4, 2.65, 1);
+    signpost.scale.set(9.8, 2.55, 1);
     signpost.userData.lineId = id;
     scene.add(signpost);
     lineInteractables.push(signpost);
 
-    // 2 Animated Light Pulses gliding along each project line
     const pulses = [0.08, 0.58].map((phase) => {
       const sprite = new THREE.Sprite(
         new THREE.SpriteMaterial({
@@ -1696,7 +1786,7 @@ function initSpatialWorld() {
   updateAdaptiveFov();
   window.addEventListener('resize', updateAdaptiveFov);
 
-  /* Pointer Parallax + Raycast (Monoliths + All 4 3D Project Lines & Signposts) + Touch Orbit */
+  /* Pointer Parallax + Raycast (8 Project Monoliths + All 4 3D Lines & Signposts) + Touch Orbit */
   const raycaster = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
   const allRayTargets = [...interactiveMeshes, ...lineInteractables];
@@ -1759,7 +1849,7 @@ function initSpatialWorld() {
   window.addEventListener('scroll', readScrollT, { passive: true });
 
   switchPath3D = (pathId) => {
-    activeAccentColor.setHex(PROJECTS[pathId].colorHex);
+    activeAccentColor.setHex(WINGS[pathId].colorHex);
   };
 
   function applyPolarity(polarity) {
@@ -1791,8 +1881,8 @@ function initSpatialWorld() {
     smoothDragYaw += (dragOrbitYaw - smoothDragYaw) * dampCam;
 
     const route = routeObjects[state.pathId];
-    route.camCurve.getPointAt(smoothScrollT, desiredCam);
-    route.lookCurve.getPointAt(smoothScrollT, desiredLook);
+    route.camCurve.getPoint(smoothScrollT, desiredCam);
+    route.lookCurve.getPoint(smoothScrollT, desiredLook);
 
     const driftX = REDUCED_MOTION ? 0 : Math.sin(now * 0.00042) * 0.24;
     const driftY = REDUCED_MOTION ? 0 : Math.cos(now * 0.00032) * 0.14;
@@ -1808,14 +1898,12 @@ function initSpatialWorld() {
     skyDome.position.copy(camera.position);
     celestialGroup.position.copy(camera.position);
 
-    // Sample sky (live Dawn->Midnight in Auto mode, or locked override)
     const sky = state.skyMode === 'auto' ? sampleAutoSky(smoothScrollT) : LOCKED_SKY[state.skyMode];
     applyPolarity(sky.polarity);
 
     const telTime = document.getElementById('telemetry-time');
     if (telTime) telTime.textContent = sky.name;
 
-    // Celestial Sun & Moon smooth orbital arc
     sunGroup.position.set(sky.sunX, sky.sunY, -225);
     sunGroup.visible = sky.sunAlpha > 0.03;
     sunCore.material.opacity = sky.sunAlpha;
@@ -1833,7 +1921,6 @@ function initSpatialWorld() {
     skyUniforms.uGlowDir.value.lerpVectors(moonDir, sunDir, THREE.MathUtils.clamp(sky.sunAlpha, 0, 1)).normalize();
     keyLight.position.copy(skyUniforms.uGlowDir.value).multiplyScalar(150);
 
-    // Sky dome & fog
     scene.background.lerp(sky.zenith, dampSky);
     scene.fog.color.lerp(sky.fog, dampSky);
     scene.fog.density += (sky.fogDensity - scene.fog.density) * dampSky;
@@ -1844,7 +1931,6 @@ function initSpatialWorld() {
     skyUniforms.uGlowStrength.value += (sky.glowStrength - skyUniforms.uGlowStrength.value) * dampSky;
     starMat.opacity += (sky.stars - starMat.opacity) * dampSky;
 
-    // Buildings & material day/night/wire updates
     if (lastUseDayMap !== sky.useDayMap) {
       lastUseDayMap = sky.useDayMap;
       glassMat.map = sky.useDayMap ? bMaps.dayMap : bMaps.nightMap;
@@ -1880,7 +1966,6 @@ function initSpatialWorld() {
     moteMat.color.lerp(currentAccent, dampSky);
     beaconMeshes.forEach((b) => { b.visible = !sky.wireOnly; });
 
-    // Animate all 4 branching project lines, signposts, and traveling light pulses
     const pulseTime = now * 0.00014;
     Object.entries(routeObjects).forEach(([id, obj]) => {
       const isActive = id === state.pathId;
@@ -1890,7 +1975,7 @@ function initSpatialWorld() {
       obj.haloMat.opacity += (targetHaloOp - obj.haloMat.opacity) * dampCam;
 
       const targetSignScale = isActive ? 1.12 : obj.hovered ? 1.08 : 0.95;
-      signTargetScale.set(9.4 * targetSignScale, 2.65 * targetSignScale, 1);
+      signTargetScale.set(9.8 * targetSignScale, 2.55 * targetSignScale, 1);
       obj.signpost.scale.lerp(signTargetScale, dampCam);
       obj.signpost.material.opacity += ((isActive || obj.hovered ? 1.0 : 0.84) - obj.signpost.material.opacity) * dampCam;
 
@@ -1918,9 +2003,9 @@ function initSpatialWorld() {
 
     const targetXray = state.xray ? 1 : 0;
     xrayMix += (targetXray - xrayMix) * dampXray;
-    if (towerXrayOverlayMat) towerXrayOverlayMat.opacity = xrayMix;
+    if (b175AltOverlayMat) b175AltOverlayMat.opacity = xrayMix;
     xrayCageMat.opacity = xrayMix * 0.92;
-    if (towerXrayCage) towerXrayCage.visible = xrayMix > 0.02;
+    if (b175XrayCage) b175XrayCage.visible = xrayMix > 0.02;
     if (heroTowerXrayCage) heroTowerXrayCage.visible = xrayMix > 0.02;
 
     renderer.render(scene, camera);
@@ -1951,11 +2036,7 @@ function renderStopHud() {
   const stop = path.stops[state.activeStop];
   if (!stop) return;
 
-  if (stop.autoXray) {
-    state.xray = true;
-  } else {
-    state.xray = false;
-  }
+  state.xray = !!stop.autoXray;
 
   hudCard.classList.add('is-swapping');
   window.setTimeout(() => {
@@ -1981,11 +2062,11 @@ function renderStopHud() {
       btn.textContent = a.label;
       if (a.xray) {
         btn.setAttribute('aria-pressed', String(state.xray));
-        btn.textContent = state.xray ? 'Finished facade' : 'X-Ray core';
+        btn.textContent = state.xray ? 'Exterior facade' : 'Courtyard & X-Ray';
         btn.addEventListener('click', () => {
           state.xray = !state.xray;
           btn.setAttribute('aria-pressed', String(state.xray));
-          btn.textContent = state.xray ? 'Finished facade' : 'X-Ray core';
+          btn.textContent = state.xray ? 'Exterior facade' : 'Courtyard & X-Ray';
         });
       } else if (a.spec) {
         btn.addEventListener('click', () => openSpecSheet(a.spec));
@@ -1993,11 +2074,11 @@ function renderStopHud() {
         btn.addEventListener('click', () => openSheet(practiceSheet));
       } else if (a.creator) {
         btn.addEventListener('click', () => openSheet(creatorSheet));
-      } else if (a.copyEmail) {
+      } else if (a.copyPhone) {
         btn.addEventListener('click', () => {
-          copyText(INQUIRY_EMAIL, document.getElementById('hud-feedback'), `Copied: ${INQUIRY_EMAIL}`);
-          btn.textContent = 'Email copied';
-          window.setTimeout(() => { btn.textContent = 'Copy email'; }, 2200);
+          copyText(CONTACT_PHONE, document.getElementById('hud-feedback'), `Copied: ${CONTACT_PHONE}`);
+          btn.textContent = 'Phone copied';
+          window.setTimeout(() => { btn.textContent = 'Copy phone'; }, 2200);
         });
       } else if (typeof a.jump === 'number') {
         btn.addEventListener('click', () => jumpToStop(a.jump));
@@ -2070,8 +2151,20 @@ function populateSpecSheet(id) {
   document.getElementById('spec-title').textContent = p.title;
   const img = document.getElementById('spec-img');
   img.hidden = false;
-  img.src = id === 'tower' && state.xray ? p.altImage : p.image;
+  img.src = p.image;
   img.alt = p.alt;
+
+  const img2 = document.getElementById('spec-img-secondary');
+  if (img2) {
+    if (p.secondaryImage) {
+      img2.hidden = false;
+      img2.src = p.secondaryImage;
+      img2.alt = `${p.title} additional view`;
+    } else {
+      img2.hidden = true;
+    }
+  }
+
   document.getElementById('spec-summary').textContent = p.summary;
   document.getElementById('spec-challenge').textContent = p.challenge;
   document.getElementById('spec-codes').textContent = p.codes;
@@ -2135,10 +2228,10 @@ document.getElementById('spec-next')?.addEventListener('click', () => {
   populateSpecSheet(PROJECT_ORDER[(i + 1) % PROJECT_ORDER.length]);
 });
 document.getElementById('spec-fly-btn')?.addEventListener('click', () => {
-  const id = state.specId;
+  const p = PROJECTS[state.specId];
   closeSheets();
-  if (PATHS[id]) {
-    selectPath(id, 2);
+  if (p && PATHS[p.wing]) {
+    selectPath(p.wing, p.stop);
   }
 });
 

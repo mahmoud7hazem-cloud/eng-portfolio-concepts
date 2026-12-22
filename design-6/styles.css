@@ -14,9 +14,9 @@ html[data-theme="night"] {
   --sheet-shadow: 0 -16px 48px rgba(0, 0, 0, 0.58);
 }
 
-html[data-theme="night"][data-line="hospital"] { --accent: #58C4F6; --mode-dot: #58C4F6; }
-html[data-theme="night"][data-line="medcenter"] { --accent: #B79CFF; --mode-dot: #B79CFF; }
-html[data-theme="night"][data-line="compound"] { --accent: #5FD4A0; --mode-dot: #5FD4A0; }
+html[data-theme="night"][data-line="commercial"] { --accent: #58C4F6; --mode-dot: #58C4F6; }
+html[data-theme="night"][data-line="medical"] { --accent: #B79CFF; --mode-dot: #B79CFF; }
+html[data-theme="night"][data-line="masterplan"] { --accent: #5FD4A0; --mode-dot: #5FD4A0; }
 
 html[data-theme="day"] {
   --bg: #E6EBF0;
@@ -33,9 +33,9 @@ html[data-theme="day"] {
   --sheet-shadow: 0 -16px 48px rgba(16, 20, 26, 0.18);
 }
 
-html[data-theme="day"][data-line="hospital"] { --accent: #145B8A; --mode-dot: #145B8A; }
-html[data-theme="day"][data-line="medcenter"] { --accent: #5B38A8; --mode-dot: #5B38A8; }
-html[data-theme="day"][data-line="compound"] { --accent: #146B48; --mode-dot: #146B48; }
+html[data-theme="day"][data-line="commercial"] { --accent: #145B8A; --mode-dot: #145B8A; }
+html[data-theme="day"][data-line="medical"] { --accent: #5B38A8; --mode-dot: #5B38A8; }
+html[data-theme="day"][data-line="masterplan"] { --accent: #146B48; --mode-dot: #146B48; }
 
 html[data-theme="wire"] {
   --bg: #061526;
@@ -784,6 +784,11 @@ img {
   object-fit: cover;
   border-radius: var(--radius-md);
   border: 1px solid var(--hud-border);
+  margin-bottom: 0.75rem;
+}
+
+.spec-photo-secondary {
+  aspect-ratio: 16 / 9;
   margin-bottom: 1rem;
 }
 
@@ -912,7 +917,7 @@ img {
     left: 50%;
     top: max(0.65rem, env(safe-area-inset-top));
     transform: translateX(-50%);
-    width: 408px;
+    width: 448px;
   }
 
   .path-btn {
