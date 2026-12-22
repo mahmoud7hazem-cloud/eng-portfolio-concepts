@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="night" data-line="corporate">
+<html lang="en" data-theme="night" data-line="arqa" data-webgl="pending">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#070A0F" id="theme-color-meta">
   <title>Eng. Hazem Mahmoud — Spatial 3D Portfolio</title>
-  <meta name="description" content="Interactive 3D architectural portfolio for Eng. Hazem Mahmoud Mahmoud Ahmed — Head of Engineering Departments at ARQA Development Group, B.Sc. Civil/Structural Engineering (Ain Shams University, 1991), 34+ years across Egypt's flagship towers, hospitals, business parks, and resorts. Built by Mahmoud Hazem.">
+  <meta name="description" content="Interactive 3D architectural portfolio for Eng. Hazem Mahmoud Mahmoud Ahmed — Head of Engineering Departments at ARQA Development Group, B.Sc. Civil/Structural Engineering (Ain Shams University, 1991), 34+ years across Egypt's flagship towers, business parks, hospitals, universities, and resorts. Built by Mahmoud Hazem.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D9B878' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpolygon points='12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5'/%3E%3Cpath d='M12 12l8-4.5M12 12v9M12 12L4 7.5'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,15 +23,15 @@
   <a class="skip-link" href="#hud-stage">Skip to controls</a>
 
   <!-- Full-Viewport Live 3D World -->
-  <canvas id="world-3d" aria-label="Interactive 3D architectural world with four branching project flight lines for Eng. Hazem Mahmoud." role="img"></canvas>
+  <canvas id="world-3d" aria-label="Interactive 3D architectural world with eight single-project chronological flight lines for Eng. Hazem Mahmoud." role="img"></canvas>
 
-  <!-- Graceful WebGL Fallback -->
+  <!-- Graceful WebGL Fallback (image mounted dynamically only when fallback is active) -->
   <div class="webgl-fallback" id="webgl-fallback" hidden>
-    <img id="fallback-bg" src="../assets/projects/bureau-175-alshams.jpg" alt="Bureau 175 Fifth Settlement New Cairo">
+    <div class="fallback-media" id="fallback-media"></div>
     <div class="fallback-scrim"></div>
   </div>
 
-  <!-- Minimal Fixed Top Bar + 4-Project Line Switcher -->
+  <!-- Minimal Fixed Top Bar + 8-Project Line Switcher -->
   <header class="hud-top">
     <div class="hud-top-row">
       <button class="brand" type="button" data-jump="0">
@@ -43,7 +43,7 @@
       </button>
 
       <div class="top-actions">
-        <button class="hud-pill" id="mode-cycle-btn" type="button" aria-label="Switch sky atmosphere mode">
+        <button class="hud-pill" id="mode-cycle-btn" type="button" aria-label="Switch atmosphere mode">
           <span class="mode-dot" aria-hidden="true"></span>
           <span id="mode-label">Auto</span>
         </button>
@@ -51,34 +51,50 @@
       </div>
     </div>
 
-    <nav class="path-switcher" id="path-switcher" role="tablist" aria-label="Select 3D project line">
-      <button class="path-btn is-active" type="button" role="tab" aria-selected="true" data-path="corporate">
+    <nav class="path-switcher" id="path-switcher" role="tablist" aria-label="Select project line">
+      <button class="path-btn is-active" type="button" role="tab" aria-selected="true" data-path="arqa">
         <span class="path-dot" style="--dot:#D9B878" aria-hidden="true"></span>
-        <span>ARQA &amp; B175</span>
+        <span>ARQA</span>
       </button>
-      <button class="path-btn" type="button" role="tab" aria-selected="false" data-path="commercial">
+      <button class="path-btn" type="button" role="tab" aria-selected="false" data-path="bureau175">
+        <span class="path-dot" style="--dot:#E5A96D" aria-hidden="true"></span>
+        <span>Bureau 175</span>
+      </button>
+      <button class="path-btn" type="button" role="tab" aria-selected="false" data-path="bureau58">
         <span class="path-dot" style="--dot:#58C4F6" aria-hidden="true"></span>
-        <span>B58 &amp; Mall</span>
+        <span>Bureau 58</span>
       </button>
-      <button class="path-btn" type="button" role="tab" aria-selected="false" data-path="medical">
+      <button class="path-btn" type="button" role="tab" aria-selected="false" data-path="maestro">
+        <span class="path-dot" style="--dot:#76A8FF" aria-hidden="true"></span>
+        <span>Maestro Mall</span>
+      </button>
+      <button class="path-btn" type="button" role="tab" aria-selected="false" data-path="hospital">
         <span class="path-dot" style="--dot:#B79CFF" aria-hidden="true"></span>
-        <span>Medical</span>
+        <span>Union Hospital</span>
       </button>
-      <button class="path-btn" type="button" role="tab" aria-selected="false" data-path="masterplan">
+      <button class="path-btn" type="button" role="tab" aria-selected="false" data-path="benisuef">
+        <span class="path-dot" style="--dot:#E096D4" aria-hidden="true"></span>
+        <span>Beni Suef Uni</span>
+      </button>
+      <button class="path-btn" type="button" role="tab" aria-selected="false" data-path="stoda">
         <span class="path-dot" style="--dot:#5FD4A0" aria-hidden="true"></span>
-        <span>Resorts</span>
+        <span>STODA</span>
+      </button>
+      <button class="path-btn" type="button" role="tab" aria-selected="false" data-path="theview">
+        <span class="path-dot" style="--dot:#45D3C2" aria-hidden="true"></span>
+        <span>The View</span>
       </button>
     </nav>
   </header>
 
-  <!-- Desktop Right-Side Telemetry (Elevation & Time-of-Day) -->
+  <!-- Desktop Right-Side Telemetry (Phase & Time-of-Day) -->
   <aside class="telemetry" aria-hidden="true">
-    <span class="telemetry-val mono-num" id="telemetry-elev">1992</span>
+    <span class="telemetry-val mono-num" id="telemetry-elev">DAY 1</span>
     <div class="telemetry-track"><span class="telemetry-fill" id="telemetry-fill"></span></div>
     <span class="telemetry-val mono-num" id="telemetry-time">DAWN</span>
   </aside>
 
-  <!-- Native 5-Stop Scroll Runway per Project Line -->
+  <!-- Native 5-Stop Scroll Runway per Project Line (Day 1 -> Structure -> Delivery -> Finished -> 50/50 Before/After) -->
   <div class="scroll-runway" aria-hidden="true">
     <div class="runway-stop"></div>
     <div class="runway-stop"></div>
@@ -91,11 +107,21 @@
   <main class="hud-stage" id="hud-stage" aria-live="polite">
     <section class="hud-card" id="active-hud">
       <div class="hud-meta-row">
-        <span class="hud-time mono-num" id="hud-time">Line 01 · Dawn</span>
-        <span class="hud-spec mono-num" id="hud-spec">ARQA Development Group</span>
+        <span class="hud-time mono-num" id="hud-time">Line 01 · Day 1</span>
+        <span class="hud-spec mono-num" id="hud-spec">Oct 2024–Present</span>
       </div>
-      <h1 class="hud-title" id="hud-title">Eng. Hazem Mahmoud</h1>
-      <p class="hud-copy" id="hud-copy">Head of Engineering Departments at ARQA Development Group. Four branching 3D lines showcase 34+ years of Egypt's corporate HQs, hospitals, universities, and resorts.</p>
+      <h1 class="hud-title" id="hud-title">ARQA — I Business Park</h1>
+      <p class="hud-copy" id="hud-copy">Head of Engineering Departments at ARQA Development Group across New Administrative Capital smart towers, Annex 26, and Ritz New Zayed.</p>
+
+      <!-- 50/50 Halved Before / After Comparison (mounted on final stop of each project line) -->
+      <div class="compare-frame" id="compare-frame" hidden aria-label="50/50 Before and After comparison">
+        <div class="compare-half compare-before" id="compare-before"></div>
+        <div class="compare-divider" aria-hidden="true">
+          <span class="compare-divider-tag mono-num">50/50</span>
+        </div>
+        <div class="compare-half compare-after" id="compare-after"></div>
+      </div>
+
       <dl class="hero-stats" id="hero-stats">
         <div>
           <dt>Experience</dt>
@@ -124,33 +150,33 @@
     </section>
   </main>
 
-  <!-- Floating Bottom Spatial Scrubber Dock (Dynamic per Project Line) -->
-  <nav class="spatial-dock" aria-label="Project line stops">
+  <!-- Floating Bottom Spatial Scrubber Dock -->
+  <nav class="spatial-dock" aria-label="Project timeline stops and specifications">
     <div class="dock-progress" aria-hidden="true"><span id="dock-progress-fill"></span></div>
     <div class="dock-rail" id="dock-rail">
-      <button class="dock-btn is-active" type="button" data-jump="0">Hub</button>
-      <button class="dock-btn" type="button" data-jump="1">ARQA</button>
-      <button class="dock-btn" type="button" data-jump="2">B175</button>
-      <button class="dock-btn" type="button" data-jump="3">Crown</button>
-      <button class="dock-btn" type="button" data-jump="4">Specs</button>
+      <button class="dock-btn is-active" type="button" data-jump="0">Day 1</button>
+      <button class="dock-btn" type="button" data-jump="1">Structure</button>
+      <button class="dock-btn" type="button" data-jump="2">Delivery</button>
+      <button class="dock-btn" type="button" data-jump="3">Finished</button>
+      <button class="dock-btn" type="button" data-jump="4">Before/After</button>
+      <button class="dock-btn dock-btn-specs" id="dock-specs-btn" type="button" data-open-active-spec>Specs</button>
     </div>
   </nav>
 
   <!-- Shared Sheet Backdrop -->
   <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
 
-  <!-- Engineering Spec Sheet -->
+  <!-- Engineering Spec Sheet (images mounted dynamically only when available) -->
   <aside class="sheet" id="spec-sheet" role="dialog" aria-modal="true" aria-labelledby="spec-title" hidden>
     <div class="sheet-handle" aria-hidden="true"></div>
     <div class="sheet-header">
-      <h2 id="spec-title">Bureau 175 — LEED Gold</h2>
+      <h2 id="spec-title">Project Specifications</h2>
       <button class="sheet-close" type="button" data-close-sheet aria-label="Close specifications">
         <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5l9 9M13.5 4.5l-9 9"/></svg>
       </button>
     </div>
     <div class="sheet-body">
-      <img id="spec-img" class="spec-photo" alt="" hidden>
-      <img id="spec-img-secondary" class="spec-photo spec-photo-secondary" alt="" hidden>
+      <div class="spec-media" id="spec-media"></div>
       <p class="spec-summary" id="spec-summary"></p>
       <dl class="spec-grid" id="spec-grid"></dl>
       <div class="spec-block">
@@ -167,7 +193,7 @@
         <button class="btn-ghost btn-sm" id="spec-prev" type="button">Previous</button>
         <button class="btn-ghost btn-sm" id="spec-next" type="button">Next</button>
       </div>
-      <button class="btn-solid btn-sm" id="spec-fly-btn" type="button">Fly this line</button>
+      <button class="btn-solid btn-sm" id="spec-fly-btn" type="button">Open project line</button>
     </div>
   </aside>
 
@@ -181,7 +207,7 @@
       </button>
     </div>
     <div class="sheet-body">
-      <img class="spec-photo" src="../assets/projects/bureau-175-12.jpg" alt="Bureau 175 courtyard and glass curtain wall in New Cairo">
+      <div class="spec-media" id="practice-media"></div>
       <p class="spec-summary"><strong>Eng. Hazem Mahmoud Mahmoud Ahmed</strong> — Civil &amp; Structural Engineer (B.Sc. Civil Engineering, Ain Shams University, 1991; Specialization: Structural Engineering, Graduation Project: Concrete). Based in Al-Qoronfel, First Settlement, New Cairo.</p>
       <dl class="spec-grid">
         <div>
@@ -269,7 +295,7 @@
     </div>
     <div class="sheet-footer">
       <a class="btn-ghost btn-sm" href="tel:+201222483335">Call 01222483335</a>
-      <button class="btn-solid btn-sm" type="button" data-close-sheet>Return to 3D world</button>
+      <button class="btn-solid btn-sm" id="practice-close-cta" type="button" data-close-sheet>Return to portfolio</button>
     </div>
   </aside>
 
@@ -283,15 +309,15 @@
       </button>
     </div>
     <div class="sheet-body">
-      <p class="spec-summary">Multi-line 3D WebGL architectural portfolio showcasing Eng. Hazem Mahmoud's real 34-year engineering record across four branching wings with verified project photography and a live Dawn-to-Midnight sky.</p>
+      <p class="spec-summary">Multi-line 3D WebGL architectural portfolio showcasing Eng. Hazem Mahmoud's real 34-year engineering record across eight dedicated single-project timelines from Day 1 to finished product, culminating in a 50/50 Before/After comparison.</p>
       <dl class="spec-grid">
         <div>
           <dt>Project Lines</dt>
-          <dd>4 Branching 3D Wings</dd>
+          <dd>8 Single-Project Timelines</dd>
         </div>
         <div>
-          <dt>Sky Engine</dt>
-          <dd>Auto Dawn → Midnight</dd>
+          <dt>Progression</dt>
+          <dd>Day 1 → 50/50 Before/After</dd>
         </div>
         <div>
           <dt>Atmospheres</dt>
