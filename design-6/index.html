@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F7F7F5">
+  <title>Eng. Hazem Mahmoud — Maquette 3D</title>
+  <meta name="description" content="Phone-first interactive 3D architectural portfolio for Eng. Hazem Mahmoud, Civil &amp; Architectural Engineer and Head of Engineering. Designed and built by Mahmoud Hazem.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A4D7C' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpolygon points='12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5'/%3E%3Cpath d='M12 12l8-4.5M12 12v9M12 12L4 7.5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#stage">Skip to 3D stage</a>
+
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#stage">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5"/>
+          <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>
+        </svg>
+        <span class="brand-name">Eng. Hazem Mahmoud</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#stage">3D Stage</a>
+        <a href="#works">Works</a>
+        <a href="#compare">Process</a>
+        <a href="#practice">Practice</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <a class="top-link" href="../index.html">All 6</a>
+        <button class="top-btn" type="button" data-open-creator>Builder</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero + Live 3D Architectural Maquette Stage -->
+    <section id="stage" class="hero-stage" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">Eng. Hazem Mahmoud</h1>
+          <p class="hero-lead">Head of Engineering — Civil &amp; Architectural. Turning complex blueprints into skyscrapers, tertiary hospitals, medical centers, and masterplanned compounds.</p>
+
+          <dl class="hero-metrics" aria-label="Leadership scale">
+            <div>
+              <dt>Experience</dt>
+              <dd class="mono-num">20+ yrs</dd>
+            </div>
+            <div>
+              <dt>Delivered</dt>
+              <dd class="mono-num">40+ builds</dd>
+            </div>
+            <div>
+              <dt>Teams Led</dt>
+              <dd class="mono-num">120+ eng</dd>
+            </div>
+          </dl>
+
+          <div class="hero-cta-row">
+            <a class="btn-primary" href="#works">Explore landmarks</a>
+            <button class="btn-secondary" type="button" data-open-spec="tower">Inspect lead specs</button>
+          </div>
+        </div>
+
+        <div class="stage-column">
+          <div class="stage-frame" id="stage-frame">
+            <canvas id="maquette-canvas" aria-label="Interactive 3D architectural scale model. Drag horizontally to orbit." role="img"></canvas>
+
+            <!-- Graceful WebGL Fallback Preview -->
+            <img id="maquette-fallback" class="stage-fallback" src="../assets/skyscraper.png" alt="Meridian Horizon Tower architectural preview" hidden>
+
+            <div class="stage-top-meta">
+              <span class="stage-tag mono-num" id="stage-code">M-01</span>
+              <span class="stage-scale mono-num" id="stage-scale">1:500</span>
+            </div>
+
+            <div class="stage-controls" role="group" aria-label="3D view controls">
+              <button class="stage-pill-btn" id="wireframe-toggle" type="button" aria-pressed="false">
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="9 2 16 6 16 12 9 16 2 12 2 6"/>
+                  <path d="M9 9l7-3M9 9v7M9 9L2 6"/>
+                </svg>
+                <span id="wireframe-label">Lines</span>
+              </button>
+              <button class="stage-pill-btn stage-icon-btn" id="reset-orbit-btn" type="button" aria-label="Reset 3D camera angle" title="Reset angle">
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.5 9a5.5 5.5 0 1 0 1.6-3.9L3.5 6.7"/>
+                  <path d="M3.5 3.5v3.2h3.2"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="stage-hint" id="stage-hint" aria-hidden="true">
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.5 9h9M6.5 6.8 4.2 9l2.3 2.2M11.5 6.8 13.8 9l-2.3 2.2"/>
+              </svg>
+              <span>Drag to orbit 360°</span>
+            </div>
+          </div>
+
+          <!-- Segmented 3D Model Switcher with Gliding Active Pill -->
+          <div class="model-switcher" id="model-switcher" role="tablist" aria-label="Select 3D architectural model">
+            <span class="switcher-glider" id="switcher-glider" aria-hidden="true"></span>
+            <button class="switcher-btn is-active" type="button" role="tab" aria-selected="true" data-model="tower">Tower</button>
+            <button class="switcher-btn" type="button" role="tab" aria-selected="false" data-model="hospital">Hospital</button>
+            <button class="switcher-btn" type="button" role="tab" aria-selected="false" data-model="medcenter">Medical</button>
+            <button class="switcher-btn" type="button" role="tab" aria-selected="false" data-model="compound">Compound</button>
+          </div>
+
+          <div class="active-model-bar">
+            <div class="active-model-info">
+              <h2 id="active-model-title">Meridian Horizon Tower</h2>
+              <p id="active-model-spec" class="mono-num">42F · 88,000 m² · Post-tensioned core</p>
+            </div>
+            <button class="btn-outline-sm" id="active-spec-btn" type="button">
+              <span>Specs</span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 3.5h6.5V10M12.5 3.5 4 12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phone-First Swipeable Flagship Works Reel -->
+    <section id="works" class="section works-section" aria-labelledby="works-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="works-title">Flagship landmarks</h2>
+            <p class="section-sub">Swipe through representative commissions. Tap any build to load its 3D maquette or inspect engineering specs.</p>
+          </div>
+          <div class="reel-controls" aria-label="Works reel navigation">
+            <button class="reel-arrow" id="reel-prev" type="button" aria-label="Previous landmark">
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.5 6.5 9 11 13.5"/></svg>
+            </button>
+            <button class="reel-arrow" id="reel-next" type="button" aria-label="Next landmark">
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5 11.5 9 7 13.5"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="works-reel" id="works-reel" role="region" aria-label="Landmark projects">
+        <article class="work-card" data-work="tower">
+          <div class="work-media">
+            <img src="../assets/skyscraper.png" alt="Meridian Horizon Tower contemporary glass and concrete skyscraper at twilight" loading="lazy">
+            <span class="work-sector">High-Rise</span>
+          </div>
+          <div class="work-body">
+            <h3>Meridian Horizon Tower</h3>
+            <p class="work-meta mono-num">42F · 88,000 m² · 168 m</p>
+            <p class="work-desc">Reinforced concrete shear core with post-tensioned slabs engineered for wind-tunnel stability and rapid floor cycling.</p>
+            <div class="work-actions">
+              <button class="btn-card-primary" type="button" data-load-3d="tower">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="8 2 14 5.5 14 10.5 8 14 2 10.5 2 5.5"/><path d="M8 8l6-2.5M8 8v6M8 8L2 5.5"/></svg>
+                <span>View 3D</span>
+              </button>
+              <button class="btn-card-secondary" type="button" data-open-spec="tower">Specs</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card" data-work="hospital">
+          <div class="work-media">
+            <img src="../assets/hospital.png" alt="Al-Noor Regional Medical City sunlit limestone and glass hospital exterior" loading="lazy">
+            <span class="work-sector">Hospital</span>
+          </div>
+          <div class="work-body">
+            <h3>Al-Noor Regional Medical City</h3>
+            <p class="work-meta mono-num">350 BEDS · 62,000 m²</p>
+            <p class="work-desc">Tertiary clinical campus uniting seismic structure, negative-pressure HVAC zoning, medical gas redundancy, and life-safety compliance.</p>
+            <div class="work-actions">
+              <button class="btn-card-primary" type="button" data-load-3d="hospital">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="8 2 14 5.5 14 10.5 8 14 2 10.5 2 5.5"/><path d="M8 8l6-2.5M8 8v6M8 8L2 5.5"/></svg>
+                <span>View 3D</span>
+              </button>
+              <button class="btn-card-secondary" type="button" data-open-spec="hospital">Specs</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card" data-work="medcenter">
+          <div class="work-media">
+            <img src="../assets/medcenter.png" alt="Apex Specialized Diagnostics and Surgical Center exterior with canopy and glass atrium" loading="lazy">
+            <span class="work-sector">Medical Center</span>
+          </div>
+          <div class="work-body">
+            <h3>Apex Diagnostics &amp; Surgical</h3>
+            <p class="work-meta mono-num">18,500 m² · N+1 POWER</p>
+            <p class="work-desc">Precision ambulatory facility featuring vibration-isolated MRI foundations, clean-room operating suites, and uninterrupted backup power.</p>
+            <div class="work-actions">
+              <button class="btn-card-primary" type="button" data-load-3d="medcenter">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="8 2 14 5.5 14 10.5 8 14 2 10.5 2 5.5"/><path d="M8 8l6-2.5M8 8v6M8 8L2 5.5"/></svg>
+                <span>View 3D</span>
+              </button>
+              <button class="btn-card-secondary" type="button" data-open-spec="medcenter">Specs</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card" data-work="compound">
+          <div class="work-media">
+            <img src="../assets/compound.png" alt="Palm Crest Masterplanned Compound aerial view showing contemporary villas and green boulevard" loading="lazy">
+            <span class="work-sector">Compound</span>
+          </div>
+          <div class="work-body">
+            <h3>Palm Crest Masterplan</h3>
+            <p class="work-meta mono-num">140 AC · 620 VILLAS</p>
+            <p class="work-desc">Integrated residential community covering site grading, road corridors, stormwater utilities, central parks, and phased turnkey handover.</p>
+            <div class="work-actions">
+              <button class="btn-card-primary" type="button" data-load-3d="compound">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="8 2 14 5.5 14 10.5 8 14 2 10.5 2 5.5"/><path d="M8 8l6-2.5M8 8v6M8 8L2 5.5"/></svg>
+                <span>View 3D</span>
+              </button>
+              <button class="btn-card-secondary" type="button" data-open-spec="compound">Specs</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="reel-dots" id="reel-dots" aria-label="Reel slide position">
+        <button class="reel-dot is-active" type="button" aria-label="Go to Meridian Horizon Tower" data-slide="0"></button>
+        <button class="reel-dot" type="button" aria-label="Go to Al-Noor Regional Medical City" data-slide="1"></button>
+        <button class="reel-dot" type="button" aria-label="Go to Apex Diagnostics and Surgical" data-slide="2"></button>
+        <button class="reel-dot" type="button" aria-label="Go to Palm Crest Masterplan" data-slide="3"></button>
+      </div>
+    </section>
+
+    <!-- Tactile Construction ↔ Delivered Slider -->
+    <section id="compare" class="section compare-section" aria-labelledby="compare-title">
+      <div class="container compare-grid">
+        <div class="compare-copy">
+          <h2 id="compare-title">From structural core to finished skyline</h2>
+          <p>Drag across the frame or use the one-tap stops to inspect how concrete shear-wall discipline becomes a quiet architectural facade.</p>
+
+          <div class="preset-group" role="group" aria-label="Comparison position presets">
+            <button class="preset-btn" type="button" data-split="14">Core</button>
+            <button class="preset-btn is-active" type="button" data-split="50">Split</button>
+            <button class="preset-btn" type="button" data-split="86">Completed</button>
+          </div>
+        </div>
+
+        <div class="compare-widget">
+          <div class="compare-frame" id="compare-frame" style="--split: 50%;">
+            <img class="compare-img" src="../assets/skyscraper.png" alt="Completed Meridian Horizon Tower facade at twilight" loading="lazy">
+            <div class="compare-before" aria-hidden="true">
+              <img class="compare-img" src="../assets/construction.png" alt="" loading="lazy">
+            </div>
+            <div class="compare-divider" aria-hidden="true">
+              <span class="compare-handle">
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5.5 3.5 9 7 12.5M11 5.5l3.5 3.5-3.5 3.5"/></svg>
+              </span>
+            </div>
+            <span class="compare-label label-left">Core &amp; Steel</span>
+            <span class="compare-label label-right">Delivered</span>
+            <input class="compare-range" id="compare-range" type="range" min="4" max="96" value="50" aria-label="Compare construction phase and completed tower">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Practice Accordion & Studio Plate -->
+    <section id="practice" class="section practice-section" aria-labelledby="practice-title">
+      <div class="container practice-grid">
+        <div class="practice-visual">
+          <div class="studio-frame">
+            <img src="../assets/studio.png" alt="Architectural blueprints, white high-rise scale model, and brass scale ruler on a dark basalt table" loading="lazy">
+          </div>
+          <p class="studio-caption">Multidisciplinary coordination across structural, architectural, civil, and clinical MEP engineering.</p>
+        </div>
+
+        <div class="practice-content">
+          <h2 id="practice-title">Engineering leadership</h2>
+          <p class="practice-intro">As Head of Engineering, Eng. Hazem Mahmoud aligns design intent, code compliance, cost control, and site execution under one calm standard.</p>
+
+          <div class="accordion" id="practice-accordion">
+            <div class="acc-item is-open">
+              <button class="acc-trigger" type="button" aria-expanded="true" aria-controls="acc-panel-1" id="acc-btn-1">
+                <span>Head of Engineering governance</span>
+                <svg class="acc-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 9h10M9 4v10"/></svg>
+              </button>
+              <div class="acc-panel" id="acc-panel-1" role="region" aria-labelledby="acc-btn-1">
+                <div class="acc-inner">
+                  <p>Directs multi-discipline teams of civil, structural, architectural, and MEP engineers across concurrent capital programs—establishing BIM coordination reviews, value-engineering gates, and executive schedule reporting.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="acc-panel-2" id="acc-btn-2">
+                <span>High-rise cores &amp; lateral systems</span>
+                <svg class="acc-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 9h10M9 4v10"/></svg>
+              </button>
+              <div class="acc-panel" id="acc-panel-2" role="region" aria-labelledby="acc-btn-2">
+                <div class="acc-inner">
+                  <p>Leads wind- and seismic-resilient tower engineering using coupled shear cores, outrigger belts, and post-tensioned flat slabs to maximize usable floor-to-floor height while cutting embodied concrete tonnage.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="acc-panel-3" id="acc-btn-3">
+                <span>Clinical hospitals &amp; life safety</span>
+                <svg class="acc-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 9h10M9 4v10"/></svg>
+              </button>
+              <div class="acc-panel" id="acc-panel-3" role="region" aria-labelledby="acc-btn-3">
+                <div class="acc-inner">
+                  <p>Oversees strict healthcare delivery aligned with ASHRAE 170, NFPA 99/101, and HTM standards—covering negative-pressure isolation zones, vibration-isolated imaging slabs, medical gas piping, and N+1 power.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="acc-panel-4" id="acc-btn-4">
+                <span>Masterplanned compounds &amp; civil works</span>
+                <svg class="acc-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 9h10M9 4v10"/></svg>
+              </button>
+              <div class="acc-panel" id="acc-panel-4" role="region" aria-labelledby="acc-btn-4">
+                <div class="acc-inner">
+                  <p>Manages large-acreage residential grading, arterial road networks, potable/stormwater infrastructure, utility substations, and phased handover workflows that keep neighborhoods live and safe from day one.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="timeline-heading">Career progression</h3>
+          <ol class="timeline">
+            <li>
+              <span class="tl-year mono-num">2004–2009</span>
+              <div class="tl-copy">
+                <strong>Site Civil &amp; Structural Engineer</strong>
+                <span>Foundations, reinforced concrete frames, and quality inspection on commercial builds.</span>
+              </div>
+            </li>
+            <li>
+              <span class="tl-year mono-num">2009–2015</span>
+              <div class="tl-copy">
+                <strong>Lead Architect &amp; Design Coordinator</strong>
+                <span>Bridged architectural geometry, structural cores, and MEP routing across medical and tower projects.</span>
+              </div>
+            </li>
+            <li>
+              <span class="tl-year mono-num">2015–2020</span>
+              <div class="tl-copy">
+                <strong>Director of Capital Projects</strong>
+                <span>Directed hospital campuses, specialized surgical centers, and multi-phase residential compounds.</span>
+              </div>
+            </li>
+            <li>
+              <span class="tl-year mono-num">2020–Present</span>
+              <div class="tl-copy">
+                <strong>Head of Engineering</strong>
+                <span>Executive oversight across multidisciplinary departments, technical governance, and landmark delivery.</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Architectural Footer & Creator Spotlight -->
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-principal">
+          <h2>Eng. Hazem Mahmoud</h2>
+          <p>Civil &amp; Architectural Engineer — Head of Engineering. Project names and headline metrics shown here are representative samples ready to be replaced with verified portfolio records.</p>
+          <div class="footer-actions">
+            <button class="btn-primary" type="button" id="copy-email-btn">
+              <span id="copy-email-label">Copy inquiry email</span>
+            </button>
+            <a class="btn-secondary" href="../index.html">Compare all 6 concepts</a>
+          </div>
+          <p class="footer-feedback mono-num" id="footer-feedback" aria-live="polite"></p>
+        </div>
+
+        <button class="creator-card" type="button" data-open-creator>
+          <div class="creator-card-top">
+            <span class="creator-role">Digital Design &amp; 3D Web Engineering</span>
+            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 13 13 5M7 5h6v6"/>
+            </svg>
+          </div>
+          <strong class="creator-name">Mahmoud Hazem</strong>
+          <p class="creator-desc">Interactive Three.js architecture, mobile-first motion, and bespoke build. Want a site crafted to this standard?</p>
+          <span class="creator-url mono-num">github.com/mahmoud7hazem-cloud</span>
+        </button>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Maquette 3D — Concept 6 of 6</span>
+        <span>Built by Mahmoud Hazem</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Phone-First Floating Bottom Dock (< 900px) -->
+  <nav class="bottom-dock" id="bottom-dock" aria-label="Mobile quick navigation">
+    <span class="dock-glider" id="dock-glider" aria-hidden="true"></span>
+    <a class="dock-item is-active" href="#stage" data-dock="stage">
+      <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><polygon points="9 2 16 6 16 12 9 16 2 12 2 6"/><path d="M9 9l7-3M9 9v7M9 9L2 6"/></svg>
+      <span>3D</span>
+    </a>
+    <a class="dock-item" href="#works" data-dock="works">
+      <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3" width="5.5" height="5.5"/><rect x="10" y="3" width="5.5" height="5.5"/><rect x="2.5" y="10" width="5.5" height="5.5"/><rect x="10" y="10" width="5.5" height="5.5"/></svg>
+      <span>Works</span>
+    </a>
+    <a class="dock-item" href="#practice" data-dock="practice">
+      <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h7"/></svg>
+      <span>Practice</span>
+    </a>
+    <button class="dock-item" type="button" data-open-creator data-dock="builder">
+      <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 5 2.5 9l4 4M11.5 5l4 4-4 4"/></svg>
+      <span>Builder</span>
+    </button>
+  </nav>
+
+  <!-- Shared Backdrop -->
+  <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+
+  <!-- Engineering Spec Bottom Sheet / Dialog -->
+  <aside class="sheet" id="spec-sheet" role="dialog" aria-modal="true" aria-labelledby="spec-title" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-header">
+      <h2 id="spec-title">Meridian Horizon Tower</h2>
+      <button class="sheet-close" type="button" data-close-sheet aria-label="Close specifications">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5l9 9M13.5 4.5l-9 9"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <img id="spec-img" class="spec-photo" alt="" hidden>
+      <p class="spec-summary" id="spec-summary"></p>
+
+      <dl class="spec-grid" id="spec-grid"></dl>
+
+      <div class="spec-block">
+        <h3>Key engineering challenge</h3>
+        <p id="spec-challenge"></p>
+      </div>
+      <div class="spec-block">
+        <h3>Codes &amp; deliverables</h3>
+        <p id="spec-codes" class="mono-num"></p>
+      </div>
+    </div>
+    <div class="sheet-footer">
+      <div class="sheet-nav">
+        <button class="btn-outline-sm" id="spec-prev" type="button">Previous</button>
+        <button class="btn-outline-sm" id="spec-next" type="button">Next</button>
+      </div>
+      <button class="btn-primary" id="spec-load-3d" type="button">Load in 3D Stage</button>
+    </div>
+  </aside>
+
+  <!-- Mahmoud Hazem Creator Spotlight Sheet / Dialog -->
+  <aside class="sheet creator-sheet" id="creator-sheet" role="dialog" aria-modal="true" aria-labelledby="creator-sheet-title" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-header">
+      <h2 id="creator-sheet-title">Designed &amp; Built by Mahmoud Hazem</h2>
+      <button class="sheet-close" type="button" data-close-sheet aria-label="Close builder details">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5l9 9M13.5 4.5l-9 9"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <p class="spec-summary">Digital Design &amp; Web Engineering. Crafted specifically to showcase Eng. Hazem Mahmoud's real-world landmarks with interactive 3D architecture, silky mobile-first navigation, and zero template bloat.</p>
+
+      <dl class="spec-grid">
+        <div>
+          <dt>3D Engine</dt>
+          <dd>Three.js procedural maquettes</dd>
+        </div>
+        <div>
+          <dt>Layout</dt>
+          <dd>Phone-first responsive grid</dd>
+        </div>
+        <div>
+          <dt>Motion</dt>
+          <dd>Exponential spring damping</dd>
+        </div>
+        <div>
+          <dt>Availability</dt>
+          <dd>Custom sites &amp; portfolios</dd>
+        </div>
+      </dl>
+
+      <div class="creator-note">
+        <strong>Want a bespoke site built to this standard?</strong>
+        <p>Explore live repositories and engineering builds on GitHub, or share this concept to commission a tailored web experience.</p>
+      </div>
+      <p class="footer-feedback mono-num" id="creator-feedback" aria-live="polite"></p>
+    </div>
+    <div class="sheet-footer creator-footer">
+      <button class="btn-secondary" id="copy-github-btn" type="button">Copy GitHub URL</button>
+      <a class="btn-primary" href="https://github.com/mahmoud7hazem-cloud" target="_blank" rel="noopener noreferrer">Open GitHub</a>
+    </div>
+  </aside>
+
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
