@@ -1,17 +1,15 @@
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const PROJECTS = {
   tower: {
     id: 'tower',
-    code: 'M-01',
-    scale: '1:500',
+    stop: 1,
     title: 'Meridian Horizon Tower',
-    specLine: '42F · 88,000 m² · Post-tensioned core',
     image: '../assets/skyscraper.png',
+    altImage: '../assets/construction.png',
     alt: 'Meridian Horizon Tower contemporary glass and concrete skyscraper at twilight',
     summary:
-      'Flagship 42-story commercial and mixed-use tower anchored by a coupled reinforced concrete core and stepped architectural setbacks for superior wind damping.',
+      'Flagship 42-story commercial and mixed-use tower anchored by a coupled reinforced concrete core and stepped setbacks for superior wind damping.',
     metrics: [
       { label: 'Height & Floors', value: '168 m · 42 floors' },
       { label: 'Built Area', value: '88,000 m²' },
@@ -21,16 +19,11 @@ const PROJECTS = {
     challenge:
       'Minimized lateral drift under coastal wind gusts while preserving generous floor-to-ceiling office spans and accelerating typical floor slab cycling.',
     codes: 'ASCE 7 Wind/Seismic · ACI 318 · NFPA 5000 · BIM LOD 400',
-    camDist: 15.8,
-    camElev: 0.24,
-    targetY: 3.1,
   },
   hospital: {
     id: 'hospital',
-    code: 'M-02',
-    scale: '1:400',
+    stop: 2,
     title: 'Al-Noor Regional Medical City',
-    specLine: '350 beds · 62,000 m² · Clinical MEP',
     image: '../assets/hospital.png',
     alt: 'Al-Noor Regional Medical City sunlit limestone and glass hospital exterior',
     summary:
@@ -44,20 +37,15 @@ const PROJECTS = {
     challenge:
       'Coordinated uninterrupted sterile air cascades, medical gas risers, and seismic structural isolation without compromising sunlit healing spaces.',
     codes: 'ASHRAE 170 · NFPA 99 & 101 · HTM 03-01 · FGI Guidelines',
-    camDist: 12.6,
-    camElev: 0.34,
-    targetY: 1.25,
   },
   medcenter: {
     id: 'medcenter',
-    code: 'M-03',
-    scale: '1:300',
+    stop: 3,
     title: 'Apex Diagnostics & Surgical',
-    specLine: '18,500 m² · Vibration-isolated slabs',
     image: '../assets/medcenter.png',
     alt: 'Apex Specialized Diagnostics and Surgical Center exterior with canopy and glass atrium',
     summary:
-      'Specialized ambulatory diagnostic and surgical center highlighted by a bold cantilevered upper clinical volume hovering over a transparent reception forecourt.',
+      'Specialized ambulatory diagnostic and surgical center featuring a cantilevered upper clinical volume over a transparent reception forecourt.',
     metrics: [
       { label: 'Built Area', value: '18,500 m²' },
       { label: 'Power Resilience', value: 'N+1 dual redundancy' },
@@ -65,18 +53,13 @@ const PROJECTS = {
       { label: 'Leadership Role', value: 'Head of Engineering' },
     ],
     challenge:
-      'Eliminated micro-vibration interference across high-field MRI and surgical suites while achieving a clean, column-free cantilevered public canopy.',
+      'Eliminated micro-vibration interference across high-field MRI and surgical suites while achieving a clean cantilevered public entrance.',
     codes: 'NFPA 110 · IEEE Health Power · ASHRAE 170 · ISO Class 5 OR',
-    camDist: 11.4,
-    camElev: 0.3,
-    targetY: 1.15,
   },
   compound: {
     id: 'compound',
-    code: 'M-04',
-    scale: '1:1000',
+    stop: 4,
     title: 'Palm Crest Masterplan',
-    specLine: '140 ac · 620 villas · Full civil works',
     image: '../assets/compound.png',
     alt: 'Palm Crest Masterplanned Compound aerial view showing contemporary villas and green boulevard',
     summary:
@@ -90,782 +73,738 @@ const PROJECTS = {
     challenge:
       'Sequenced earthworks, stormwater drainage, potable water networks, and arterial access so early phases operated safely during ongoing vertical construction.',
     codes: 'AASHTO Roadway · HEC-22 Stormwater · AWWA · Phased QA/QC',
-    camDist: 12.8,
-    camElev: 0.48,
-    targetY: 0.4,
   },
 };
 
-const ORDER = ['tower', 'hospital', 'medcenter', 'compound'];
+const PROJECT_ORDER = ['tower', 'hospital', 'medcenter', 'compound'];
+const STOP_ELEVATIONS = ['+0.0m', '+168.0m', '+54.0m', '+32.0m', '+210.0m', '+24.0m'];
+const THEME_ORDER = ['night', 'day', 'wire'];
+const THEME_LABELS = { night: 'Night', day: 'Day', wire: 'Wire' };
 const GITHUB_URL = 'https://github.com/mahmoud7hazem-cloud';
 const INQUIRY_EMAIL = 'hazem.mahmoud@eng-portfolio.example';
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const state = {
-  activeModel: 'tower',
-  wireframe: false,
-  specProjectId: 'tower',
-  lastFocused: null,
-  hintDismissed: false,
+const THEMES = {
+  night: {
+    bg: new THREE.Color(0x080b10),
+    fog: new THREE.Color(0x080b10),
+    fogDensity: 0.017,
+    floor: new THREE.Color(0x0b0f16),
+    gridMajor: new THREE.Color(0xd9b878),
+    gridMinor: new THREE.Color(0x283244),
+    accent: new THREE.Color(0xd9b878),
+    frame: new THREE.Color(0x252c36),
+    tower: new THREE.Color(0x111722),
+    mote: new THREE.Color(0xd9b878),
+    hemiSky: new THREE.Color(0x9cb8df),
+    hemiGround: new THREE.Color(0x1a1f28),
+    key: new THREE.Color(0xfff1d6),
+    keyInt: 1.9,
+    rim: new THREE.Color(0x5da9e9),
+    rimInt: 1.0,
+    wireOnly: false,
+    meta: '#080B10',
+  },
+  day: {
+    bg: new THREE.Color(0xeaecef),
+    fog: new THREE.Color(0xeaecef),
+    fogDensity: 0.013,
+    floor: new THREE.Color(0xe1e5ea),
+    gridMajor: new THREE.Color(0x1a4d7c),
+    gridMinor: new THREE.Color(0xc5cdd6),
+    accent: new THREE.Color(0x1a4d7c),
+    frame: new THREE.Color(0xcdd3da),
+    tower: new THREE.Color(0xd6dbe2),
+    mote: new THREE.Color(0x1a4d7c),
+    hemiSky: new THREE.Color(0xffffff),
+    hemiGround: new THREE.Color(0xcad1d8),
+    key: new THREE.Color(0xffffff),
+    keyInt: 2.1,
+    rim: new THREE.Color(0x9bbfe0),
+    rimInt: 0.9,
+    wireOnly: false,
+    meta: '#EAECEF',
+  },
+  wire: {
+    bg: new THREE.Color(0x071629),
+    fog: new THREE.Color(0x071629),
+    fogDensity: 0.016,
+    floor: new THREE.Color(0x081a30),
+    gridMajor: new THREE.Color(0x58c4f6),
+    gridMinor: new THREE.Color(0x183c63),
+    accent: new THREE.Color(0x58c4f6),
+    frame: new THREE.Color(0x123257),
+    tower: new THREE.Color(0x0c2440),
+    mote: new THREE.Color(0x58c4f6),
+    hemiSky: new THREE.Color(0x58c4f6),
+    hemiGround: new THREE.Color(0x051120),
+    key: new THREE.Color(0x9fe1ff),
+    keyInt: 1.5,
+    rim: new THREE.Color(0x58c4f6),
+    rimInt: 1.4,
+    wireOnly: true,
+    meta: '#071629',
+  },
 };
 
-/* ---------- Utility: Smooth Glider Positioning ---------- */
-function setGlider(el, index) {
-  if (!el) return;
-  el.style.transform = `translateX(${index * 100}%)`;
+const state = {
+  theme: 'night',
+  xray: false,
+  specId: 'tower',
+  activeStop: 0,
+  lastFocused: null,
+};
+
+let applyTheme3D = () => {};
+let toggleXray3D = () => {};
+let scrollToStop = (idx) => {
+  const el = document.querySelector(`[data-stop="${idx}"]`);
+  el?.scrollIntoView({ behavior: REDUCED_MOTION ? 'auto' : 'smooth', block: 'start' });
+};
+
+/* ---------- Procedural High-Craft Skyscraper Facade Texture ---------- */
+function createFacadeTexture() {
+  const c = document.createElement('canvas');
+  c.width = 128;
+  c.height = 256;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#0e141f';
+  ctx.fillRect(0, 0, c.width, c.height);
+
+  for (let y = 10; y < c.height - 6; y += 12) {
+    for (let x = 6; x < c.width - 6; x += 14) {
+      const lit = Math.random() > 0.62;
+      if (lit) {
+        const warm = Math.random() > 0.28;
+        ctx.fillStyle = warm ? 'rgba(217, 184, 120, 0.72)' : 'rgba(148, 198, 240, 0.45)';
+        ctx.fillRect(x, y, 8, 5);
+      } else {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+        ctx.fillRect(x, y, 8, 5);
+      }
+    }
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  return tex;
 }
 
-/* ---------- UI Sync for Active 3D Project ---------- */
-const stageCode = document.getElementById('stage-code');
-const stageScale = document.getElementById('stage-scale');
-const activeTitle = document.getElementById('active-model-title');
-const activeSpec = document.getElementById('active-model-spec');
-const switcherGlider = document.getElementById('switcher-glider');
-const switcherButtons = Array.from(document.querySelectorAll('.switcher-btn'));
-const fallbackImg = document.getElementById('maquette-fallback');
-const activeSpecBtn = document.getElementById('active-spec-btn');
-
-let switchModelIn3D = () => {};
-let setWireframeIn3D = () => {};
-let resetOrbitIn3D = () => {};
-
-function selectModel(id, { scrollToStage = false } = {}) {
-  const project = PROJECTS[id];
-  if (!project) return;
-  state.activeModel = id;
-
-  const idx = ORDER.indexOf(id);
-  setGlider(switcherGlider, idx);
-  switcherButtons.forEach((btn) => {
-    const active = btn.dataset.model === id;
-    btn.classList.toggle('is-active', active);
-    btn.setAttribute('aria-selected', String(active));
-  });
-
-  if (stageCode) stageCode.textContent = project.code;
-  if (stageScale) stageScale.textContent = project.scale;
-  if (activeTitle) activeTitle.textContent = project.title;
-  if (activeSpec) activeSpec.textContent = project.specLine;
-  if (fallbackImg && !fallbackImg.hidden) {
-    fallbackImg.src = project.image;
-    fallbackImg.alt = `${project.title} architectural preview`;
+/* ---------- Procedural Architectural Grid Floor Texture ---------- */
+function createGridCanvas(majorHex, minorHex, bgHex) {
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = bgHex;
+  ctx.fillRect(0, 0, 512, 512);
+  ctx.strokeStyle = minorHex;
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 512; i += 64) {
+    ctx.beginPath();
+    ctx.moveTo(i, 0);
+    ctx.lineTo(i, 512);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0, i);
+    ctx.lineTo(512, i);
+    ctx.stroke();
   }
-
-  switchModelIn3D(id);
-
-  if (scrollToStage) {
-    const stageEl = document.getElementById('stage');
-    stageEl?.scrollIntoView({ behavior: REDUCED_MOTION ? 'auto' : 'smooth', block: 'start' });
-  }
+  ctx.strokeStyle = majorHex;
+  ctx.lineWidth = 2;
+  ctx.strokeRect(0, 0, 512, 512);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(32, 32);
+  return tex;
 }
 
-switcherButtons.forEach((btn) => {
-  btn.addEventListener('click', () => selectModel(btn.dataset.model));
-});
-
-activeSpecBtn?.addEventListener('click', () => openSpecSheet(state.activeModel));
-
-document.querySelectorAll('[data-load-3d]').forEach((btn) => {
-  btn.addEventListener('click', () => selectModel(btn.dataset.load3d, { scrollToStage: true }));
-});
-
-/* ---------- Three.js Procedural Architectural Maquette Engine ---------- */
-function initThreeStage() {
-  const canvas = document.getElementById('maquette-canvas');
-  const frame = document.getElementById('stage-frame');
-  const hint = document.getElementById('stage-hint');
-  if (!canvas || !frame) return;
+/* ---------- Full-Viewport Three.js Spatial World ---------- */
+function initSpatialWorld() {
+  const canvas = document.getElementById('world-3d');
+  const fallback = document.getElementById('webgl-fallback');
+  if (!canvas) return;
 
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({
       canvas,
       antialias: true,
-      alpha: true,
       powerPreference: 'high-performance',
     });
-  } catch (err) {
+  } catch {
     canvas.hidden = true;
-    if (fallbackImg) fallbackImg.hidden = false;
+    if (fallback) fallback.hidden = false;
     return;
   }
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.06;
+  renderer.toneMappingExposure = 1.08;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
+  const initialTheme = THEMES.night;
+  scene.background = initialTheme.bg.clone();
+  scene.fog = new THREE.FogExp2(initialTheme.fog.getHex(), initialTheme.fogDensity);
 
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  pmrem.dispose();
+  const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.2, 220);
 
-  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-
-  /* Studio Lighting */
-  const hemi = new THREE.HemisphereLight(0xfcfdfb, 0xcad1d8, 0.92);
+  /* Lighting */
+  const hemi = new THREE.HemisphereLight(initialTheme.hemiSky, initialTheme.hemiGround, 0.9);
   scene.add(hemi);
 
-  const keyLight = new THREE.DirectionalLight(0xfffaf2, 1.55);
-  keyLight.position.set(9, 14, 10);
-  keyLight.castShadow = true;
-  keyLight.shadow.mapSize.set(1024, 1024);
-  keyLight.shadow.camera.near = 2;
-  keyLight.shadow.camera.far = 36;
-  const s = 7.5;
-  keyLight.shadow.camera.left = -s;
-  keyLight.shadow.camera.right = s;
-  keyLight.shadow.camera.top = s;
-  keyLight.shadow.camera.bottom = -s;
-  keyLight.shadow.bias = -0.0005;
+  const keyLight = new THREE.DirectionalLight(initialTheme.key, initialTheme.keyInt);
+  keyLight.position.set(18, 28, 22);
   scene.add(keyLight);
 
-  const rimLight = new THREE.DirectionalLight(0xd4e6f8, 0.72);
-  rimLight.position.set(-10, 7, -8);
+  const rimLight = new THREE.DirectionalLight(initialTheme.rim, initialTheme.rimInt);
+  rimLight.position.set(-20, 14, -18);
   scene.add(rimLight);
 
-  /* Shared Architectural Scale-Model Materials */
-  const matConcrete = new THREE.MeshStandardMaterial({
-    color: 0xf4f3ef,
-    roughness: 0.76,
-    metalness: 0.02,
+  /* Vast Architectural Plaza Floor + Procedural Grid Textures */
+  const gridTextures = {
+    night: createGridCanvas('rgba(217,184,120,0.28)', 'rgba(130,152,185,0.12)', '#0a0e15'),
+    day: createGridCanvas('rgba(26,77,124,0.22)', 'rgba(120,136,154,0.18)', '#e4e8ed'),
+    wire: createGridCanvas('rgba(88,196,246,0.42)', 'rgba(42,102,162,0.24)', '#07182d'),
+  };
+  const floorMat = new THREE.MeshStandardMaterial({
+    map: gridTextures.night,
+    roughness: 0.48,
+    metalness: 0.25,
   });
-  const matConcreteAlt = new THREE.MeshStandardMaterial({
-    color: 0xe2e4e1,
-    roughness: 0.82,
-    metalness: 0.03,
-  });
-  const matPlinth = new THREE.MeshStandardMaterial({
-    color: 0xdce0e2,
-    roughness: 0.88,
-    metalness: 0.02,
-  });
-  const matGlass = new THREE.MeshPhysicalMaterial({
-    color: 0x3b6e9b,
-    roughness: 0.14,
-    metalness: 0.18,
-    transmission: 0.25,
-    transparent: true,
-    opacity: 0.84,
-    clearcoat: 0.65,
-    clearcoatRoughness: 0.18,
-  });
-  const matCobalt = new THREE.MeshStandardMaterial({
-    color: 0x1a4d7c,
-    roughness: 0.42,
-    metalness: 0.35,
-  });
-  const matSteel = new THREE.MeshStandardMaterial({
-    color: 0x6f7c88,
-    roughness: 0.42,
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(240, 240), floorMat);
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = 0;
+  scene.add(floor);
+
+  /* Architectural Cityscape Skyline (InstancedMesh) */
+  const facadeTex = createFacadeTexture();
+  const cityMat = new THREE.MeshStandardMaterial({
+    color: initialTheme.tower.clone(),
+    emissive: new THREE.Color(0xffffff),
+    emissiveMap: facadeTex,
+    emissiveIntensity: 0.75,
+    roughness: 0.35,
     metalness: 0.55,
   });
-  const matGreenery = new THREE.MeshStandardMaterial({
-    color: 0x6b8f74,
-    roughness: 0.9,
-    metalness: 0.0,
-  });
-  const matWater = new THREE.MeshPhysicalMaterial({
-    color: 0x4f84ad,
-    roughness: 0.08,
-    metalness: 0.12,
+  const cityEdgeMat = new THREE.LineBasicMaterial({
+    color: initialTheme.accent.clone(),
     transparent: true,
-    opacity: 0.82,
-    clearcoat: 0.9,
+    opacity: 0.16,
   });
 
-  const edgeLineMat = new THREE.LineBasicMaterial({
-    color: 0x1a4d7c,
-    transparent: true,
-    opacity: 0.24,
-  });
-  const edgeLineStrongMat = new THREE.LineBasicMaterial({
-    color: 0x1a4d7c,
-    transparent: true,
-    opacity: 0.72,
-  });
-
-  const solidMeshes = [];
-  const wireEdgeMeshes = [];
-  const solidMaterials = [
-    matConcrete,
-    matConcreteAlt,
-    matPlinth,
-    matGlass,
-    matCobalt,
-    matSteel,
-    matGreenery,
-    matWater,
+  const cityCoords = [
+    [-22, -4, 4.5, 19, 4.5], [-28, -18, 6, 28, 6], [-20, -32, 5, 22, 5],
+    [-26, -48, 7, 34, 7], [-18, -64, 5, 26, 5], [-30, -78, 8, 20, 8],
+    [22, -2, 5, 22, 5], [27, -16, 6.5, 31, 6.5], [21, -30, 4.5, 17, 4.5],
+    [29, -44, 7, 29, 7], [23, -60, 5.5, 24, 5.5], [32, -74, 8, 21, 8],
+    [-38, -28, 6, 18, 6], [-36, -54, 7, 24, 7], [38, -26, 6, 21, 6],
+    [36, -52, 7.5, 26, 7.5], [-10, -88, 6, 30, 6], [8, -92, 7, 36, 7],
+    [-22, -96, 8, 24, 8], [22, -96, 8, 22, 8], [-44, -8, 6, 14, 6],
+    [42, -10, 6, 15, 6], [-16, 14, 5, 16, 5], [16, 16, 5.5, 18, 5.5],
+    [-30, 12, 6, 12, 6], [30, 12, 6, 14, 6],
+    [-12, -108, 9, 28, 9], [14, -110, 10, 32, 10],
+    [0, -116, 12, 42, 10], [-28, -114, 8, 19, 8], [30, -112, 9, 21, 9],
   ];
-  const ghostMat = new THREE.MeshBasicMaterial({
-    color: 0xffffff,
+  const towerGeo = new THREE.BoxGeometry(1, 1, 1);
+  const cityMesh = new THREE.InstancedMesh(towerGeo, cityMat, cityCoords.length);
+  const dummy = new THREE.Object3D();
+  cityCoords.forEach(([x, z, w, h, d], i) => {
+    dummy.position.set(x, h / 2, z);
+    dummy.scale.set(w, h, d);
+    dummy.updateMatrix();
+    cityMesh.setMatrixAt(i, dummy.matrix);
+  });
+  cityMesh.instanceMatrix.needsUpdate = true;
+  scene.add(cityMesh);
+
+  /* Thin glowing architectural wireframe ribs along skyline corridor */
+  const wireGroup = new THREE.Group();
+  cityCoords.slice(0, 16).forEach(([x, z, w, h, d]) => {
+    const g = new THREE.EdgesGeometry(new THREE.BoxGeometry(w + 0.14, h + 0.14, d + 0.14));
+    const lines = new THREE.LineSegments(g, cityEdgeMat);
+    lines.position.set(x, h / 2, z);
+    wireGroup.add(lines);
+  });
+  scene.add(wireGroup);
+
+  /* Hero Landmark Spire framing the Arrival Vista */
+  const spireGroup = new THREE.Group();
+  spireGroup.position.set(0, 0, -90);
+  const spireMat = new THREE.MeshStandardMaterial({
+    color: initialTheme.frame.clone(),
+    roughness: 0.35,
+    metalness: 0.65,
+  });
+  const accentMat = new THREE.MeshBasicMaterial({
+    color: initialTheme.accent.clone(),
+  });
+  const spireShaft = new THREE.Mesh(new THREE.BoxGeometry(4.6, 36, 4.6), spireMat);
+  spireShaft.position.y = 18;
+  spireGroup.add(spireShaft);
+  const spireCrown = new THREE.Mesh(new THREE.BoxGeometry(3.2, 12, 3.2), spireMat);
+  spireCrown.position.y = 42;
+  spireGroup.add(spireCrown);
+  const spireEdge = new THREE.LineSegments(
+    new THREE.EdgesGeometry(new THREE.BoxGeometry(4.8, 36.2, 4.8)),
+    new THREE.LineBasicMaterial({ color: initialTheme.accent.clone(), transparent: true, opacity: 0.55 })
+  );
+  spireEdge.position.y = 18;
+  spireGroup.add(spireEdge);
+  const beacon = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.25, 11, 12), accentMat);
+  beacon.position.y = 53.5;
+  spireGroup.add(beacon);
+  scene.add(spireGroup);
+
+  /* Architectural Floating Light Motes */
+  const moteCount = 160;
+  const motePos = new Float32Array(moteCount * 3);
+  for (let i = 0; i < moteCount; i++) {
+    motePos[i * 3] = (Math.random() - 0.5) * 60;
+    motePos[i * 3 + 1] = 1.5 + Math.random() * 24;
+    motePos[i * 3 + 2] = 12 - Math.random() * 110;
+  }
+  const moteGeo = new THREE.BufferGeometry();
+  moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
+  const moteMat = new THREE.PointsMaterial({
+    color: initialTheme.mote.clone(),
+    size: 0.22,
     transparent: true,
-    opacity: 0.28,
-    depthWrite: false,
+    opacity: 0.55,
+  });
+  const motes = new THREE.Points(moteGeo, moteMat);
+  scene.add(motes);
+
+  /* Sculptural 3D Architectural Gallery Monoliths (Real Photography in 3D Space) */
+  const loader = new THREE.TextureLoader();
+  const maxAniso = renderer.capabilities.getMaxAnisotropy();
+
+  function loadPhotoTex(url) {
+    const t = loader.load(url);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = maxAniso;
+    return t;
+  }
+
+  const towerFinishedTex = loadPhotoTex('../assets/skyscraper.png');
+  const towerCoreTex = loadPhotoTex('../assets/construction.png');
+
+  const monolithFrameMat = new THREE.MeshStandardMaterial({
+    color: initialTheme.frame.clone(),
+    roughness: 0.34,
+    metalness: 0.6,
+  });
+  const monolithEdgeMat = new THREE.LineBasicMaterial({
+    color: initialTheme.accent.clone(),
+    transparent: true,
+    opacity: 0.68,
+  });
+  const xrayCageMat = new THREE.LineBasicMaterial({
+    color: 0x58c4f6,
+    transparent: true,
+    opacity: 0,
   });
 
-  function addBox(parent, w, h, d, x, y, z, mat = matConcrete, edges = true) {
-    const geo = new THREE.BoxGeometry(w, h, d);
-    const mesh = new THREE.Mesh(geo, mat);
-    mesh.position.set(x, y, z);
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    mesh.userData.solidMat = mat;
-    parent.add(mesh);
-    solidMeshes.push(mesh);
-    if (edges) {
-      const line = new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeLineMat);
-      mesh.add(line);
-      wireEdgeMeshes.push(line);
-    }
-    return mesh;
-  }
+  const interactiveMeshes = [];
+  const monolithGroups = {};
+  let towerScreenMat = null;
+  let towerXrayCage = null;
 
-  /* Rotating World Root + Ground Turntable Ring */
-  const stageRoot = new THREE.Group();
-  scene.add(stageRoot);
+  function buildMonolith({ id, url, tex, pos, rotY = 0, w = 11.2, h = 6.3, elevation = 5.4, addColonnade = false, isCompound = false, isTower = false }) {
+    const group = new THREE.Group();
+    group.position.set(pos[0], elevation, pos[2]);
+    group.rotation.y = rotY;
+    if (isCompound) group.rotation.x = -0.32;
 
-  const shadowDisc = new THREE.Mesh(
-    new THREE.CircleGeometry(4.45, 72),
-    new THREE.ShadowMaterial({ opacity: 0.14 })
-  );
-  shadowDisc.rotation.x = -Math.PI / 2;
-  shadowDisc.position.y = -0.002;
-  shadowDisc.receiveShadow = true;
-  stageRoot.add(shadowDisc);
+    // Beveled metallic backing plate
+    const backing = new THREE.Mesh(new THREE.BoxGeometry(w + 0.62, h + 0.62, 0.58), monolithFrameMat);
+    backing.userData.projectId = id;
+    group.add(backing);
 
-  const dialOuter = new THREE.Mesh(
-    new THREE.RingGeometry(3.85, 3.885, 96),
-    new THREE.MeshBasicMaterial({ color: 0x1a4d7c, transparent: true, opacity: 0.24, side: THREE.DoubleSide })
-  );
-  dialOuter.rotation.x = -Math.PI / 2;
-  dialOuter.position.y = 0.002;
-  stageRoot.add(dialOuter);
+    // High-res photo screen
+    const photoTex = tex || loadPhotoTex(url);
+    const screenMat = new THREE.MeshBasicMaterial({ map: photoTex });
+    const screen = new THREE.Mesh(new THREE.PlaneGeometry(w, h), screenMat);
+    screen.position.z = 0.31;
+    screen.userData.projectId = id;
+    group.add(screen);
+    if (id && PROJECT_ORDER.includes(id)) interactiveMeshes.push(screen, backing);
 
-  const dialInner = new THREE.Mesh(
-    new THREE.RingGeometry(3.25, 3.265, 96),
-    new THREE.MeshBasicMaterial({ color: 0x4f5661, transparent: true, opacity: 0.16, side: THREE.DoubleSide })
-  );
-  dialInner.rotation.x = -Math.PI / 2;
-  dialInner.position.y = 0.002;
-  stageRoot.add(dialInner);
-
-  /* Compass degree ticks on architectural turntable */
-  const tickPts = [];
-  for (let i = 0; i < 36; i++) {
-    const a = (i / 36) * Math.PI * 2;
-    const inner = i % 9 === 0 ? 3.68 : 3.76;
-    const outer = 3.86;
-    tickPts.push(new THREE.Vector3(Math.cos(a) * inner, 0.004, Math.sin(a) * inner));
-    tickPts.push(new THREE.Vector3(Math.cos(a) * outer, 0.004, Math.sin(a) * outer));
-  }
-  const tickLines = new THREE.LineSegments(
-    new THREE.BufferGeometry().setFromPoints(tickPts),
-    new THREE.LineBasicMaterial({ color: 0x1a4d7c, transparent: true, opacity: 0.28 })
-  );
-  stageRoot.add(tickLines);
-
-  /* ---- Model 1: Meridian Horizon Tower ---- */
-  function buildTower() {
-    const g = new THREE.Group();
-    addBox(g, 3.9, 0.22, 3.9, 0, 0.11, 0, matPlinth);
-    addBox(g, 2.75, 0.52, 2.65, 0, 0.48, 0.1, matConcreteAlt);
-    addBox(g, 2.55, 0.36, 2.45, 0, 0.52, 0.1, matGlass, false);
-
-    // Core spine
-    addBox(g, 0.92, 5.25, 0.92, -0.1, 3.1, -0.1, matConcrete);
-
-    // Tier 1 main shaft
-    addBox(g, 1.85, 2.5, 1.55, 0.05, 1.98, 0.02, matGlass);
-    // Floor slab fins tier 1
-    for (let i = 0; i < 7; i++) {
-      addBox(g, 1.94, 0.055, 1.64, 0.05, 1.0 + i * 0.36, 0.02, matConcrete, false);
-    }
-    // Corner structural piers
-    addBox(g, 0.16, 2.58, 0.16, -0.88, 2.0, 0.78, matConcrete);
-    addBox(g, 0.16, 2.58, 0.16, 0.98, 2.0, 0.78, matConcrete);
-    addBox(g, 0.16, 2.58, 0.16, -0.88, 2.0, -0.74, matConcrete);
-    addBox(g, 0.16, 2.58, 0.16, 0.98, 2.0, -0.74, matConcrete);
-
-    // Tier 2 setback
-    addBox(g, 1.48, 1.85, 1.26, -0.12, 4.15, -0.12, matGlass);
-    for (let i = 0; i < 5; i++) {
-      addBox(g, 1.56, 0.05, 1.34, -0.12, 3.4 + i * 0.37, -0.12, matConcrete, false);
-    }
-
-    // Tier 3 crown
-    addBox(g, 1.08, 0.92, 0.96, -0.18, 5.52, -0.18, matGlass);
-    addBox(g, 1.18, 0.12, 1.06, -0.18, 5.96, -0.18, matCobalt);
-
-    // Spire
-    const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.065, 1.05, 12), matSteel);
-    spire.position.set(-0.18, 6.48, -0.18);
-    spire.castShadow = true;
-    g.add(spire);
-
-    // Forecourt trees
-    [[-1.4, -1.2], [-1.45, -0.4], [1.42, 1.15]].forEach(([x, z]) => {
-      addBox(g, 0.24, 0.28, 0.24, x, 0.36, z, matGreenery, false);
-    });
-    addBox(g, 0.72, 0.04, 1.2, 1.1, 0.24, 1.15, matWater, false);
-    return g;
-  }
-
-  /* ---- Model 2: Al-Noor Regional Medical City ---- */
-  function buildHospital() {
-    const g = new THREE.Group();
-    addBox(g, 4.9, 0.2, 3.9, 0, 0.1, 0, matPlinth);
-
-    // Twin inpatient wings
-    addBox(g, 3.7, 1.95, 1.05, 0, 1.17, -0.95, matConcrete);
-    addBox(g, 3.4, 1.45, 0.1, 0, 1.22, -0.42, matGlass, false);
-
-    addBox(g, 3.7, 1.5, 1.05, 0, 0.95, 0.95, matConcrete);
-    addBox(g, 3.4, 1.05, 0.1, 0, 1.0, 0.42, matGlass, false);
-
-    // Horizontal brise-soleil louvers
-    for (let i = 0; i < 4; i++) {
-      addBox(g, 3.78, 0.055, 1.12, 0, 0.65 + i * 0.42, -0.95, matConcreteAlt, false);
-    }
-    for (let i = 0; i < 3; i++) {
-      addBox(g, 3.78, 0.055, 1.12, 0, 0.6 + i * 0.42, 0.95, matConcreteAlt, false);
-    }
-
-    // Central glazed skybridge atrium
-    addBox(g, 1.25, 1.72, 1.15, -0.25, 1.18, 0, matGlass);
-    addBox(g, 1.38, 0.12, 1.28, -0.25, 2.04, 0, matCobalt);
-
-    // Vertical clinical circulation tower
-    addBox(g, 0.82, 2.75, 0.86, 1.32, 1.57, -0.95, matConcrete);
-    addBox(g, 0.86, 0.14, 0.9, 1.32, 2.95, -0.95, matCobalt);
-
-    // Rooftop helipad
-    const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.48, 0.08, 32), matSteel);
-    pad.position.set(-1.15, 2.2, -0.95);
-    pad.receiveShadow = true;
-    g.add(pad);
-    const padRing = new THREE.Mesh(
-      new THREE.RingGeometry(0.3, 0.36, 32),
-      new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })
+    // Accent frame outline
+    const frameEdge = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(w + 0.72, h + 0.72, 0.68)),
+      monolithEdgeMat
     );
-    padRing.rotation.x = -Math.PI / 2;
-    padRing.position.set(-1.15, 2.245, -0.95);
-    g.add(padRing);
+    group.add(frameEdge);
 
-    // Healing courtyard garden + canopy
-    addBox(g, 1.1, 0.06, 0.8, 1.05, 0.23, 0, matGreenery, false);
-    addBox(g, 0.95, 0.06, 0.72, -1.52, 0.23, 0, matGreenery, false);
-    addBox(g, 1.35, 0.08, 0.65, 0, 0.56, 1.65, matCobalt);
-    return g;
-  }
-
-  /* ---- Model 3: Apex Diagnostics & Surgical ---- */
-  function buildMedCenter() {
-    const g = new THREE.Group();
-    addBox(g, 4.3, 0.2, 3.5, 0, 0.1, 0, matPlinth);
-
-    // Recessed double-height lobby
-    addBox(g, 2.65, 1.05, 1.85, -0.15, 0.72, -0.12, matGlass);
-    addBox(g, 0.95, 1.18, 1.65, -1.15, 0.79, -0.18, matConcreteAlt);
-
-    // Bold cantilevered upper clinical mass
-    addBox(g, 3.65, 1.12, 2.15, 0.18, 1.78, 0.16, matConcrete);
-    addBox(g, 3.4, 0.58, 0.1, 0.18, 1.78, 1.24, matGlass, false);
-
-    // Rhythmic vertical facade blades
-    for (let i = -5; i <= 5; i++) {
-      addBox(g, 0.055, 0.92, 0.18, 0.18 + i * 0.3, 1.78, 1.26, matConcreteAlt, false);
-    }
-
-    // Precision upper mechanical screen
-    addBox(g, 1.8, 0.36, 1.1, -0.3, 2.52, -0.15, matCobalt);
-
-    // Sleek entry piers & plaza water
-    addBox(g, 0.12, 1.04, 0.12, 1.48, 0.72, 1.02, matSteel);
-    addBox(g, 0.12, 1.04, 0.12, 1.48, 0.72, -0.58, matSteel);
-    addBox(g, 1.5, 0.04, 0.48, -0.55, 0.22, 1.22, matWater, false);
-    addBox(g, 0.52, 0.16, 0.42, 1.4, 0.28, 1.22, matGreenery, false);
-    return g;
-  }
-
-  /* ---- Model 4: Palm Crest Masterplan ---- */
-  function buildCompound() {
-    const g = new THREE.Group();
-    addBox(g, 5.2, 0.24, 4.4, 0, 0.12, 0, matPlinth);
-
-    // Central park spine & reflecting basin
-    addBox(g, 1.18, 0.05, 3.85, 0, 0.26, 0, matGreenery, false);
-    addBox(g, 0.52, 0.06, 2.35, 0, 0.275, 0, matWater, false);
-
-    // Cross boulevard strips
-    addBox(g, 4.9, 0.03, 0.28, 0, 0.255, 0, matConcreteAlt, false);
-
-    // Contemporary villa clusters
-    const villas = [
-      [-1.78, -1.25, 0.78, 0.46, 0.62],
-      [-1.08, -1.28, 0.58, 0.56, 0.54],
-      [-1.82, -0.56, 0.64, 0.42, 0.56],
-      [-1.12, -0.58, 0.56, 0.62, 0.5],
-      [-1.8, 0.66, 0.72, 0.52, 0.62],
-      [-1.08, 0.68, 0.58, 0.44, 0.54],
-      [-1.74, 1.42, 0.84, 0.46, 0.56],
-      [1.14, -1.26, 0.62, 0.58, 0.58],
-      [1.82, -1.22, 0.66, 0.44, 0.54],
-      [1.12, -0.56, 0.58, 0.48, 0.52],
-      [1.82, -0.54, 0.72, 0.62, 0.58],
-      [1.18, 0.68, 0.66, 0.5, 0.56],
-      [1.86, 0.7, 0.6, 0.42, 0.52],
-      [1.45, 1.4, 1.05, 0.54, 0.58],
-    ];
-    villas.forEach(([x, z, w, h, d], idx) => {
-      addBox(g, w, h, d, x, 0.24 + h / 2, z, idx % 4 === 0 ? matConcreteAlt : matConcrete);
-      addBox(g, w * 0.78, h * 0.34, d * 0.68, x + 0.05, 0.24 + h + h * 0.17, z, matGlass, false);
-    });
-
-    // Clubhouse focal pavilion
-    addBox(g, 0.86, 0.52, 0.58, -1.0, 0.5, 1.46, matCobalt);
-    return g;
-  }
-
-  const models = {
-    tower: buildTower(),
-    hospital: buildHospital(),
-    medcenter: buildMedCenter(),
-    compound: buildCompound(),
-  };
-
-  Object.entries(models).forEach(([id, group]) => {
-    group.visible = id === state.activeModel;
-    group.position.y = 0;
-    group.scale.setScalar(id === state.activeModel ? 1 : 0.88);
-    stageRoot.add(group);
-  });
-
-  /* Orbit & Transition Animation State */
-  let currentGroup = models[state.activeModel];
-  let outgoingGroup = null;
-  let morphProgress = 1;
-
-  let targetYaw = -0.58;
-  let currentYaw = targetYaw;
-  let targetPitch = PROJECTS[state.activeModel].camElev;
-  let currentPitch = targetPitch;
-  let targetDist = PROJECTS[state.activeModel].camDist;
-  let currentDist = targetDist;
-  let targetY = PROJECTS[state.activeModel].targetY;
-  let currentY = targetY;
-
-  let isDragging = false;
-  let lastPointerX = 0;
-  let lastPointerY = 0;
-  let idleTime = 0;
-
-  function dismissHint() {
-    if (state.hintDismissed || !hint) return;
-    state.hintDismissed = true;
-    hint.classList.add('is-dismissed');
-  }
-
-  canvas.addEventListener('pointerdown', (e) => {
-    isDragging = true;
-    idleTime = 0;
-    lastPointerX = e.clientX;
-    lastPointerY = e.clientY;
-    dismissHint();
-  });
-
-  window.addEventListener('pointermove', (e) => {
-    if (!isDragging) return;
-    const dx = e.clientX - lastPointerX;
-    const dy = e.clientY - lastPointerY;
-    lastPointerX = e.clientX;
-    lastPointerY = e.clientY;
-    targetYaw += dx * 0.0085;
-    if (e.pointerType === 'mouse') {
-      targetPitch = Math.max(0.16, Math.min(0.95, targetPitch + dy * 0.005));
-    }
-    idleTime = 0;
-  });
-
-  window.addEventListener('pointerup', () => {
-    isDragging = false;
-  });
-  window.addEventListener('pointercancel', () => {
-    isDragging = false;
-  });
-
-  switchModelIn3D = (id) => {
-    const next = models[id];
-    const cfg = PROJECTS[id];
-    if (!next || !cfg) return;
-    targetDist = cfg.camDist;
-    targetPitch = cfg.camElev;
-    targetY = cfg.targetY;
-
-    if (next === currentGroup) return;
-
-    if (REDUCED_MOTION) {
-      Object.values(models).forEach((m) => {
-        m.visible = false;
+    // Architectural pedestal / structural tie-downs
+    if (!isCompound) {
+      [-w * 0.36, w * 0.36].forEach((x) => {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.32, elevation + 1.5, 0.32), monolithFrameMat);
+        leg.position.set(x, -h / 2 - (elevation + 1.5) / 2 + 0.8, -0.05);
+        group.add(leg);
       });
-      next.visible = true;
-      next.position.y = 0;
-      next.scale.setScalar(1);
-      currentGroup = next;
-      outgoingGroup = null;
-      morphProgress = 1;
-      return;
+    } else {
+      const baseRing = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(w + 3.2, 0.25, h + 3.2)),
+        monolithEdgeMat
+      );
+      baseRing.rotation.x = Math.PI / 2;
+      baseRing.position.z = -1.2;
+      group.add(baseRing);
     }
 
-    if (outgoingGroup && outgoingGroup !== currentGroup) {
-      outgoingGroup.visible = false;
+    if (addColonnade) {
+      for (let i = -3; i <= 3; i++) {
+        const fin = new THREE.Mesh(new THREE.BoxGeometry(0.14, h + 1.3, 0.9), monolithFrameMat);
+        fin.position.set(i * (w / 6.2), 0, -0.35);
+        group.add(fin);
+      }
     }
-    outgoingGroup = currentGroup;
-    currentGroup = next;
-    currentGroup.visible = true;
-    currentGroup.position.y = -0.5;
-    currentGroup.scale.setScalar(0.9);
-    morphProgress = 0;
-  };
 
-  setWireframeIn3D = (enabled) => {
-    state.wireframe = enabled;
-    solidMeshes.forEach((mesh) => {
-      mesh.material = enabled ? ghostMat : mesh.userData.solidMat;
-      mesh.castShadow = !enabled;
-    });
-    wireEdgeMeshes.forEach((line) => {
-      line.material = enabled ? edgeLineStrongMat : edgeLineMat;
-    });
-  };
+    // Tower X-Ray structural cage
+    if (isTower) {
+      towerScreenMat = screenMat;
+      towerXrayCage = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(w + 1.9, h + 2.4, 2.2, 4, 6, 1)),
+        xrayCageMat
+      );
+      towerXrayCage.position.z = 0.2;
+      group.add(towerXrayCage);
+    }
 
-  resetOrbitIn3D = () => {
-    const cfg = PROJECTS[state.activeModel];
-    targetYaw = -0.58;
-    targetPitch = cfg.camElev;
-    targetDist = cfg.camDist;
-    targetY = cfg.targetY;
-    idleTime = 0;
-  };
+    // Floating datum strip on ground directly beneath monolith
+    const pad = new THREE.Mesh(
+      new THREE.RingGeometry(w * 0.32, w * 0.34, 48),
+      accentMat
+    );
+    pad.rotation.x = -Math.PI / 2;
+    pad.position.set(pos[0], 0.03, pos[2]);
+    scene.add(pad);
 
-  function resize() {
-    const rect = frame.getBoundingClientRect();
-    const w = Math.max(1, Math.round(rect.width));
-    const h = Math.max(1, Math.round(rect.height));
-    camera.aspect = w / h;
+    scene.add(group);
+    monolithGroups[id] = group;
+    return group;
+  }
+
+  buildMonolith({
+    id: 'tower',
+    tex: towerFinishedTex,
+    pos: [-4.5, 0, -14],
+    rotY: 0.28,
+    w: 9.2,
+    h: 5.7,
+    elevation: 6.2,
+    isTower: true,
+  });
+
+  buildMonolith({
+    id: 'hospital',
+    url: '../assets/hospital.png',
+    pos: [5.5, 0, -32],
+    rotY: -0.26,
+    w: 10.6,
+    h: 5.95,
+    elevation: 5.0,
+    addColonnade: true,
+  });
+
+  buildMonolith({
+    id: 'medcenter',
+    url: '../assets/medcenter.png',
+    pos: [-4.8, 0, -50],
+    rotY: 0.25,
+    w: 10.2,
+    h: 5.75,
+    elevation: 5.2,
+  });
+
+  buildMonolith({
+    id: 'compound',
+    url: '../assets/compound.png',
+    pos: [3.2, 0, -68],
+    rotY: -0.18,
+    w: 11.4,
+    h: 6.4,
+    elevation: 6.0,
+    isCompound: true,
+  });
+
+  buildMonolith({
+    id: 'studio',
+    url: '../assets/studio.png',
+    pos: [0, 0, -82],
+    rotY: 0,
+    w: 10.8,
+    h: 6.05,
+    elevation: 5.3,
+  });
+
+  /* Subtle floating architectural halo ring around arrival promenade */
+  const arrivalHalo = new THREE.Mesh(
+    new THREE.TorusGeometry(6.0, 0.05, 16, 96),
+    accentMat
+  );
+  arrivalHalo.position.set(0, 7.6, -5.5);
+  scene.add(arrivalHalo);
+
+  /* Continuous 3D Camera Flight Spline (6 stops: t = 0.0, 0.2, 0.4, 0.6, 0.8, 1.0) */
+  const camCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0, 4.4, 15.5),    // 0: Arrival hero
+    new THREE.Vector3(5.8, 6.1, -0.5),  // 1: Meridian Horizon Tower
+    new THREE.Vector3(-4.2, 5.1, -16),  // 2: Al-Noor Regional Medical City
+    new THREE.Vector3(5.0, 5.4, -34),   // 3: Apex Diagnostics & Surgical
+    new THREE.Vector3(-2.6, 11.2, -50), // 4: Palm Crest Masterplan aerial
+    new THREE.Vector3(0, 5.2, -66.5),   // 5: Studio & Builder observatory
+  ]);
+
+  const lookCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0, 5.8, -32),     // 0: Down skyline promenade
+    new THREE.Vector3(-4.2, 5.4, -14),  // 1: Tower
+    new THREE.Vector3(5.0, 4.4, -32),   // 2: Hospital
+    new THREE.Vector3(-4.2, 4.5, -50),  // 3: Med Center
+    new THREE.Vector3(2.8, 4.8, -68),   // 4: Compound
+    new THREE.Vector3(0, 4.5, -82),     // 5: Studio
+  ]);
+
+  /* Scroll Progress + Smooth Spring Parallax */
+  let targetScrollT = 0;
+  let smoothScrollT = 0;
+  let pointerX = 0;
+  let pointerY = 0;
+  let smoothPX = 0;
+  let smoothPY = 0;
+  let targetTheme = THEMES.night;
+  let xrayMix = 0;
+
+  function updateAdaptiveFov() {
+    const w = window.innerWidth;
+    const h = Math.max(1, window.innerHeight);
+    const aspect = w / h;
+    camera.aspect = aspect;
+    camera.fov = aspect < 0.72 ? 64 : aspect < 1.0 ? 55 : 44;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
   }
+  updateAdaptiveFov();
+  window.addEventListener('resize', updateAdaptiveFov);
 
-  resize();
-  const ro = new ResizeObserver(resize);
-  ro.observe(frame);
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      if (e.pointerType !== 'mouse') return;
+      pointerX = (e.clientX / window.innerWidth) * 2 - 1;
+      pointerY = (e.clientY / window.innerHeight) * 2 - 1;
+    },
+    { passive: true }
+  );
 
-  let lastTime = performance.now();
-  function animate(now) {
-    requestAnimationFrame(animate);
-    const dt = Math.min((now - lastTime) / 1000, 0.05);
-    lastTime = now;
+  /* Direct 3D Raycast click on monoliths opens Spec Sheet */
+  const raycaster = new THREE.Raycaster();
+  const ndc = new THREE.Vector2();
+  let downX = 0;
+  let downY = 0;
+  canvas.addEventListener('pointerdown', (e) => {
+    downX = e.clientX;
+    downY = e.clientY;
+  });
+  canvas.addEventListener('pointerup', (e) => {
+    if (Math.hypot(e.clientX - downX, e.clientY - downY) > 10) return;
+    ndc.x = (e.clientX / window.innerWidth) * 2 - 1;
+    ndc.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    raycaster.setFromCamera(ndc, camera);
+    const hits = raycaster.intersectObjects(interactiveMeshes, false);
+    if (hits.length > 0 && hits[0].object.userData.projectId) {
+      openSpecSheet(hits[0].object.userData.projectId);
+    }
+  });
 
-    if (!isDragging && !REDUCED_MOTION) {
-      idleTime += dt;
-      if (idleTime > 0.6) {
-        targetYaw += dt * 0.24;
-      }
+  function readScrollT() {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    targetScrollT = THREE.MathUtils.clamp(window.scrollY / maxScroll, 0, 1);
+
+    const stopIdx = Math.min(5, Math.max(0, Math.round(targetScrollT * 5)));
+    if (stopIdx !== state.activeStop) {
+      state.activeStop = stopIdx;
+      syncHudStop(stopIdx);
+    }
+    const dockFill = document.getElementById('dock-progress-fill');
+    if (dockFill) dockFill.style.transform = `scaleX(${targetScrollT.toFixed(4)})`;
+    const telFill = document.getElementById('telemetry-fill');
+    if (telFill) telFill.style.transform = `scaleY(${Math.max(0.08, targetScrollT).toFixed(4)})`;
+  }
+  window.addEventListener('scroll', readScrollT, { passive: true });
+  readScrollT();
+
+  applyTheme3D = (themeName) => {
+    const th = THEMES[themeName];
+    if (!th) return;
+    targetTheme = th;
+    floorMat.map = gridTextures[themeName];
+    floorMat.needsUpdate = true;
+    const meta = document.getElementById('theme-color-meta');
+    if (meta) meta.setAttribute('content', th.meta);
+  };
+
+  toggleXray3D = (enabled) => {
+    if (towerScreenMat) {
+      towerScreenMat.map = enabled ? towerCoreTex : towerFinishedTex;
+      towerScreenMat.needsUpdate = true;
+    }
+  };
+
+  const posTmp = new THREE.Vector3();
+  const lookTmp = new THREE.Vector3();
+  let lastNow = performance.now();
+
+  function render(now) {
+    requestAnimationFrame(render);
+    const dt = Math.min((now - lastNow) / 1000, 0.05);
+    lastNow = now;
+
+    const dampCam = REDUCED_MOTION ? 1 : 1 - Math.exp(-6.5 * dt);
+    const dampTheme = REDUCED_MOTION ? 1 : 1 - Math.exp(-5.0 * dt);
+
+    smoothScrollT += (targetScrollT - smoothScrollT) * dampCam;
+    smoothPX += (pointerX - smoothPX) * dampCam;
+    smoothPY += (pointerY - smoothPY) * dampCam;
+
+    camCurve.getPointAt(smoothScrollT, posTmp);
+    lookCurve.getPointAt(smoothScrollT, lookTmp);
+
+    const driftX = REDUCED_MOTION ? 0 : Math.sin(now * 0.00045) * 0.35;
+    const driftY = REDUCED_MOTION ? 0 : Math.cos(now * 0.00035) * 0.22;
+
+    camera.position.set(
+      posTmp.x + smoothPX * 1.45 + driftX,
+      posTmp.y - smoothPY * 0.65 + driftY,
+      posTmp.z
+    );
+    camera.lookAt(lookTmp);
+
+    /* Subtle alive motion on arrival halo & light motes */
+    if (!REDUCED_MOTION) {
+      arrivalHalo.rotation.z = now * 0.00018;
+      arrivalHalo.rotation.x = Math.sin(now * 0.00022) * 0.08;
+      motes.position.y = Math.sin(now * 0.0003) * 0.6;
     }
 
-    const damp = REDUCED_MOTION ? 1 : 1 - Math.exp(-8 * dt);
-    currentYaw += (targetYaw - currentYaw) * damp;
-    currentPitch += (targetPitch - currentPitch) * damp;
-    currentDist += (targetDist - currentDist) * damp;
-    currentY += (targetY - currentY) * damp;
+    /* Smoothly interpolate 3D atmosphere colors */
+    scene.background.lerp(targetTheme.bg, dampTheme);
+    scene.fog.color.lerp(targetTheme.fog, dampTheme);
+    scene.fog.density += (targetTheme.fogDensity - scene.fog.density) * dampTheme;
+    cityMat.color.lerp(targetTheme.tower, dampTheme);
+    monolithFrameMat.color.lerp(targetTheme.frame, dampTheme);
+    spireMat.color.lerp(targetTheme.frame, dampTheme);
+    accentMat.color.lerp(targetTheme.accent, dampTheme);
+    monolithEdgeMat.color.lerp(targetTheme.accent, dampTheme);
+    cityEdgeMat.color.lerp(targetTheme.accent, dampTheme);
+    moteMat.color.lerp(targetTheme.mote, dampTheme);
+    hemi.color.lerp(targetTheme.hemiSky, dampTheme);
+    hemi.groundColor.lerp(targetTheme.hemiGround, dampTheme);
+    keyLight.color.lerp(targetTheme.key, dampTheme);
+    keyLight.intensity += (targetTheme.keyInt - keyLight.intensity) * dampTheme;
+    rimLight.color.lerp(targetTheme.rim, dampTheme);
+    rimLight.intensity += (targetTheme.rimInt - rimLight.intensity) * dampTheme;
 
-    stageRoot.rotation.y = currentYaw;
+    const targetWireOpacity = targetTheme.wireOnly ? 0.45 : 0.16;
+    cityEdgeMat.opacity += (targetWireOpacity - cityEdgeMat.opacity) * dampTheme;
+    const targetEmissive = state.theme === 'night' ? 0.75 : state.theme === 'day' ? 0.08 : 0.18;
+    cityMat.emissiveIntensity += (targetEmissive - cityMat.emissiveIntensity) * dampTheme;
+    cityMat.wireframe = targetTheme.wireOnly;
 
-    const camZ = Math.cos(currentPitch) * currentDist;
-    const camY = Math.sin(currentPitch) * currentDist + currentY * 0.45;
-    camera.position.set(0, camY, camZ);
-    camera.lookAt(0, currentY, 0);
-
-    if (morphProgress < 1) {
-      morphProgress = Math.min(1, morphProgress + dt * 2.6);
-      const ease = 1 - Math.pow(1 - morphProgress, 3);
-      if (currentGroup) {
-        currentGroup.position.y = -0.5 * (1 - ease);
-        currentGroup.scale.setScalar(0.9 + 0.1 * ease);
-      }
-      if (outgoingGroup) {
-        outgoingGroup.position.y = 0.4 * ease;
-        outgoingGroup.scale.setScalar(1 - 0.16 * ease);
-        if (morphProgress >= 1) {
-          outgoingGroup.visible = false;
-          outgoingGroup.position.y = 0;
-          outgoingGroup.scale.setScalar(1);
-          outgoingGroup = null;
-        }
-      }
+    /* Smooth X-Ray structural cage fade */
+    const targetXray = state.xray ? 0.92 : 0;
+    xrayMix += (targetXray - xrayMix) * dampTheme;
+    xrayCageMat.opacity = xrayMix;
+    if (towerXrayCage && !REDUCED_MOTION) {
+      towerXrayCage.visible = xrayMix > 0.02;
     }
 
     renderer.render(scene, camera);
   }
 
-  requestAnimationFrame(animate);
+  requestAnimationFrame(render);
 }
 
-/* ---------- 3D Controls Wiring ---------- */
-const wireframeBtn = document.getElementById('wireframe-toggle');
-const wireframeLabel = document.getElementById('wireframe-label');
-wireframeBtn?.addEventListener('click', () => {
-  const next = !state.wireframe;
-  wireframeBtn.setAttribute('aria-pressed', String(next));
-  if (wireframeLabel) wireframeLabel.textContent = next ? 'Solid' : 'Lines';
-  setWireframeIn3D(next);
-});
+/* ---------- HUD Sync & Navigation ---------- */
+const dockBtns = Array.from(document.querySelectorAll('.dock-btn'));
+function syncHudStop(idx) {
+  dockBtns.forEach((b, i) => b.classList.toggle('is-active', i === idx));
+  const elev = document.getElementById('telemetry-elev');
+  const stopEl = document.getElementById('telemetry-stop');
+  if (elev) elev.textContent = STOP_ELEVATIONS[idx] || '+0.0m';
+  if (stopEl) stopEl.textContent = `0${idx + 1} / 06`;
 
-document.getElementById('reset-orbit-btn')?.addEventListener('click', () => resetOrbitIn3D());
-
-/* ---------- Topbar Elevation on Scroll ---------- */
-const topbar = document.getElementById('topbar');
-window.addEventListener(
-  'scroll',
-  () => {
-    topbar?.classList.toggle('is-scrolled', window.scrollY > 12);
-  },
-  { passive: true }
-);
-
-/* ---------- Swipeable Flagship Works Reel Dots & Arrows ---------- */
-const reel = document.getElementById('works-reel');
-const reelDots = Array.from(document.querySelectorAll('.reel-dot'));
-const workCards = Array.from(document.querySelectorAll('.work-card'));
-
-function scrollToCard(idx) {
-  const card = workCards[Math.max(0, Math.min(workCards.length - 1, idx))];
-  if (!card || !reel) return;
-  reel.scrollTo({
-    left: card.offsetLeft - parseFloat(getComputedStyle(reel).paddingLeft || '0'),
-    behavior: REDUCED_MOTION ? 'auto' : 'smooth',
-  });
+  const fallbackBg = document.getElementById('fallback-bg');
+  if (fallbackBg) {
+    const map = [
+      '../assets/skyscraper.png',
+      '../assets/skyscraper.png',
+      '../assets/hospital.png',
+      '../assets/medcenter.png',
+      '../assets/compound.png',
+      '../assets/studio.png',
+    ];
+    fallbackBg.src = map[idx] || map[0];
+  }
 }
 
-reelDots.forEach((dot) => {
-  dot.addEventListener('click', () => scrollToCard(Number(dot.dataset.slide)));
-});
-
-if (reel && workCards.length) {
-  let activeSlide = 0;
-  const updateReelDots = () => {
-    const center = reel.scrollLeft + reel.clientWidth * 0.35;
-    let best = 0;
-    let bestDist = Infinity;
-    workCards.forEach((c, i) => {
-      const dist = Math.abs(c.offsetLeft + c.offsetWidth * 0.3 - center);
-      if (dist < bestDist) {
-        bestDist = dist;
-        best = i;
-      }
-    });
-    if (best !== activeSlide) {
-      activeSlide = best;
-      reelDots.forEach((d, i) => d.classList.toggle('is-active', i === best));
-    }
-  };
-  reel.addEventListener('scroll', updateReelDots, { passive: true });
-  document.getElementById('reel-prev')?.addEventListener('click', () => scrollToCard(activeSlide - 1));
-  document.getElementById('reel-next')?.addEventListener('click', () => scrollToCard(activeSlide + 1));
-}
-
-/* ---------- Construction ↔ Delivered Comparison Slider ---------- */
-const compareFrame = document.getElementById('compare-frame');
-const compareRange = document.getElementById('compare-range');
-const presetBtns = Array.from(document.querySelectorAll('.preset-btn'));
-
-function setSplit(val) {
-  const clamped = Math.max(4, Math.min(96, Number(val)));
-  compareFrame?.style.setProperty('--split', `${clamped}%`);
-  if (compareRange) compareRange.value = String(clamped);
-  presetBtns.forEach((b) => {
-    b.classList.toggle('is-active', Math.abs(Number(b.dataset.split) - clamped) <= 6);
-  });
-}
-
-compareRange?.addEventListener('input', (e) => setSplit(e.target.value));
-presetBtns.forEach((btn) => {
-  btn.addEventListener('click', () => setSplit(btn.dataset.split));
-});
-
-/* ---------- Practice Accordion ---------- */
-const accItems = Array.from(document.querySelectorAll('.acc-item'));
-accItems.forEach((item) => {
-  const trigger = item.querySelector('.acc-trigger');
-  trigger?.addEventListener('click', () => {
-    const isOpen = item.classList.contains('is-open');
-    accItems.forEach((other) => {
-      other.classList.remove('is-open');
-      other.querySelector('.acc-trigger')?.setAttribute('aria-expanded', 'false');
-    });
-    if (!isOpen) {
-      item.classList.add('is-open');
-      trigger.setAttribute('aria-expanded', 'true');
+document.querySelectorAll('[data-jump]').forEach((el) => {
+  el.addEventListener('click', (e) => {
+    const idx = Number(el.dataset.jump);
+    if (!Number.isNaN(idx)) {
+      e.preventDefault();
+      scrollToStop(idx);
     }
   });
 });
 
-/* ---------- Floating Mobile Bottom Dock Glider ---------- */
-const dockItems = Array.from(document.querySelectorAll('.dock-item'));
-const dockGlider = document.getElementById('dock-glider');
-const dockSections = ['stage', 'works', 'practice'];
+/* Atmosphere Switcher (Night -> Day -> Wire) */
+const modeBtn = document.getElementById('mode-cycle-btn');
+const modeLabel = document.getElementById('mode-label');
+modeBtn?.addEventListener('click', () => {
+  const next = THEME_ORDER[(THEME_ORDER.indexOf(state.theme) + 1) % THEME_ORDER.length];
+  state.theme = next;
+  document.documentElement.setAttribute('data-theme', next);
+  if (modeLabel) modeLabel.textContent = THEME_LABELS[next];
+  applyTheme3D(next);
+});
 
-function setDockActive(key) {
-  const idx = dockItems.findIndex((el) => el.dataset.dock === key);
-  if (idx < 0) return;
-  setGlider(dockGlider, idx);
-  dockItems.forEach((el, i) => el.classList.toggle('is-active', i === idx));
-}
-
-if ('IntersectionObserver' in window) {
-  const obs = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting && dockSections.includes(entry.target.id)) {
-          setDockActive(entry.target.id);
-        }
-      });
-    },
-    { rootMargin: '-35% 0px -50% 0px', threshold: 0.01 }
-  );
-  dockSections.forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) obs.observe(el);
-  });
-}
+/* Tower X-Ray Core Toggle */
+const xrayBtn = document.getElementById('xray-toggle-btn');
+const xrayLabel = document.getElementById('xray-label');
+xrayBtn?.addEventListener('click', () => {
+  state.xray = !state.xray;
+  xrayBtn.setAttribute('aria-pressed', String(state.xray));
+  if (xrayLabel) xrayLabel.textContent = state.xray ? 'Finished facade' : 'X-Ray core';
+  toggleXray3D(state.xray);
+});
 
 /* ---------- Spring Bottom Sheets / Dialogs ---------- */
 const backdrop = document.getElementById('sheet-backdrop');
 const specSheet = document.getElementById('spec-sheet');
+const practiceSheet = document.getElementById('practice-sheet');
 const creatorSheet = document.getElementById('creator-sheet');
 let openSheetEl = null;
 
 function populateSpecSheet(id) {
   const p = PROJECTS[id];
   if (!p) return;
-  state.specProjectId = id;
-
+  state.specId = id;
   document.getElementById('spec-title').textContent = p.title;
   const img = document.getElementById('spec-img');
   img.hidden = false;
-  img.src = p.image;
+  img.src = id === 'tower' && state.xray ? p.altImage : p.image;
   img.alt = p.alt;
-
   document.getElementById('spec-summary').textContent = p.summary;
   document.getElementById('spec-challenge').textContent = p.challenge;
   document.getElementById('spec-codes').textContent = p.codes;
-
-  const grid = document.getElementById('spec-grid');
-  grid.innerHTML = p.metrics
+  document.getElementById('spec-grid').innerHTML = p.metrics
     .map((m) => `<div><dt>${m.label}</dt><dd class="mono-num">${m.value}</dd></div>`)
     .join('');
 }
@@ -898,11 +837,8 @@ function closeSheets() {
     closing.hidden = true;
     if (!openSheetEl) backdrop.hidden = true;
   };
-  if (REDUCED_MOTION) {
-    finish();
-  } else {
-    window.setTimeout(finish, 320);
-  }
+  if (REDUCED_MOTION) finish();
+  else window.setTimeout(finish, 320);
   if (state.lastFocused && typeof state.lastFocused.focus === 'function') {
     state.lastFocused.focus();
   }
@@ -913,74 +849,62 @@ function openSpecSheet(id) {
   openSheet(specSheet);
 }
 
-document.querySelectorAll('[data-open-spec]').forEach((btn) => {
-  btn.addEventListener('click', () => openSpecSheet(btn.dataset.openSpec));
+document.querySelectorAll('[data-open-spec]').forEach((b) => {
+  b.addEventListener('click', () => openSpecSheet(b.dataset.openSpec));
 });
-
-document.querySelectorAll('[data-open-creator]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    openSheet(creatorSheet);
-    setDockActive('builder');
-  });
+document.querySelectorAll('[data-open-practice]').forEach((b) => {
+  b.addEventListener('click', () => openSheet(practiceSheet));
 });
-
-document.querySelectorAll('[data-close-sheet]').forEach((btn) => {
-  btn.addEventListener('click', closeSheets);
+document.querySelectorAll('[data-open-creator]').forEach((b) => {
+  b.addEventListener('click', () => openSheet(creatorSheet));
 });
-
+document.querySelectorAll('[data-close-sheet]').forEach((b) => {
+  b.addEventListener('click', closeSheets);
+});
 backdrop?.addEventListener('click', closeSheets);
 
 document.getElementById('spec-prev')?.addEventListener('click', () => {
-  const idx = ORDER.indexOf(state.specProjectId);
-  populateSpecSheet(ORDER[(idx - 1 + ORDER.length) % ORDER.length]);
+  const i = PROJECT_ORDER.indexOf(state.specId);
+  populateSpecSheet(PROJECT_ORDER[(i - 1 + PROJECT_ORDER.length) % PROJECT_ORDER.length]);
 });
-
 document.getElementById('spec-next')?.addEventListener('click', () => {
-  const idx = ORDER.indexOf(state.specProjectId);
-  populateSpecSheet(ORDER[(idx + 1) % ORDER.length]);
+  const i = PROJECT_ORDER.indexOf(state.specId);
+  populateSpecSheet(PROJECT_ORDER[(i + 1) % PROJECT_ORDER.length]);
 });
-
-document.getElementById('spec-load-3d')?.addEventListener('click', () => {
-  const id = state.specProjectId;
+document.getElementById('spec-fly-btn')?.addEventListener('click', () => {
+  const stop = PROJECTS[state.specId]?.stop ?? 1;
   closeSheets();
-  selectModel(id, { scrollToStage: true });
+  scrollToStop(stop);
 });
 
 window.addEventListener('keydown', (e) => {
   if (!openSheetEl) return;
-  if (e.key === 'Escape') {
-    closeSheets();
-  } else if (openSheetEl === specSheet && e.key === 'ArrowRight') {
-    const idx = ORDER.indexOf(state.specProjectId);
-    populateSpecSheet(ORDER[(idx + 1) % ORDER.length]);
+  if (e.key === 'Escape') closeSheets();
+  else if (openSheetEl === specSheet && e.key === 'ArrowRight') {
+    const i = PROJECT_ORDER.indexOf(state.specId);
+    populateSpecSheet(PROJECT_ORDER[(i + 1) % PROJECT_ORDER.length]);
   } else if (openSheetEl === specSheet && e.key === 'ArrowLeft') {
-    const idx = ORDER.indexOf(state.specProjectId);
-    populateSpecSheet(ORDER[(idx - 1 + ORDER.length) % ORDER.length]);
+    const i = PROJECT_ORDER.indexOf(state.specId);
+    populateSpecSheet(PROJECT_ORDER[(i - 1 + PROJECT_ORDER.length) % PROJECT_ORDER.length]);
   }
 });
 
-/* ---------- Clipboard Copy Helpers ---------- */
-async function copyText(text, feedbackEl, okMsg) {
+/* ---------- Clipboard Actions ---------- */
+async function copyText(text, el, msg) {
   try {
     await navigator.clipboard.writeText(text);
-    if (feedbackEl) feedbackEl.textContent = okMsg;
+    if (el) el.textContent = msg;
   } catch {
-    if (feedbackEl) feedbackEl.textContent = text;
+    if (el) el.textContent = text;
   }
 }
 
 document.getElementById('copy-email-btn')?.addEventListener('click', () => {
-  copyText(
-    INQUIRY_EMAIL,
-    document.getElementById('footer-feedback'),
-    `Copied: ${INQUIRY_EMAIL} (placeholder — swap with final email)`
-  );
-  const label = document.getElementById('copy-email-label');
-  if (label) {
-    label.textContent = 'Email copied';
-    window.setTimeout(() => {
-      label.textContent = 'Copy inquiry email';
-    }, 2200);
+  copyText(INQUIRY_EMAIL, document.getElementById('hud-feedback'), `Copied: ${INQUIRY_EMAIL}`);
+  const lbl = document.getElementById('copy-email-label');
+  if (lbl) {
+    lbl.textContent = 'Email copied';
+    window.setTimeout(() => { lbl.textContent = 'Copy email'; }, 2200);
   }
 });
 
@@ -989,5 +913,5 @@ document.getElementById('copy-github-btn')?.addEventListener('click', () => {
 });
 
 /* ---------- Boot ---------- */
-initThreeStage();
-selectModel('tower');
+syncHudStop(0);
+initSpatialWorld();
