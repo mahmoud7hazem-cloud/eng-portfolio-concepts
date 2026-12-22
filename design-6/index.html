@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#080B10" id="theme-color-meta">
+  <meta name="theme-color" content="#070A0F" id="theme-color-meta">
   <title>Eng. Hazem Mahmoud — Spatial 3D</title>
   <meta name="description" content="Full-viewport interactive 3D architectural world for Eng. Hazem Mahmoud, Civil &amp; Architectural Engineer and Head of Engineering. Designed and built by Mahmoud Hazem.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D9B878' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpolygon points='12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5'/%3E%3Cpath d='M12 12l8-4.5M12 12v9M12 12L4 7.5'/%3E%3C/svg%3E">
@@ -20,29 +20,29 @@
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#ch-tower">Skip to landmarks</a>
+  <a class="skip-link" href="#hud-stage">Skip to controls</a>
 
   <!-- Full-Viewport Live 3D World -->
-  <canvas id="world-3d" aria-label="Interactive 3D architectural skyline world" role="img"></canvas>
+  <canvas id="world-3d" aria-label="Interactive 3D architectural skyline world. Scroll to fly, drag horizontally to look around." role="img"></canvas>
 
-  <!-- Graceful WebGL Fallback Layer -->
+  <!-- Graceful WebGL Fallback -->
   <div class="webgl-fallback" id="webgl-fallback" hidden>
     <img id="fallback-bg" src="../assets/skyscraper.png" alt="Architectural landmark backdrop">
     <div class="fallback-scrim"></div>
   </div>
 
-  <!-- Minimal Fixed Top Bar (52px) -->
+  <!-- Minimal Fixed Top Bar -->
   <header class="hud-top">
-    <a class="brand" href="#ch-intro" data-jump="0">
+    <button class="brand" type="button" data-jump="0">
       <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
         <polygon points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5"/>
         <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>
       </svg>
       <span class="brand-name">Eng. Hazem Mahmoud</span>
-    </a>
+    </button>
 
     <div class="top-actions">
-      <button class="hud-pill mode-btn" id="mode-cycle-btn" type="button" aria-label="Switch 3D lighting mode">
+      <button class="hud-pill" id="mode-cycle-btn" type="button" aria-label="Switch 3D lighting mode">
         <span class="mode-dot" aria-hidden="true"></span>
         <span id="mode-label">Night</span>
       </button>
@@ -50,135 +50,133 @@
     </div>
   </header>
 
-  <!-- Subtle Right-Side Spatial Altitude Telemetry (Desktop) -->
+  <!-- Desktop Altitude Telemetry -->
   <aside class="telemetry" aria-hidden="true">
     <span class="telemetry-val mono-num" id="telemetry-elev">+0.0m</span>
     <div class="telemetry-track"><span class="telemetry-fill" id="telemetry-fill"></span></div>
     <span class="telemetry-val mono-num" id="telemetry-stop">01 / 06</span>
   </aside>
 
-  <!-- Scroll-Driven 6-Chapter Transparent Spatial Track -->
-  <main class="spatial-track" id="spatial-track">
+  <!-- Invisible Native Scroll Runway (6 chapters × 100svh) -->
+  <div class="scroll-runway" aria-hidden="true">
+    <div class="runway-stop" data-runway="0"></div>
+    <div class="runway-stop" data-runway="1"></div>
+    <div class="runway-stop" data-runway="2"></div>
+    <div class="runway-stop" data-runway="3"></div>
+    <div class="runway-stop" data-runway="4"></div>
+    <div class="runway-stop" data-runway="5"></div>
+  </div>
+
+  <!-- Fixed Lower-Zone Crossfading HUD Stage (Zero Collision with 3D Art) -->
+  <main class="hud-stage" id="hud-stage" aria-live="polite">
     <!-- Chapter 0: Arrival Hero -->
-    <section class="chapter" id="ch-intro" data-stop="0" aria-labelledby="hero-title">
-      <div class="hud-panel hero-hud">
-        <h1 id="hero-title">Eng. Hazem Mahmoud</h1>
-        <p class="hud-copy">Civil &amp; Architectural Engineer — Head of Engineering. Scroll to fly through the skyscrapers, hospitals, medical centers, and masterplanned compounds he brings to life.</p>
-        <dl class="hero-stats">
-          <div>
-            <dt>Experience</dt>
-            <dd class="mono-num">20+ yrs</dd>
-          </div>
-          <div>
-            <dt>Landmarks</dt>
-            <dd class="mono-num">40+ built</dd>
-          </div>
-          <div>
-            <dt>Teams Led</dt>
-            <dd class="mono-num">120+ eng</dd>
-          </div>
-        </dl>
-        <div class="hud-actions">
-          <button class="btn-solid" type="button" data-jump="1">
-            <span>Enter 3D tour</span>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5v9M4.5 9l3.5 3.5L11.5 9"/></svg>
-          </button>
-          <button class="btn-ghost" type="button" data-open-creator>Built by Mahmoud</button>
+    <section class="hud-card is-active" data-card="0" aria-labelledby="hero-title">
+      <h1 id="hero-title">Eng. Hazem Mahmoud</h1>
+      <p class="hud-copy">Civil &amp; Architectural Engineer — Head of Engineering. Scroll to fly through skyscrapers, hospitals, medical centers, and masterplanned estates.</p>
+      <dl class="hero-stats">
+        <div>
+          <dt>Experience</dt>
+          <dd class="mono-num">20+ yrs</dd>
         </div>
+        <div>
+          <dt>Landmarks</dt>
+          <dd class="mono-num">40+ built</dd>
+        </div>
+        <div>
+          <dt>Teams Led</dt>
+          <dd class="mono-num">120+ eng</dd>
+        </div>
+      </dl>
+      <div class="hud-actions">
+        <button class="btn-solid" type="button" data-jump="1">
+          <span>Enter 3D tour</span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5v9M4.5 9l3.5 3.5L11.5 9"/></svg>
+        </button>
+        <button class="btn-ghost" type="button" data-open-creator>Built by Mahmoud</button>
       </div>
     </section>
 
     <!-- Chapter 1: Meridian Horizon Tower -->
-    <section class="chapter" id="ch-tower" data-stop="1" aria-labelledby="tower-title">
-      <div class="hud-panel">
-        <div class="hud-head">
-          <h2 id="tower-title">Meridian Horizon Tower</h2>
-          <span class="hud-spec mono-num">42F · 88,000 m² · 168 m</span>
-        </div>
-        <p class="hud-copy">Coupled reinforced concrete shear core and post-tensioned slabs engineered for wind-tunnel stability and rapid floor cycling.</p>
-        <div class="hud-actions">
-          <button class="btn-solid" type="button" data-open-spec="tower">Inspect specs</button>
-          <button class="btn-ghost" id="xray-toggle-btn" type="button" aria-pressed="false">
-            <span id="xray-label">X-Ray core</span>
-          </button>
-        </div>
+    <section class="hud-card" data-card="1" aria-labelledby="tower-title" aria-hidden="true" inert>
+      <div class="hud-title-row">
+        <h2 id="tower-title">Meridian Horizon Tower</h2>
+        <span class="hud-spec mono-num">42F · 88,000 m² · 168 m</span>
+      </div>
+      <p class="hud-copy">Coupled reinforced concrete shear core and post-tensioned slabs engineered for lateral stability and rapid floor cycling.</p>
+      <div class="hud-actions">
+        <button class="btn-solid" type="button" data-open-spec="tower">Inspect specs</button>
+        <button class="btn-ghost" id="xray-toggle-btn" type="button" aria-pressed="false">
+          <span id="xray-label">X-Ray core</span>
+        </button>
       </div>
     </section>
 
     <!-- Chapter 2: Al-Noor Regional Medical City -->
-    <section class="chapter" id="ch-hospital" data-stop="2" aria-labelledby="hospital-title">
-      <div class="hud-panel">
-        <div class="hud-head">
-          <h2 id="hospital-title">Al-Noor Regional Medical City</h2>
-          <span class="hud-spec mono-num">350 BEDS · 62,000 m²</span>
-        </div>
-        <p class="hud-copy">Tertiary clinical campus uniting seismic structure, negative-pressure HVAC zoning, medical gas redundancy, and life-safety compliance.</p>
-        <div class="hud-actions">
-          <button class="btn-solid" type="button" data-open-spec="hospital">Inspect specs</button>
-          <button class="btn-ghost" type="button" data-jump="3">Next landmark</button>
-        </div>
+    <section class="hud-card" data-card="2" aria-labelledby="hospital-title" aria-hidden="true" inert>
+      <div class="hud-title-row">
+        <h2 id="hospital-title">Al-Noor Regional Medical City</h2>
+        <span class="hud-spec mono-num">350 BEDS · 62,000 m²</span>
+      </div>
+      <p class="hud-copy">Tertiary hospital campus uniting seismic structure, negative-pressure HVAC zoning, medical gas redundancy, and life-safety systems.</p>
+      <div class="hud-actions">
+        <button class="btn-solid" type="button" data-open-spec="hospital">Inspect specs</button>
+        <button class="btn-ghost" type="button" data-jump="3">Next landmark</button>
       </div>
     </section>
 
     <!-- Chapter 3: Apex Diagnostics & Surgical -->
-    <section class="chapter" id="ch-medcenter" data-stop="3" aria-labelledby="medcenter-title">
-      <div class="hud-panel">
-        <div class="hud-head">
-          <h2 id="medcenter-title">Apex Diagnostics &amp; Surgical</h2>
-          <span class="hud-spec mono-num">18,500 m² · N+1 POWER</span>
-        </div>
-        <p class="hud-copy">Precision ambulatory facility with vibration-isolated imaging foundations, clean-room surgical suites, and zero-downtime backup power.</p>
-        <div class="hud-actions">
-          <button class="btn-solid" type="button" data-open-spec="medcenter">Inspect specs</button>
-          <button class="btn-ghost" type="button" data-jump="4">Aerial view</button>
-        </div>
+    <section class="hud-card" data-card="3" aria-labelledby="medcenter-title" aria-hidden="true" inert>
+      <div class="hud-title-row">
+        <h2 id="medcenter-title">Apex Diagnostics &amp; Surgical</h2>
+        <span class="hud-spec mono-num">18,500 m² · N+1 POWER</span>
+      </div>
+      <p class="hud-copy">Precision ambulatory facility featuring vibration-isolated MRI foundations, clean-room operating suites, and uninterrupted backup power.</p>
+      <div class="hud-actions">
+        <button class="btn-solid" type="button" data-open-spec="medcenter">Inspect specs</button>
+        <button class="btn-ghost" type="button" data-jump="4">Aerial view</button>
       </div>
     </section>
 
     <!-- Chapter 4: Palm Crest Masterplan -->
-    <section class="chapter" id="ch-compound" data-stop="4" aria-labelledby="compound-title">
-      <div class="hud-panel">
-        <div class="hud-head">
-          <h2 id="compound-title">Palm Crest Masterplan</h2>
-          <span class="hud-spec mono-num">140 AC · 620 VILLAS</span>
-        </div>
-        <p class="hud-copy">Full-site civil grading, arterial road corridors, stormwater utilities, central landscaped parks, and phased turnkey residential delivery.</p>
-        <div class="hud-actions">
-          <button class="btn-solid" type="button" data-open-spec="compound">Inspect specs</button>
-          <button class="btn-ghost" type="button" data-jump="5">Studio &amp; builder</button>
-        </div>
+    <section class="hud-card" data-card="4" aria-labelledby="compound-title" aria-hidden="true" inert>
+      <div class="hud-title-row">
+        <h2 id="compound-title">Palm Crest Masterplan</h2>
+        <span class="hud-spec mono-num">140 AC · 620 VILLAS</span>
+      </div>
+      <p class="hud-copy">Full-site civil grading, arterial road corridors, stormwater utilities, central landscaped parks, and phased turnkey residential delivery.</p>
+      <div class="hud-actions">
+        <button class="btn-solid" type="button" data-open-spec="compound">Inspect specs</button>
+        <button class="btn-ghost" type="button" data-jump="5">Studio &amp; builder</button>
       </div>
     </section>
 
     <!-- Chapter 5: Studio, Practice & Creator Signature -->
-    <section class="chapter" id="ch-studio" data-stop="5" aria-labelledby="studio-title">
-      <div class="hud-panel studio-hud">
-        <h2 id="studio-title">Two decades of built landmarks</h2>
-        <p class="hud-copy">From site civil engineering to Head of Engineering — uniting structural rigor, architectural poise, and disciplined multidisciplinary delivery. Representative entries ready for final project records.</p>
-        <div class="hud-actions">
-          <button class="btn-solid" type="button" data-open-practice>Career &amp; practice</button>
-          <button class="btn-ghost" type="button" id="copy-email-btn">
-            <span id="copy-email-label">Copy email</span>
-          </button>
-        </div>
-        <button class="creator-strip" type="button" data-open-creator>
-          <span class="creator-strip-text">
-            <strong>Digital 3D World by Mahmoud Hazem</strong>
-            <span class="mono-num">github.com/mahmoud7hazem-cloud</span>
-          </span>
-          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 13 13 5M7 5h6v6"/>
-          </svg>
+    <section class="hud-card" data-card="5" aria-labelledby="studio-title" aria-hidden="true" inert>
+      <h2 id="studio-title">Two decades of built landmarks</h2>
+      <p class="hud-copy">From site civil engineering to Head of Engineering. Sample records are structured for quick replacement with final project archives.</p>
+      <div class="hud-actions">
+        <button class="btn-solid" type="button" data-open-practice>Career &amp; practice</button>
+        <button class="btn-ghost" type="button" id="copy-email-btn">
+          <span id="copy-email-label">Copy email</span>
         </button>
-        <p class="inline-feedback mono-num" id="hud-feedback" aria-live="polite"></p>
       </div>
+      <button class="creator-strip" type="button" data-open-creator>
+        <span class="creator-strip-text">
+          <strong>Digital 3D World by Mahmoud Hazem</strong>
+          <span class="mono-num">github.com/mahmoud7hazem-cloud</span>
+        </span>
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 13 13 5M7 5h6v6"/>
+        </svg>
+      </button>
+      <p class="inline-feedback mono-num" id="hud-feedback" aria-live="polite"></p>
     </section>
   </main>
 
   <!-- Floating Bottom Spatial Scrubber Dock -->
   <nav class="spatial-dock" aria-label="3D flight chapters">
     <div class="dock-progress" aria-hidden="true"><span id="dock-progress-fill"></span></div>
-    <div class="dock-rail" id="dock-rail">
+    <div class="dock-rail">
       <button class="dock-btn is-active" type="button" data-jump="0">Intro</button>
       <button class="dock-btn" type="button" data-jump="1">Tower</button>
       <button class="dock-btn" type="button" data-jump="2">Hospital</button>
@@ -280,7 +278,7 @@
       </button>
     </div>
     <div class="sheet-body">
-      <p class="spec-summary">Full-viewport 3D WebGL spatial experience built natively for phones and desktops — zero heavy frameworks, silky spring-damped spline flight, raycasted 3D monoliths, and three live lighting atmospheres.</p>
+      <p class="spec-summary">Full-viewport 3D WebGL spatial experience built natively for phones and desktops — zero heavy frameworks, spring-damped spline flight, raycasted floating monoliths, smooth X-Ray crossfade, and three live lighting atmospheres.</p>
       <dl class="spec-grid">
         <div>
           <dt>3D Engine</dt>
@@ -291,8 +289,8 @@
           <dd>Catmull-Rom 3D spline</dd>
         </div>
         <div>
-          <dt>Design</dt>
-          <dd>Phone-first spatial HUD</dd>
+          <dt>Interaction</dt>
+          <dd>Touch orbit &amp; raycast</dd>
         </div>
         <div>
           <dt>Atmospheres</dt>

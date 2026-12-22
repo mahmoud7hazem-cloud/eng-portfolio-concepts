@@ -86,64 +86,58 @@ const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').mat
 
 const THEMES = {
   night: {
-    bg: new THREE.Color(0x080b10),
-    fog: new THREE.Color(0x080b10),
-    fogDensity: 0.017,
-    floor: new THREE.Color(0x0b0f16),
-    gridMajor: new THREE.Color(0xd9b878),
-    gridMinor: new THREE.Color(0x283244),
+    bg: new THREE.Color(0x070a0f),
+    fog: new THREE.Color(0x070a0f),
+    fogDensity: 0.0082,
     accent: new THREE.Color(0xd9b878),
-    frame: new THREE.Color(0x252c36),
-    tower: new THREE.Color(0x111722),
+    frame: new THREE.Color(0x232934),
+    towerTint: new THREE.Color(0xffffff),
     mote: new THREE.Color(0xd9b878),
-    hemiSky: new THREE.Color(0x9cb8df),
-    hemiGround: new THREE.Color(0x1a1f28),
+    hemiSky: new THREE.Color(0x8faed8),
+    hemiGround: new THREE.Color(0x161b24),
     key: new THREE.Color(0xfff1d6),
     keyInt: 1.9,
     rim: new THREE.Color(0x5da9e9),
-    rimInt: 1.0,
+    rimInt: 1.1,
+    emissiveInt: 0.65,
     wireOnly: false,
-    meta: '#080B10',
+    meta: '#070A0F',
   },
   day: {
-    bg: new THREE.Color(0xeaecef),
-    fog: new THREE.Color(0xeaecef),
-    fogDensity: 0.013,
-    floor: new THREE.Color(0xe1e5ea),
-    gridMajor: new THREE.Color(0x1a4d7c),
-    gridMinor: new THREE.Color(0xc5cdd6),
+    bg: new THREE.Color(0xe6ebf0),
+    fog: new THREE.Color(0xe6ebf0),
+    fogDensity: 0.0068,
     accent: new THREE.Color(0x1a4d7c),
-    frame: new THREE.Color(0xcdd3da),
-    tower: new THREE.Color(0xd6dbe2),
+    frame: new THREE.Color(0xc5cdd6),
+    towerTint: new THREE.Color(0xffffff),
     mote: new THREE.Color(0x1a4d7c),
     hemiSky: new THREE.Color(0xffffff),
-    hemiGround: new THREE.Color(0xcad1d8),
+    hemiGround: new THREE.Color(0xc9d1d9),
     key: new THREE.Color(0xffffff),
     keyInt: 2.1,
-    rim: new THREE.Color(0x9bbfe0),
-    rimInt: 0.9,
+    rim: new THREE.Color(0x9bc0e2),
+    rimInt: 0.95,
+    emissiveInt: 0.0,
     wireOnly: false,
-    meta: '#EAECEF',
+    meta: '#E8ECF1',
   },
   wire: {
-    bg: new THREE.Color(0x071629),
-    fog: new THREE.Color(0x071629),
-    fogDensity: 0.016,
-    floor: new THREE.Color(0x081a30),
-    gridMajor: new THREE.Color(0x58c4f6),
-    gridMinor: new THREE.Color(0x183c63),
+    bg: new THREE.Color(0x061526),
+    fog: new THREE.Color(0x061526),
+    fogDensity: 0.0085,
     accent: new THREE.Color(0x58c4f6),
-    frame: new THREE.Color(0x123257),
-    tower: new THREE.Color(0x0c2440),
+    frame: new THREE.Color(0x113054),
+    towerTint: new THREE.Color(0x143c69),
     mote: new THREE.Color(0x58c4f6),
     hemiSky: new THREE.Color(0x58c4f6),
     hemiGround: new THREE.Color(0x051120),
-    key: new THREE.Color(0x9fe1ff),
-    keyInt: 1.5,
+    key: new THREE.Color(0xa6e3ff),
+    keyInt: 1.4,
     rim: new THREE.Color(0x58c4f6),
-    rimInt: 1.4,
+    rimInt: 1.5,
+    emissiveInt: 0.08,
     wireOnly: true,
-    meta: '#071629',
+    meta: '#061526',
   },
 };
 
@@ -157,33 +151,73 @@ const state = {
 
 let applyTheme3D = () => {};
 let toggleXray3D = () => {};
-let scrollToStop = (idx) => {
-  const el = document.querySelector(`[data-stop="${idx}"]`);
-  el?.scrollIntoView({ behavior: REDUCED_MOTION ? 'auto' : 'smooth', block: 'start' });
-};
 
-/* ---------- Procedural High-Craft Skyscraper Facade Texture ---------- */
-function createFacadeTexture() {
+function jumpToStop(idx) {
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const targetY = (Math.max(0, Math.min(5, idx)) / 5) * maxScroll;
+  window.scrollTo({ top: targetY, behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+}
+
+/* ---------- High-Res Curtain-Wall Skyscraper Textures (512×1024) ---------- */
+function createCurtainWallTexture(mode) {
   const c = document.createElement('canvas');
-  c.width = 128;
-  c.height = 256;
+  c.width = 512;
+  c.height = 1024;
   const ctx = c.getContext('2d');
-  ctx.fillStyle = '#0e141f';
-  ctx.fillRect(0, 0, c.width, c.height);
 
-  for (let y = 10; y < c.height - 6; y += 12) {
-    for (let x = 6; x < c.width - 6; x += 14) {
-      const lit = Math.random() > 0.62;
-      if (lit) {
-        const warm = Math.random() > 0.28;
-        ctx.fillStyle = warm ? 'rgba(217, 184, 120, 0.72)' : 'rgba(148, 198, 240, 0.45)';
-        ctx.fillRect(x, y, 8, 5);
-      } else {
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
-        ctx.fillRect(x, y, 8, 5);
+  if (mode === 'day') {
+    const grad = ctx.createLinearGradient(0, 0, 0, c.height);
+    grad.addColorStop(0, '#c8d6e5');
+    grad.addColorStop(0.55, '#a8bccc');
+    grad.addColorStop(1, '#dce3ea');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, c.width, c.height);
+
+    // Subtle sunlit glass reflection bands
+    for (let y = 0; y < c.height; y += 32) {
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+      ctx.fillRect(0, y, c.width, 4);
+      ctx.fillStyle = y % 96 === 0 ? 'rgba(255, 255, 255, 0.22)' : 'rgba(26, 56, 86, 0.08)';
+      ctx.fillRect(0, y + 4, c.width, 28);
+    }
+    // Vertical architectural mullions
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.42)';
+    for (let x = 0; x < c.width; x += 32) {
+      ctx.fillRect(x, 0, 2, c.height);
+    }
+  } else {
+    // Sleek dark architectural glass curtain wall with thin glowing horizontal floor bands
+    const grad = ctx.createLinearGradient(0, 0, 0, c.height);
+    grad.addColorStop(0, '#101824');
+    grad.addColorStop(1, '#080c13');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, c.width, c.height);
+
+    for (let y = 0; y < c.height; y += 28) {
+      // Crisp floor spandrel
+      ctx.fillStyle = 'rgba(217, 184, 120, 0.14)';
+      ctx.fillRect(0, y, c.width, 2);
+      // Sparse wide interior ribbon lighting per floor
+      const rowLit = Math.random();
+      if (rowLit > 0.36) {
+        const startX = Math.floor(Math.random() * 6) * 48;
+        const spanW = (2 + Math.floor(Math.random() * 5)) * 48;
+        const warm = Math.random() > 0.22;
+        ctx.fillStyle = warm ? 'rgba(217, 184, 120, 0.42)' : 'rgba(138, 192, 236, 0.28)';
+        ctx.fillRect(startX, y + 8, spanW, 5);
+      }
+      if (rowLit > 0.72) {
+        ctx.fillStyle = 'rgba(217, 184, 120, 0.24)';
+        ctx.fillRect(24, y + 17, c.width - 48, 2);
       }
     }
+    // Delicate vertical mullions
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+    for (let x = 0; x < c.width; x += 48) {
+      ctx.fillRect(x, 0, 1.5, c.height);
+    }
   }
+
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.wrapS = THREE.RepeatWrapping;
@@ -191,8 +225,8 @@ function createFacadeTexture() {
   return tex;
 }
 
-/* ---------- Procedural Architectural Grid Floor Texture ---------- */
-function createGridCanvas(majorHex, minorHex, bgHex) {
+/* ---------- Procedural Architectural Plaza Grid Texture ---------- */
+function createGridTexture(majorHex, minorHex, bgHex) {
   const c = document.createElement('canvas');
   c.width = 512;
   c.height = 512;
@@ -218,11 +252,34 @@ function createGridCanvas(majorHex, minorHex, bgHex) {
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.wrapS = THREE.RepeatWrapping;
   tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(32, 32);
+  tex.repeat.set(36, 36);
   return tex;
 }
 
-/* ---------- Full-Viewport Three.js Spatial World ---------- */
+/* ---------- Floating Registration Bracket Corners (3D Parallax Glass Plate) ---------- */
+function createCornerBrackets(w, h, len = 0.95) {
+  const hw = w / 2;
+  const hh = h / 2;
+  const pts = [
+    // TL
+    -hw, hh, 0, -hw + len, hh, 0,
+    -hw, hh, 0, -hw, hh - len, 0,
+    // TR
+    hw, hh, 0, hw - len, hh, 0,
+    hw, hh, 0, hw, hh - len, 0,
+    // BL
+    -hw, -hh, 0, -hw + len, -hh, 0,
+    -hw, -hh, 0, -hw, -hh + len, 0,
+    // BR
+    hw, -hh, 0, hw - len, -hh, 0,
+    hw, -hh, 0, hw, -hh + len, 0,
+  ];
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+  return geo;
+}
+
+/* ---------- Full-Viewport Three.js Architectural World ---------- */
 function initSpatialWorld() {
   const canvas = document.getElementById('world-3d');
   const fallback = document.getElementById('webgl-fallback');
@@ -251,64 +308,64 @@ function initSpatialWorld() {
   scene.background = initialTheme.bg.clone();
   scene.fog = new THREE.FogExp2(initialTheme.fog.getHex(), initialTheme.fogDensity);
 
-  const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.2, 220);
+  const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.2, 320);
 
   /* Lighting */
-  const hemi = new THREE.HemisphereLight(initialTheme.hemiSky, initialTheme.hemiGround, 0.9);
+  const hemi = new THREE.HemisphereLight(initialTheme.hemiSky, initialTheme.hemiGround, 0.95);
   scene.add(hemi);
-
   const keyLight = new THREE.DirectionalLight(initialTheme.key, initialTheme.keyInt);
-  keyLight.position.set(18, 28, 22);
+  keyLight.position.set(22, 34, 20);
   scene.add(keyLight);
-
   const rimLight = new THREE.DirectionalLight(initialTheme.rim, initialTheme.rimInt);
-  rimLight.position.set(-20, 14, -18);
+  rimLight.position.set(-24, 16, -24);
   scene.add(rimLight);
 
-  /* Vast Architectural Plaza Floor + Procedural Grid Textures */
-  const gridTextures = {
-    night: createGridCanvas('rgba(217,184,120,0.28)', 'rgba(130,152,185,0.12)', '#0a0e15'),
-    day: createGridCanvas('rgba(26,77,124,0.22)', 'rgba(120,136,154,0.18)', '#e4e8ed'),
-    wire: createGridCanvas('rgba(88,196,246,0.42)', 'rgba(42,102,162,0.24)', '#07182d'),
+  /* Architectural Plaza Floor */
+  const gridTex = {
+    night: createGridTexture('rgba(217,184,120,0.24)', 'rgba(130,152,185,0.09)', '#090d14'),
+    day: createGridTexture('rgba(26,77,124,0.18)', 'rgba(110,128,148,0.14)', '#e1e6ec'),
+    wire: createGridTexture('rgba(88,196,246,0.38)', 'rgba(38,98,158,0.2)', '#06182c'),
   };
   const floorMat = new THREE.MeshStandardMaterial({
-    map: gridTextures.night,
-    roughness: 0.48,
-    metalness: 0.25,
+    map: gridTex.night,
+    roughness: 0.44,
+    metalness: 0.28,
   });
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(240, 240), floorMat);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(420, 420), floorMat);
   floor.rotation.x = -Math.PI / 2;
-  floor.position.y = 0;
   scene.add(floor);
 
-  /* Architectural Cityscape Skyline (InstancedMesh) */
-  const facadeTex = createFacadeTexture();
+  /* Sleek Glass Curtain-Wall Cityscape Skyline */
+  const facadeTex = {
+    night: createCurtainWallTexture('night'),
+    day: createCurtainWallTexture('day'),
+  };
   const cityMat = new THREE.MeshStandardMaterial({
-    color: initialTheme.tower.clone(),
+    color: initialTheme.towerTint.clone(),
+    map: facadeTex.night,
     emissive: new THREE.Color(0xffffff),
-    emissiveMap: facadeTex,
-    emissiveIntensity: 0.75,
-    roughness: 0.35,
+    emissiveMap: facadeTex.night,
+    emissiveIntensity: initialTheme.emissiveInt,
+    roughness: 0.28,
     metalness: 0.55,
   });
   const cityEdgeMat = new THREE.LineBasicMaterial({
     color: initialTheme.accent.clone(),
     transparent: true,
-    opacity: 0.16,
+    opacity: 0.14,
   });
 
   const cityCoords = [
-    [-22, -4, 4.5, 19, 4.5], [-28, -18, 6, 28, 6], [-20, -32, 5, 22, 5],
-    [-26, -48, 7, 34, 7], [-18, -64, 5, 26, 5], [-30, -78, 8, 20, 8],
-    [22, -2, 5, 22, 5], [27, -16, 6.5, 31, 6.5], [21, -30, 4.5, 17, 4.5],
-    [29, -44, 7, 29, 7], [23, -60, 5.5, 24, 5.5], [32, -74, 8, 21, 8],
-    [-38, -28, 6, 18, 6], [-36, -54, 7, 24, 7], [38, -26, 6, 21, 6],
-    [36, -52, 7.5, 26, 7.5], [-10, -88, 6, 30, 6], [8, -92, 7, 36, 7],
-    [-22, -96, 8, 24, 8], [22, -96, 8, 22, 8], [-44, -8, 6, 14, 6],
-    [42, -10, 6, 15, 6], [-16, 14, 5, 16, 5], [16, 16, 5.5, 18, 5.5],
-    [-30, 12, 6, 12, 6], [30, 12, 6, 14, 6],
-    [-12, -108, 9, 28, 9], [14, -110, 10, 32, 10],
-    [0, -116, 12, 42, 10], [-28, -114, 8, 19, 8], [30, -112, 9, 21, 9],
+    [-25, -10, 5.4, 28, 5.4], [-31, -34, 7.2, 38, 7.2], [-24, -58, 5.8, 30, 5.8],
+    [-32, -84, 7.8, 44, 7.8], [-25, -110, 6.2, 32, 6.2], [-33, -138, 8.2, 36, 8.2],
+    [-26, -162, 6.8, 28, 6.8], [-34, -184, 8.5, 24, 8.5],
+    [25, -8, 5.6, 30, 5.6], [30, -32, 7.0, 40, 7.0], [24, -56, 5.6, 26, 5.6],
+    [32, -82, 7.6, 38, 7.6], [25, -108, 6.2, 34, 6.2], [33, -136, 8.2, 32, 8.2],
+    [26, -160, 6.6, 30, 6.6], [34, -182, 8.4, 26, 8.4],
+    [-46, -44, 8, 26, 8], [-46, -104, 8.5, 34, 8.5], [-46, -158, 8, 28, 8],
+    [46, -44, 8, 28, 8], [46, -104, 8.5, 32, 8.5], [46, -158, 8, 26, 8],
+    [-14, -196, 8, 40, 8], [14, -196, 8, 46, 8],
+    [-20, 14, 5.5, 20, 5.5], [20, 14, 5.8, 22, 5.8],
   ];
   const towerGeo = new THREE.BoxGeometry(1, 1, 1);
   const cityMesh = new THREE.InstancedMesh(towerGeo, cityMat, cityCoords.length);
@@ -322,86 +379,113 @@ function initSpatialWorld() {
   cityMesh.instanceMatrix.needsUpdate = true;
   scene.add(cityMesh);
 
-  /* Thin glowing architectural wireframe ribs along skyline corridor */
-  const wireGroup = new THREE.Group();
-  cityCoords.slice(0, 16).forEach(([x, z, w, h, d]) => {
-    const g = new THREE.EdgesGeometry(new THREE.BoxGeometry(w + 0.14, h + 0.14, d + 0.14));
-    const lines = new THREE.LineSegments(g, cityEdgeMat);
+  // Subtle architectural outline ribs on skyline foreground
+  const cityEdges = new THREE.Group();
+  cityCoords.slice(0, 14).forEach(([x, z, w, h, d]) => {
+    const lines = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(w + 0.14, h + 0.14, d + 0.14)),
+      cityEdgeMat
+    );
     lines.position.set(x, h / 2, z);
-    wireGroup.add(lines);
+    cityEdges.add(lines);
   });
-  scene.add(wireGroup);
+  scene.add(cityEdges);
 
-  /* Hero Landmark Spire framing the Arrival Vista */
-  const spireGroup = new THREE.Group();
-  spireGroup.position.set(0, 0, -90);
-  const spireMat = new THREE.MeshStandardMaterial({
+  /* Dual Counter-Rotating Arrival Portal Rings + Distant Spire */
+  const accentMat = new THREE.MeshBasicMaterial({ color: initialTheme.accent.clone() });
+  const accentLineMat = new THREE.LineBasicMaterial({
+    color: initialTheme.accent.clone(),
+    transparent: true,
+    opacity: 0.55,
+  });
+
+  const portalGroup = new THREE.Group();
+  portalGroup.position.set(0, 7.2, -3.5);
+  const outerRing = new THREE.Mesh(new THREE.TorusGeometry(6.1, 0.048, 16, 96), accentMat);
+  const innerRing = new THREE.Mesh(
+    new THREE.TorusGeometry(5.15, 0.028, 12, 96),
+    new THREE.MeshBasicMaterial({ color: initialTheme.accent.clone(), transparent: true, opacity: 0.45 })
+  );
+  portalGroup.add(outerRing, innerRing);
+  scene.add(portalGroup);
+
+  /* Distant Hero Landmark Spire anchoring the horizon */
+  const spireFrameMat = new THREE.MeshStandardMaterial({
     color: initialTheme.frame.clone(),
-    roughness: 0.35,
+    roughness: 0.3,
     metalness: 0.65,
   });
-  const accentMat = new THREE.MeshBasicMaterial({
-    color: initialTheme.accent.clone(),
-  });
-  const spireShaft = new THREE.Mesh(new THREE.BoxGeometry(4.6, 36, 4.6), spireMat);
-  spireShaft.position.y = 18;
-  spireGroup.add(spireShaft);
-  const spireCrown = new THREE.Mesh(new THREE.BoxGeometry(3.2, 12, 3.2), spireMat);
-  spireCrown.position.y = 42;
-  spireGroup.add(spireCrown);
-  const spireEdge = new THREE.LineSegments(
-    new THREE.EdgesGeometry(new THREE.BoxGeometry(4.8, 36.2, 4.8)),
-    new THREE.LineBasicMaterial({ color: initialTheme.accent.clone(), transparent: true, opacity: 0.55 })
+  const spire = new THREE.Group();
+  spire.position.set(0, 0, -196);
+  const spireShaft = new THREE.Mesh(new THREE.BoxGeometry(6.5, 48, 6.5), spireFrameMat);
+  spireShaft.position.y = 24;
+  const spireTop = new THREE.Mesh(new THREE.BoxGeometry(4.2, 16, 4.2), spireFrameMat);
+  spireTop.position.y = 56;
+  const spireNeedle = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.3, 14, 12), accentMat);
+  spireNeedle.position.y = 71;
+  spire.add(spireShaft, spireTop, spireNeedle);
+  const spireWire = new THREE.LineSegments(
+    new THREE.EdgesGeometry(new THREE.BoxGeometry(6.8, 48.2, 6.8)),
+    accentLineMat
   );
-  spireEdge.position.y = 18;
-  spireGroup.add(spireEdge);
-  const beacon = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.25, 11, 12), accentMat);
-  beacon.position.y = 53.5;
-  spireGroup.add(beacon);
-  scene.add(spireGroup);
+  spireWire.position.y = 24;
+  spire.add(spireWire);
+  scene.add(spire);
 
-  /* Architectural Floating Light Motes */
-  const moteCount = 160;
+  /* Glowing Promenade Path Ribbon on Floor */
+  const pathCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0, 0.05, 16),
+    new THREE.Vector3(0, 0.05, -24),
+    new THREE.Vector3(-1.4, 0.05, -56),
+    new THREE.Vector3(1.4, 0.05, -90),
+    new THREE.Vector3(-1.2, 0.05, -124),
+    new THREE.Vector3(0, 0.05, -168),
+  ]);
+  const pathRibbon = new THREE.Mesh(
+    new THREE.TubeGeometry(pathCurve, 120, 0.06, 6, false),
+    accentMat
+  );
+  scene.add(pathRibbon);
+
+  /* Subtle Floating Light Motes */
+  const moteCount = 130;
   const motePos = new Float32Array(moteCount * 3);
   for (let i = 0; i < moteCount; i++) {
-    motePos[i * 3] = (Math.random() - 0.5) * 60;
-    motePos[i * 3 + 1] = 1.5 + Math.random() * 24;
-    motePos[i * 3 + 2] = 12 - Math.random() * 110;
+    motePos[i * 3] = (Math.random() - 0.5) * 68;
+    motePos[i * 3 + 1] = 2 + Math.random() * 28;
+    motePos[i * 3 + 2] = 12 - Math.random() * 195;
   }
   const moteGeo = new THREE.BufferGeometry();
   moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
   const moteMat = new THREE.PointsMaterial({
     color: initialTheme.mote.clone(),
-    size: 0.22,
+    size: 0.18,
     transparent: true,
-    opacity: 0.55,
+    opacity: 0.48,
   });
   const motes = new THREE.Points(moteGeo, moteMat);
   scene.add(motes);
 
-  /* Sculptural 3D Architectural Gallery Monoliths (Real Photography in 3D Space) */
+  /* Sculptural Floating 3D Architectural Exhibition Monoliths (ZERO Stick Legs!) */
   const loader = new THREE.TextureLoader();
   const maxAniso = renderer.capabilities.getMaxAnisotropy();
 
-  function loadPhotoTex(url) {
+  function loadTex(url) {
     const t = loader.load(url);
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = maxAniso;
     return t;
   }
 
-  const towerFinishedTex = loadPhotoTex('../assets/skyscraper.png');
-  const towerCoreTex = loadPhotoTex('../assets/construction.png');
-
   const monolithFrameMat = new THREE.MeshStandardMaterial({
     color: initialTheme.frame.clone(),
-    roughness: 0.34,
-    metalness: 0.6,
+    roughness: 0.32,
+    metalness: 0.65,
   });
   const monolithEdgeMat = new THREE.LineBasicMaterial({
     color: initialTheme.accent.clone(),
     transparent: true,
-    opacity: 0.68,
+    opacity: 0.72,
   });
   const xrayCageMat = new THREE.LineBasicMaterial({
     color: 0x58c4f6,
@@ -410,174 +494,204 @@ function initSpatialWorld() {
   });
 
   const interactiveMeshes = [];
-  const monolithGroups = {};
-  let towerScreenMat = null;
+  const monolithEntries = [];
+  let towerXrayOverlayMat = null;
   let towerXrayCage = null;
 
-  function buildMonolith({ id, url, tex, pos, rotY = 0, w = 11.2, h = 6.3, elevation = 5.4, addColonnade = false, isCompound = false, isTower = false }) {
-    const group = new THREE.Group();
-    group.position.set(pos[0], elevation, pos[2]);
-    group.rotation.y = rotY;
-    if (isCompound) group.rotation.x = -0.32;
+  function buildMonolith({ id, url, pos, rotY = 0, rotX = 0, w = 10.6, h = 6.0, elev = 6.0, style = 'standard' }) {
+    const root = new THREE.Group();
+    root.position.set(pos[0], elev, pos[2]);
+    root.rotation.set(rotX, rotY, 0);
 
-    // Beveled metallic backing plate
-    const backing = new THREE.Mesh(new THREE.BoxGeometry(w + 0.62, h + 0.62, 0.58), monolithFrameMat);
-    backing.userData.projectId = id;
-    group.add(backing);
+    // Thin brushed-metal housing
+    const housing = new THREE.Mesh(new THREE.BoxGeometry(w + 0.42, h + 0.42, 0.36), monolithFrameMat);
+    housing.userData.projectId = id;
+    root.add(housing);
 
-    // High-res photo screen
-    const photoTex = tex || loadPhotoTex(url);
-    const screenMat = new THREE.MeshBasicMaterial({ map: photoTex });
-    const screen = new THREE.Mesh(new THREE.PlaneGeometry(w, h), screenMat);
-    screen.position.z = 0.31;
+    // Crisp backlit photograph face
+    const screen = new THREE.Mesh(
+      new THREE.PlaneGeometry(w, h),
+      new THREE.MeshBasicMaterial({ map: loadTex(url) })
+    );
+    screen.position.z = 0.2;
     screen.userData.projectId = id;
-    group.add(screen);
-    if (id && PROJECT_ORDER.includes(id)) interactiveMeshes.push(screen, backing);
+    root.add(screen);
 
-    // Accent frame outline
-    const frameEdge = new THREE.LineSegments(
-      new THREE.EdgesGeometry(new THREE.BoxGeometry(w + 0.72, h + 0.72, 0.68)),
+    // Floating front L-bracket registration plane (real 3D parallax offset)
+    const brackets = new THREE.LineSegments(
+      createCornerBrackets(w + 0.95, h + 0.95, 0.85),
       monolithEdgeMat
     );
-    group.add(frameEdge);
+    brackets.position.z = 0.56;
+    root.add(brackets);
 
-    // Architectural pedestal / structural tie-downs
-    if (!isCompound) {
-      [-w * 0.36, w * 0.36].forEach((x) => {
-        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.32, elevation + 1.5, 0.32), monolithFrameMat);
-        leg.position.set(x, -h / 2 - (elevation + 1.5) / 2 + 0.8, -0.05);
-        group.add(leg);
+    // Housing accent outline
+    const outline = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(w + 0.5, h + 0.5, 0.44)),
+      monolithEdgeMat
+    );
+    root.add(outline);
+
+    // Bespoke architectural surround (no clumsy stick legs!)
+    if (style === 'tower') {
+      // Smooth crossfade X-Ray construction layer hovering directly over photo
+      towerXrayOverlayMat = new THREE.MeshBasicMaterial({
+        map: loadTex('../assets/construction.png'),
+        transparent: true,
+        opacity: 0,
       });
-    } else {
-      const baseRing = new THREE.LineSegments(
-        new THREE.EdgesGeometry(new THREE.BoxGeometry(w + 3.2, 0.25, h + 3.2)),
-        monolithEdgeMat
-      );
-      baseRing.rotation.x = Math.PI / 2;
-      baseRing.position.z = -1.2;
-      group.add(baseRing);
-    }
+      const xrayPlane = new THREE.Mesh(new THREE.PlaneGeometry(w, h), towerXrayOverlayMat);
+      xrayPlane.position.z = 0.22;
+      root.add(xrayPlane);
 
-    if (addColonnade) {
-      for (let i = -3; i <= 3; i++) {
-        const fin = new THREE.Mesh(new THREE.BoxGeometry(0.14, h + 1.3, 0.9), monolithFrameMat);
-        fin.position.set(i * (w / 6.2), 0, -0.35);
-        group.add(fin);
-      }
-    }
-
-    // Tower X-Ray structural cage
-    if (isTower) {
-      towerScreenMat = screenMat;
       towerXrayCage = new THREE.LineSegments(
-        new THREE.EdgesGeometry(new THREE.BoxGeometry(w + 1.9, h + 2.4, 2.2, 4, 6, 1)),
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(w + 1.4, h + 1.8, 1.8, 4, 6, 1)),
         xrayCageMat
       );
-      towerXrayCage.position.z = 0.2;
-      group.add(towerXrayCage);
+      towerXrayCage.position.z = 0.25;
+      root.add(towerXrayCage);
+    } else if (style === 'hospital') {
+      // Subtle vertical colonnade fins floating behind the wings
+      for (let i = -3; i <= 3; i++) {
+        const fin = new THREE.Mesh(new THREE.BoxGeometry(0.11, h + 1.15, 0.6), monolithFrameMat);
+        fin.position.set(i * (w / 6.3), 0, -0.35);
+        root.add(fin);
+      }
+    } else if (style === 'medcenter') {
+      // Clean cantilevered architectural L-canopy framing the top & right edge
+      const topBar = new THREE.Mesh(new THREE.BoxGeometry(w + 1.9, 0.16, 0.7), monolithFrameMat);
+      topBar.position.set(0.55, h / 2 + 0.55, 0.08);
+      const sideBar = new THREE.Mesh(new THREE.BoxGeometry(0.16, h + 0.85, 0.7), monolithFrameMat);
+      sideBar.position.set(w / 2 + 1.4, 0.15, 0.08);
+      root.add(topBar, sideBar);
+    } else if (style === 'compound') {
+      // Elevated masterplan contour frame below floating aerial sheet
+      const contour1 = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(w + 2.4, 0.06, h + 2.2)),
+        monolithEdgeMat
+      );
+      contour1.rotation.x = Math.PI / 2;
+      contour1.position.z = -1.0;
+      root.add(contour1);
+      const contour2 = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(w + 4.0, 0.06, h + 3.6)),
+        accentLineMat
+      );
+      contour2.rotation.x = Math.PI / 2;
+      contour2.position.z = -1.9;
+      root.add(contour2);
     }
 
-    // Floating datum strip on ground directly beneath monolith
-    const pad = new THREE.Mesh(
-      new THREE.RingGeometry(w * 0.32, w * 0.34, 48),
+    // Delicate vertical luminous plumb-line tether down to concentric ground beacon
+    const tetherPts = new Float32Array([pos[0], 0.05, pos[2], pos[0], elev - h / 2 - 0.35, pos[2]]);
+    const tetherGeo = new THREE.BufferGeometry();
+    tetherGeo.setAttribute('position', new THREE.BufferAttribute(tetherPts, 3));
+    scene.add(new THREE.Line(tetherGeo, accentLineMat));
+
+    const beaconOuter = new THREE.Mesh(
+      new THREE.RingGeometry(w * 0.24, w * 0.255, 64),
       accentMat
     );
-    pad.rotation.x = -Math.PI / 2;
-    pad.position.set(pos[0], 0.03, pos[2]);
-    scene.add(pad);
+    beaconOuter.rotation.x = -Math.PI / 2;
+    beaconOuter.position.set(pos[0], 0.03, pos[2]);
+    scene.add(beaconOuter);
 
-    scene.add(group);
-    monolithGroups[id] = group;
-    return group;
+    const entry = { id, root, baseZ: pos[2], hovered: false };
+    monolithEntries.push(entry);
+    if (id && PROJECT_ORDER.includes(id)) {
+      screen.userData.entry = entry;
+      housing.userData.entry = entry;
+      interactiveMeshes.push(screen, housing);
+    }
+
+    scene.add(root);
+    return root;
   }
 
   buildMonolith({
     id: 'tower',
-    tex: towerFinishedTex,
-    pos: [-4.5, 0, -14],
-    rotY: 0.28,
-    w: 9.2,
-    h: 5.7,
-    elevation: 6.2,
-    isTower: true,
+    url: '../assets/skyscraper.png',
+    pos: [-2.4, 0, -32],
+    rotY: 0.12,
+    w: 9.0,
+    h: 5.55,
+    elev: 6.2,
+    style: 'tower',
   });
 
   buildMonolith({
     id: 'hospital',
     url: '../assets/hospital.png',
-    pos: [5.5, 0, -32],
-    rotY: -0.26,
-    w: 10.6,
-    h: 5.95,
-    elevation: 5.0,
-    addColonnade: true,
+    pos: [3.2, 0, -66],
+    rotY: -0.12,
+    w: 9.2,
+    h: 5.2,
+    elev: 6.0,
+    style: 'hospital',
   });
 
   buildMonolith({
     id: 'medcenter',
     url: '../assets/medcenter.png',
-    pos: [-4.8, 0, -50],
-    rotY: 0.25,
-    w: 10.2,
-    h: 5.75,
-    elevation: 5.2,
+    pos: [-2.8, 0, -100],
+    rotY: 0.12,
+    w: 9.2,
+    h: 5.2,
+    elev: 6.0,
+    style: 'medcenter',
   });
 
   buildMonolith({
     id: 'compound',
     url: '../assets/compound.png',
-    pos: [3.2, 0, -68],
-    rotY: -0.18,
-    w: 11.4,
-    h: 6.4,
-    elevation: 6.0,
-    isCompound: true,
+    pos: [3.2, 0, -134],
+    rotY: -0.14,
+    rotX: -0.22,
+    w: 9.4,
+    h: 5.25,
+    elev: 6.1,
+    style: 'compound',
   });
 
   buildMonolith({
     id: 'studio',
     url: '../assets/studio.png',
-    pos: [0, 0, -82],
+    pos: [0, 0, -168],
     rotY: 0,
-    w: 10.8,
-    h: 6.05,
-    elevation: 5.3,
+    w: 9.4,
+    h: 5.25,
+    elev: 6.0,
+    style: 'standard',
   });
 
-  /* Subtle floating architectural halo ring around arrival promenade */
-  const arrivalHalo = new THREE.Mesh(
-    new THREE.TorusGeometry(6.0, 0.05, 16, 96),
-    accentMat
-  );
-  arrivalHalo.position.set(0, 7.6, -5.5);
-  scene.add(arrivalHalo);
-
-  /* Continuous 3D Camera Flight Spline (6 stops: t = 0.0, 0.2, 0.4, 0.6, 0.8, 1.0) */
+  /* Spaced 6-Stop Camera Flight Spline (16-unit clear buffer behind every camera!) */
   const camCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(0, 4.4, 15.5),    // 0: Arrival hero
-    new THREE.Vector3(5.8, 6.1, -0.5),  // 1: Meridian Horizon Tower
-    new THREE.Vector3(-4.2, 5.1, -16),  // 2: Al-Noor Regional Medical City
-    new THREE.Vector3(5.0, 5.4, -34),   // 3: Apex Diagnostics & Surgical
-    new THREE.Vector3(-2.6, 11.2, -50), // 4: Palm Crest Masterplan aerial
-    new THREE.Vector3(0, 5.2, -66.5),   // 5: Studio & Builder observatory
+    new THREE.Vector3(0, 5.2, 16),       // 0: Arrival hero through dual portal
+    new THREE.Vector3(1.6, 5.8, -13.5),  // 1: Meridian Horizon Tower
+    new THREE.Vector3(-1.4, 5.7, -47.5), // 2: Al-Noor Regional Medical City
+    new THREE.Vector3(1.4, 5.8, -81.5),  // 3: Apex Diagnostics & Surgical
+    new THREE.Vector3(-1.2, 9.4, -113),  // 4: Palm Crest Masterplan aerial
+    new THREE.Vector3(0, 5.9, -149.5),   // 5: Studio observatory
   ]);
 
   const lookCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(0, 5.8, -32),     // 0: Down skyline promenade
-    new THREE.Vector3(-4.2, 5.4, -14),  // 1: Tower
-    new THREE.Vector3(5.0, 4.4, -32),   // 2: Hospital
-    new THREE.Vector3(-4.2, 4.5, -50),  // 3: Med Center
-    new THREE.Vector3(2.8, 4.8, -68),   // 4: Compound
-    new THREE.Vector3(0, 4.5, -82),     // 5: Studio
+    new THREE.Vector3(0, 6.4, -22),      // 0: Center dual portal & glowing corridor
+    new THREE.Vector3(-2.4, 5.2, -32),   // 1: Tower dead-center
+    new THREE.Vector3(3.2, 5.0, -66),    // 2: Hospital dead-center
+    new THREE.Vector3(-2.8, 5.0, -100),  // 3: Med Center dead-center
+    new THREE.Vector3(3.2, 5.1, -134),   // 4: Compound dead-center
+    new THREE.Vector3(0, 5.0, -168),     // 5: Studio dead-center
   ]);
 
-  /* Scroll Progress + Smooth Spring Parallax */
   let targetScrollT = 0;
   let smoothScrollT = 0;
   let pointerX = 0;
   let pointerY = 0;
   let smoothPX = 0;
   let smoothPY = 0;
+  let dragOrbitYaw = 0;
+  let smoothDragYaw = 0;
+  let introOffsetZ = REDUCED_MOTION ? 0 : 9.5;
   let targetTheme = THEMES.night;
   let xrayMix = 0;
 
@@ -586,43 +700,67 @@ function initSpatialWorld() {
     const h = Math.max(1, window.innerHeight);
     const aspect = w / h;
     camera.aspect = aspect;
-    camera.fov = aspect < 0.72 ? 64 : aspect < 1.0 ? 55 : 44;
+    camera.fov = aspect < 0.72 ? 68 : aspect < 1.0 ? 58 : 44;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
   }
   updateAdaptiveFov();
   window.addEventListener('resize', updateAdaptiveFov);
 
-  window.addEventListener(
-    'pointermove',
-    (e) => {
-      if (e.pointerType !== 'mouse') return;
-      pointerX = (e.clientX / window.innerWidth) * 2 - 1;
-      pointerY = (e.clientY / window.innerHeight) * 2 - 1;
-    },
-    { passive: true }
-  );
-
-  /* Direct 3D Raycast click on monoliths opens Spec Sheet */
+  /* Mouse Parallax + Hover Raycasting + Touch Horizontal Orbit */
   const raycaster = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
+  let isDragging = false;
   let downX = 0;
   let downY = 0;
+  let lastX = 0;
+
   canvas.addEventListener('pointerdown', (e) => {
+    isDragging = true;
     downX = e.clientX;
     downY = e.clientY;
-  });
-  canvas.addEventListener('pointerup', (e) => {
-    if (Math.hypot(e.clientX - downX, e.clientY - downY) > 10) return;
-    ndc.x = (e.clientX / window.innerWidth) * 2 - 1;
-    ndc.y = -(e.clientY / window.innerHeight) * 2 + 1;
-    raycaster.setFromCamera(ndc, camera);
-    const hits = raycaster.intersectObjects(interactiveMeshes, false);
-    if (hits.length > 0 && hits[0].object.userData.projectId) {
-      openSpecSheet(hits[0].object.userData.projectId);
-    }
+    lastX = e.clientX;
   });
 
+  window.addEventListener('pointermove', (e) => {
+    if (isDragging) {
+      const dx = e.clientX - lastX;
+      lastX = e.clientX;
+      dragOrbitYaw = THREE.MathUtils.clamp(dragOrbitYaw + dx * 0.012, -3.2, 3.2);
+    }
+    if (e.pointerType !== 'mouse') return;
+    pointerX = (e.clientX / window.innerWidth) * 2 - 1;
+    pointerY = (e.clientY / window.innerHeight) * 2 - 1;
+
+    ndc.x = pointerX;
+    ndc.y = -pointerY;
+    raycaster.setFromCamera(ndc, camera);
+    const hits = raycaster.intersectObjects(interactiveMeshes, false);
+    const hitEntry = hits[0]?.object?.userData?.entry || null;
+    monolithEntries.forEach((m) => {
+      m.hovered = m === hitEntry;
+    });
+    canvas.style.cursor = hitEntry ? 'pointer' : isDragging ? 'grabbing' : 'grab';
+  }, { passive: true });
+
+  window.addEventListener('pointerup', (e) => {
+    const moved = Math.hypot(e.clientX - downX, e.clientY - downY);
+    if (isDragging && moved < 9 && e.target === canvas) {
+      ndc.x = (e.clientX / window.innerWidth) * 2 - 1;
+      ndc.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(ndc, camera);
+      const hits = raycaster.intersectObjects(interactiveMeshes, false);
+      if (hits[0]?.object?.userData?.projectId) {
+        openSpecSheet(hits[0].object.userData.projectId);
+      }
+    }
+    isDragging = false;
+  });
+  window.addEventListener('pointercancel', () => {
+    isDragging = false;
+  });
+
+  /* Scroll Progress Sync */
   function readScrollT() {
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     targetScrollT = THREE.MathUtils.clamp(window.scrollY / maxScroll, 0, 1);
@@ -644,18 +782,19 @@ function initSpatialWorld() {
     const th = THEMES[themeName];
     if (!th) return;
     targetTheme = th;
-    floorMat.map = gridTextures[themeName];
+    floorMat.map = gridTex[themeName];
     floorMat.needsUpdate = true;
+
+    const cityMap = themeName === 'day' ? facadeTex.day : facadeTex.night;
+    cityMat.map = cityMap;
+    cityMat.emissiveMap = facadeTex.night;
+    cityMat.needsUpdate = true;
+
     const meta = document.getElementById('theme-color-meta');
     if (meta) meta.setAttribute('content', th.meta);
   };
 
-  toggleXray3D = (enabled) => {
-    if (towerScreenMat) {
-      towerScreenMat.map = enabled ? towerCoreTex : towerFinishedTex;
-      towerScreenMat.needsUpdate = true;
-    }
-  };
+  toggleXray3D = () => {};
 
   const posTmp = new THREE.Vector3();
   const lookTmp = new THREE.Vector3();
@@ -666,41 +805,56 @@ function initSpatialWorld() {
     const dt = Math.min((now - lastNow) / 1000, 0.05);
     lastNow = now;
 
-    const dampCam = REDUCED_MOTION ? 1 : 1 - Math.exp(-6.5 * dt);
+    const dampCam = REDUCED_MOTION ? 1 : 1 - Math.exp(-8.5 * dt);
     const dampTheme = REDUCED_MOTION ? 1 : 1 - Math.exp(-5.0 * dt);
+    const dampXray = REDUCED_MOTION ? 1 : 1 - Math.exp(-6.0 * dt);
+
+    introOffsetZ *= REDUCED_MOTION ? 0 : Math.exp(-2.6 * dt);
+    if (!isDragging) dragOrbitYaw *= Math.exp(-2.2 * dt);
 
     smoothScrollT += (targetScrollT - smoothScrollT) * dampCam;
     smoothPX += (pointerX - smoothPX) * dampCam;
     smoothPY += (pointerY - smoothPY) * dampCam;
+    smoothDragYaw += (dragOrbitYaw - smoothDragYaw) * dampCam;
 
     camCurve.getPointAt(smoothScrollT, posTmp);
     lookCurve.getPointAt(smoothScrollT, lookTmp);
 
-    const driftX = REDUCED_MOTION ? 0 : Math.sin(now * 0.00045) * 0.35;
-    const driftY = REDUCED_MOTION ? 0 : Math.cos(now * 0.00035) * 0.22;
+    const driftX = REDUCED_MOTION ? 0 : Math.sin(now * 0.00042) * 0.25;
+    const driftY = REDUCED_MOTION ? 0 : Math.cos(now * 0.00032) * 0.14;
 
     camera.position.set(
-      posTmp.x + smoothPX * 1.45 + driftX,
-      posTmp.y - smoothPY * 0.65 + driftY,
-      posTmp.z
+      posTmp.x + smoothPX * 1.3 + smoothDragYaw + driftX,
+      posTmp.y - smoothPY * 0.5 + driftY,
+      posTmp.z + introOffsetZ
     );
     camera.lookAt(lookTmp);
 
-    /* Subtle alive motion on arrival halo & light motes */
+    /* Alive motion */
     if (!REDUCED_MOTION) {
-      arrivalHalo.rotation.z = now * 0.00018;
-      arrivalHalo.rotation.x = Math.sin(now * 0.00022) * 0.08;
-      motes.position.y = Math.sin(now * 0.0003) * 0.6;
+      outerRing.rotation.z = now * 0.00014;
+      innerRing.rotation.z = -now * 0.00022;
+      portalGroup.rotation.y = Math.sin(now * 0.0002) * 0.12;
+      motes.position.y = Math.sin(now * 0.00028) * 0.55;
     }
 
-    /* Smoothly interpolate 3D atmosphere colors */
+    /* Hover spring nudge on 3D monoliths */
+    monolithEntries.forEach((m) => {
+      const targetZ = m.hovered ? m.baseZ + 0.65 : m.baseZ;
+      m.root.position.z += (targetZ - m.root.position.z) * dampCam;
+    });
+
+    /* Smooth atmosphere cross-interpolation */
     scene.background.lerp(targetTheme.bg, dampTheme);
     scene.fog.color.lerp(targetTheme.fog, dampTheme);
     scene.fog.density += (targetTheme.fogDensity - scene.fog.density) * dampTheme;
-    cityMat.color.lerp(targetTheme.tower, dampTheme);
+    cityMat.color.lerp(targetTheme.towerTint, dampTheme);
+    cityMat.emissiveIntensity += (targetTheme.emissiveInt - cityMat.emissiveIntensity) * dampTheme;
+    cityMat.wireframe = targetTheme.wireOnly;
     monolithFrameMat.color.lerp(targetTheme.frame, dampTheme);
-    spireMat.color.lerp(targetTheme.frame, dampTheme);
+    spireFrameMat.color.lerp(targetTheme.frame, dampTheme);
     accentMat.color.lerp(targetTheme.accent, dampTheme);
+    accentLineMat.color.lerp(targetTheme.accent, dampTheme);
     monolithEdgeMat.color.lerp(targetTheme.accent, dampTheme);
     cityEdgeMat.color.lerp(targetTheme.accent, dampTheme);
     moteMat.color.lerp(targetTheme.mote, dampTheme);
@@ -710,20 +864,14 @@ function initSpatialWorld() {
     keyLight.intensity += (targetTheme.keyInt - keyLight.intensity) * dampTheme;
     rimLight.color.lerp(targetTheme.rim, dampTheme);
     rimLight.intensity += (targetTheme.rimInt - rimLight.intensity) * dampTheme;
+    cityEdgeMat.opacity += ((targetTheme.wireOnly ? 0.5 : 0.14) - cityEdgeMat.opacity) * dampTheme;
 
-    const targetWireOpacity = targetTheme.wireOnly ? 0.45 : 0.16;
-    cityEdgeMat.opacity += (targetWireOpacity - cityEdgeMat.opacity) * dampTheme;
-    const targetEmissive = state.theme === 'night' ? 0.75 : state.theme === 'day' ? 0.08 : 0.18;
-    cityMat.emissiveIntensity += (targetEmissive - cityMat.emissiveIntensity) * dampTheme;
-    cityMat.wireframe = targetTheme.wireOnly;
-
-    /* Smooth X-Ray structural cage fade */
-    const targetXray = state.xray ? 0.92 : 0;
-    xrayMix += (targetXray - xrayMix) * dampTheme;
-    xrayCageMat.opacity = xrayMix;
-    if (towerXrayCage && !REDUCED_MOTION) {
-      towerXrayCage.visible = xrayMix > 0.02;
-    }
+    /* Smooth X-Ray Core crossfade */
+    const targetXray = state.xray ? 1 : 0;
+    xrayMix += (targetXray - xrayMix) * dampXray;
+    if (towerXrayOverlayMat) towerXrayOverlayMat.opacity = xrayMix;
+    xrayCageMat.opacity = xrayMix * 0.92;
+    if (towerXrayCage) towerXrayCage.visible = xrayMix > 0.02;
 
     renderer.render(scene, camera);
   }
@@ -731,10 +879,20 @@ function initSpatialWorld() {
   requestAnimationFrame(render);
 }
 
-/* ---------- HUD Sync & Navigation ---------- */
+/* ---------- HUD Sync ---------- */
+const hudCards = Array.from(document.querySelectorAll('.hud-card'));
 const dockBtns = Array.from(document.querySelectorAll('.dock-btn'));
+
 function syncHudStop(idx) {
+  hudCards.forEach((card, i) => {
+    const active = i === idx;
+    card.classList.toggle('is-active', active);
+    card.setAttribute('aria-hidden', String(!active));
+    if (active) card.removeAttribute('inert');
+    else card.setAttribute('inert', '');
+  });
   dockBtns.forEach((b, i) => b.classList.toggle('is-active', i === idx));
+
   const elev = document.getElementById('telemetry-elev');
   const stopEl = document.getElementById('telemetry-stop');
   if (elev) elev.textContent = STOP_ELEVATIONS[idx] || '+0.0m';
@@ -742,7 +900,7 @@ function syncHudStop(idx) {
 
   const fallbackBg = document.getElementById('fallback-bg');
   if (fallbackBg) {
-    const map = [
+    const imgs = [
       '../assets/skyscraper.png',
       '../assets/skyscraper.png',
       '../assets/hospital.png',
@@ -750,7 +908,7 @@ function syncHudStop(idx) {
       '../assets/compound.png',
       '../assets/studio.png',
     ];
-    fallbackBg.src = map[idx] || map[0];
+    fallbackBg.src = imgs[idx] || imgs[0];
   }
 }
 
@@ -759,12 +917,12 @@ document.querySelectorAll('[data-jump]').forEach((el) => {
     const idx = Number(el.dataset.jump);
     if (!Number.isNaN(idx)) {
       e.preventDefault();
-      scrollToStop(idx);
+      jumpToStop(idx);
     }
   });
 });
 
-/* Atmosphere Switcher (Night -> Day -> Wire) */
+/* Atmosphere Switcher */
 const modeBtn = document.getElementById('mode-cycle-btn');
 const modeLabel = document.getElementById('mode-label');
 modeBtn?.addEventListener('click', () => {
@@ -874,7 +1032,7 @@ document.getElementById('spec-next')?.addEventListener('click', () => {
 document.getElementById('spec-fly-btn')?.addEventListener('click', () => {
   const stop = PROJECTS[state.specId]?.stop ?? 1;
   closeSheets();
-  scrollToStop(stop);
+  jumpToStop(stop);
 });
 
 window.addEventListener('keydown', (e) => {
